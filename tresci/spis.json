@@ -944,6 +944,40 @@
       "cytat_obrazek": "Simon Stoklosa · 9 mens. · variolis"
     },
     {
+      "id": "dom-42",
+      "rok": 1792,
+      "rok_tekst": "1785–1939",
+      "miejsce": "Jurków, dom nr 42",
+      "tytul": "Pięć pokoleń spod numeru 42",
+      "zajawka": "Zawadowie, potem Rapacze, potem Niedośpiałowie. Tyfus, zima 1847 roku i sześcioro sierot, podwójne wesele na krzyż i rodzeństwo, które dożywało w rodzinnym domu na komornym.",
+      "tematy": [
+        "ludzie",
+        "zaraza"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Jurków, dom nr 42 · 1785–1939 · nowa historia z ksiąg",
+      "lead": "Pod numerem 42 w Jurkowie księgi zapisały od 1785 roku ponad sto chrztów, ślubów i pogrzebów. Przez cztery pokolenia mieszkali tu Rapacze, a potem dom przeszedł przez córkę na Niedośpiałów.",
+      "cytat_obrazek": "Catharina Rapacz · 35 · ob infelicem partum"
+    },
+    {
+      "id": "kolej-jasna",
+      "rok": 1884,
+      "rok_tekst": "1882–2026",
+      "miejsce": "Jasna i Tymbark, sąsiednia parafia",
+      "tytul": "Dwie budowy kolei przez Jasną",
+      "zajawka": "W 1884 roku przy kopaniu toru w Jasnej ziemia zabiła 66-letniego robotnika, a dwa lata później pociąg zmiażdżył dozorcę mostu. Dziś przez te same wsie drąży się tunele nowej linii.",
+      "tematy": [
+        "ludzie",
+        "daleko"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Jasna i Tymbark, parafia Tymbark · 1882–2026 · nowa historia z ksiąg sąsiedniej parafii i źródeł",
+      "lead": "Linię z Żywca do Nowego Sącza zbudowano w dwa lata, łopatą i rękami miejscowych i przybyszów. Księgi parafii Tymbark zapamiętały jej ofiary i pierwszych kolejarzy. Po 140 latach kolej buduje się tu drugi raz.",
+      "cytat_obrazek": "custos pontis in Jasna, a transeunte curru viae ferreae conquassatus"
+    },
+    {
       "id": "peszt-chicago",
       "rok": 1892,
       "rok_tekst": "1892–1916",
