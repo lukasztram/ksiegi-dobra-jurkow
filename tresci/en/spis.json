@@ -513,6 +513,22 @@
    "lead": "One entry in the Mszana Dolna death register is unlike any other. It concerns a man who came with a circus and stayed here forever.",
    "miejsce": "Mszana Dolna, neighboring parish",
    "rok_tekst": "1907"
+  },
+  "dom-42": {
+   "tytul": "Five Generations from Number 42",
+   "zajawka": "First the Zawada family, then the Rapacz family, then the Niedośpiał family. Typhus, the winter of 1847 and six orphans, a crosswise double wedding, and siblings who lived out their lives as lodgers in the family home.",
+   "znacznik": "Jurków, house no. 42 · 1785–1939 · a new story from the registers",
+   "lead": "From 1785 on, the registers recorded more than a hundred baptisms, weddings, and funerals at number 42 in Jurków. For four generations the Rapacz family lived here, and then the house passed through a daughter to the Niedośpiał family.",
+   "miejsce": "Jurków, house no. 42",
+   "rok_tekst": "1785–1939"
+  },
+  "kolej-jasna": {
+   "tytul": "Building the Railroad Through Jasna, Twice",
+   "zajawka": "In 1884, while the track was being dug in Jasna, the earth killed a 66-year-old laborer, and two years later a train crushed the bridge watchman. Today tunnels for a new line are being bored through the same villages.",
+   "znacznik": "Jasna and Tymbark, Tymbark parish · 1882–2026 · a new story from the registers of a neighboring parish and other sources",
+   "lead": "The line from Żywiec to Nowy Sącz was built in two years, with spades and the hands of locals and newcomers. The registers of Tymbark parish remembered its victims and its first railroad men. After 140 years the railroad is being built here a second time.",
+   "miejsce": "Jasna and Tymbark, neighboring parish",
+   "rok_tekst": "1882–2026"
   }
  }
 }

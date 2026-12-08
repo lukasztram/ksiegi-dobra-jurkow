@@ -513,6 +513,22 @@
    "lead": "Ein Eintrag im Sterbebuch von Mszana Dolna gleicht keinem anderen. Er betrifft einen Mann, der mit dem Zirkus kam und für immer hier blieb.",
    "miejsce": "Mszana Dolna, Nachbarpfarrei",
    "rok_tekst": "1907"
+  },
+  "dom-42": {
+   "tytul": "Fünf Generationen aus Haus Nr. 42",
+   "zajawka": "Erst die Familie Zawada, dann die Rapacz, dann die Niedośpiał. Typhus, der Winter 1847 und sechs Waisen, eine Doppelhochzeit über Kreuz und Geschwister, die ihr Leben im Elternhaus als Einlieger beschlossen.",
+   "znacznik": "Jurków, Haus Nr. 42 · 1785–1939 · neue Geschichte aus den Kirchenbüchern",
+   "lead": "Unter der Nummer 42 in Jurków verzeichneten die Bücher ab 1785 über hundert Taufen, Trauungen und Begräbnisse. Vier Generationen lang lebte hier die Familie Rapacz, dann ging das Haus über eine Tochter an die Familie Niedośpiał.",
+   "miejsce": "Jurków, Haus Nr. 42",
+   "rok_tekst": "1785–1939"
+  },
+  "kolej-jasna": {
+   "tytul": "Zwei Bahnbauten durch Jasna",
+   "zajawka": "1884 tötete beim Graben der Bahntrasse in Jasna die Erde einen 66-jährigen Arbeiter, und zwei Jahre später zerquetschte ein Zug den Brückenwärter. Heute werden durch dieselben Dörfer Tunnel für eine neue Strecke gebohrt.",
+   "znacznik": "Jasna und Tymbark, Pfarrei Tymbark · 1882–2026 · neue Geschichte aus den Kirchenbüchern der Nachbarpfarrei und weiteren Quellen",
+   "lead": "Die Strecke von Żywiec nach Nowy Sącz wurde in zwei Jahren gebaut, mit Schaufeln und den Händen von Einheimischen und Zugezogenen. Die Bücher der Pfarrei Tymbark bewahren ihre Opfer und die ersten Eisenbahner. Nach 140 Jahren wird hier zum zweiten Mal eine Bahn gebaut.",
+   "miejsce": "Jasna und Tymbark, Nachbarpfarrei",
+   "rok_tekst": "1882–2026"
   }
  }
 }

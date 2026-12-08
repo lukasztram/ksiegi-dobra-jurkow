@@ -513,6 +513,22 @@
    "lead": "Una inscripción del libro de defunciones de Mszana Dolna no se parece a ninguna otra. Se refiere a un hombre que llegó con un circo y se quedó aquí para siempre.",
    "miejsce": "Mszana Dolna, parroquia vecina",
    "rok_tekst": "1907"
+  },
+  "dom-42": {
+   "tytul": "Cinco generaciones del número 42",
+   "zajawka": "Los Zawada, luego los Rapacz, luego los Niedośpiał. El tifus, el invierno de 1847 y seis huérfanos, dos bodas cruzadas y unos hermanos que acabaron sus días como inquilinos en la casa familiar.",
+   "znacznik": "Jurków, casa n.º 42 · 1785–1939 · historia nueva sacada de los libros",
+   "lead": "En el número 42 de Jurków, los libros registraron desde 1785 más de cien bautismos, bodas y entierros. Durante cuatro generaciones vivieron aquí los Rapacz, y después la casa pasó, a través de una hija, a los Niedośpiał.",
+   "miejsce": "Jurków, casa n.º 42",
+   "rok_tekst": "1785–1939"
+  },
+  "kolej-jasna": {
+   "tytul": "Dos obras del ferrocarril en Jasna",
+   "zajawka": "En 1884, mientras se cavaba la vía en Jasna, la tierra mató a un obrero de 66 años, y dos años después un tren aplastó al guarda de un puente. Hoy, a través de esos mismos pueblos, se excavan los túneles de una nueva línea.",
+   "znacznik": "Jasna y Tymbark, parroquia de Tymbark · 1882–2026 · historia nueva sacada de los libros de una parroquia vecina y de otras fuentes",
+   "lead": "La línea de Żywiec a Nowy Sącz se construyó en dos años, a pala y con las manos de gente del lugar y de forasteros. Los libros de la parroquia de Tymbark guardaron la memoria de sus víctimas y de los primeros ferroviarios. 140 años después, el ferrocarril se construye aquí por segunda vez.",
+   "miejsce": "Jasna y Tymbark, parroquia vecina",
+   "rok_tekst": "1882–2026"
   }
  }
 }
