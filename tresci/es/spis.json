@@ -529,6 +529,54 @@
    "lead": "La línea de Żywiec a Nowy Sącz se construyó en dos años, a pala y con las manos de gente del lugar y de forasteros. Los libros de la parroquia de Tymbark guardaron la memoria de sus víctimas y de los primeros ferroviarios. 140 años después, el ferrocarril se construye aquí por segunda vez.",
    "miejsce": "Jasna y Tymbark, parroquia vecina",
    "rok_tekst": "1882–2026"
+  },
+  "utonieci-1812": {
+   "tytul": "Los nueve del 25 de septiembre",
+   "zajawka": "Un solo día de 1812 se ahogaron nueve personas de Słopnice. La mayoría no llegaba a los veinte años. El sacerdote no escribió dónde ni cómo. Unas semanas antes, una inundación había arrancado más de cincuenta puentes en el distrito de Nowy Sącz.",
+   "znacznik": "Parroquia de Słopnice · 25 de septiembre de 1812 · historia nueva sacada de los libros de una parroquia vecina",
+   "lead": "Según los libros, los más jóvenes tenían quince años; el mayor, treinta y ocho. Solo con los dos libros juntos se ve que ese día se ahogaron nueve personas de un mismo pueblo.",
+   "miejsce": "parroquia vecina de Słopnice",
+   "rok_tekst": "25 de septiembre de 1812"
+  },
+  "slopnice-1847": {
+   "tytul": "Słopnice, año 1847",
+   "zajawka": "Normalmente morían aquí algo menos de sesenta personas al año. En 1847, la última inscripción del libro de defunciones lleva el número 454. Murieron también el párroco y el organista.",
+   "znacznik": "Parroquia de Słopnice · 1847–1848 · historia nueva sacada de los libros de una parroquia vecina",
+   "lead": "El 9 de junio se anotó a una mujer sin nombre, muerta de hambre en un campo de la casa señorial. Nueve días después murió el párroco.",
+   "miejsce": "parroquia vecina de Słopnice",
+   "rok_tekst": "1847–1848"
+  },
+  "mogielica-1892": {
+   "tytul": "Perdida en el Mogielica",
+   "zajawka": "Katarzyna, una niña de ocho años de Słopnice, entró en primavera en el bosque del Mogielica. No la encontraron hasta el sexto día.",
+   "znacznik": "Parroquia de Słopnice · 29 de abril de 1892 · historia nueva sacada de los libros de una parroquia vecina",
+   "lead": "Medio año antes había muerto su madre. El sacerdote anotó la muerte de la niña en una sola frase, y en ella está el nombre de la montaña.",
+   "miejsce": "parroquia vecina de Słopnice",
+   "rok_tekst": "29 de abril de 1892"
+  },
+  "lipiec-1851": {
+   "tytul": "Una rama, un cerezo y un buey",
+   "zajawka": "En doce días de julio de 1851, tres personas de Słopnice murieron en tareas cotidianas. El sacerdote describió cada vez cómo.",
+   "znacznik": "Parroquia de Słopnice · julio de 1851 · historia nueva sacada de los libros de una parroquia vecina",
+   "lead": "En uno de los accidentes, el sacerdote no estaba seguro de que la palabra latina bastara. Añadió entre paréntesis: «wiśnia», cerezo.",
+   "miejsce": "parroquia vecina de Słopnice",
+   "rok_tekst": "julio de 1851"
+  },
+  "sniezyce-1854": {
+   "tytul": "Nieve en noviembre",
+   "zajawka": "En noviembre de 1854, la nieve y el frío mataron en Słopnice a cuatro personas en doce días. La más joven tenía cinco años y medio.",
+   "znacznik": "Parroquia de Słopnice · 1853–1855 · historia nueva sacada de los libros de una parroquia vecina",
+   "lead": "Una mendiga y su hija murieron de frío el mismo día. Al día siguiente, la nieve sepultó a una mujer de la otra parte del pueblo.",
+   "miejsce": "parroquia vecina de Słopnice",
+   "rok_tekst": "1853–1855"
+  },
+  "dwie-ksiegi": {
+   "tytul": "Un pueblo, dos libros",
+   "zajawka": "Słopnice tenía dos partes, dos numeraciones de casas y dos libros de defunciones. Los sacerdotes a veces se equivocaban y dejaban tras de sí tachaduras.",
+   "znacznik": "Parroquia de Słopnice · 1785–1834 · historia nueva sacada de los libros de una parroquia vecina",
+   "lead": "En un libro, un hombre cayó de un roble; en el otro, de un haya. Los dos describen la misma muerte.",
+   "miejsce": "parroquia vecina de Słopnice",
+   "rok_tekst": "1785–1834"
   }
  }
 }

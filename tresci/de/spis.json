@@ -529,6 +529,54 @@
    "lead": "Die Strecke von Żywiec nach Nowy Sącz wurde in zwei Jahren gebaut, mit Schaufeln und den Händen von Einheimischen und Zugezogenen. Die Bücher der Pfarrei Tymbark bewahren ihre Opfer und die ersten Eisenbahner. Nach 140 Jahren wird hier zum zweiten Mal eine Bahn gebaut.",
    "miejsce": "Jasna und Tymbark, Nachbarpfarrei",
    "rok_tekst": "1882–2026"
+  },
+  "utonieci-1812": {
+   "tytul": "Die neun vom 25. September",
+   "zajawka": "An einem einzigen Tag des Jahres 1812 ertranken neun Menschen aus Słopnice. Die meisten waren keine zwanzig Jahre alt. Der Priester schrieb nicht, wo und wie. Einige Wochen zuvor hatte ein Hochwasser im Kreis Nowy Sącz über fünfzig Brücken fortgerissen.",
+   "znacznik": "Pfarrei Słopnice · 25. September 1812 · neue Geschichte aus den Kirchenbüchern der Nachbarpfarrei",
+   "lead": "Laut Buch waren die jüngsten fünfzehn Jahre alt, der älteste achtunddreißig. Erst aus zwei Büchern zusammen sieht man, dass an diesem Tag neun Menschen aus einem Dorf ertranken.",
+   "miejsce": "Nachbarpfarrei Słopnice",
+   "rok_tekst": "25. September 1812"
+  },
+  "slopnice-1847": {
+   "tytul": "Słopnice im Jahr 1847",
+   "zajawka": "Gewöhnlich starben hier knapp sechzig Menschen im Jahr. 1847 trägt der letzte Eintrag im Sterbebuch die Nummer 454. Auch der Pfarrer und der Organist starben.",
+   "znacznik": "Pfarrei Słopnice · 1847–1848 · neue Geschichte aus den Kirchenbüchern der Nachbarpfarrei",
+   "lead": "Am 9. Juni wurde eine namenlose Frau eingetragen, die auf einem Feld des Gutshofs an Hunger gestorben war. Neun Tage später starb der Pfarrer.",
+   "miejsce": "Nachbarpfarrei Słopnice",
+   "rok_tekst": "1847–1848"
+  },
+  "mogielica-1892": {
+   "tytul": "Verirrt auf der Mogielica",
+   "zajawka": "Die achtjährige Katarzyna aus Słopnice ging im Frühling in den Wald auf der Mogielica. Gefunden wurde sie erst am sechsten Tag.",
+   "znacznik": "Pfarrei Słopnice · 29. April 1892 · neue Geschichte aus den Kirchenbüchern der Nachbarpfarrei",
+   "lead": "Ein halbes Jahr zuvor war ihre Mutter gestorben. Den Tod des Mädchens hielt der Priester in einem einzigen Satz fest, in dem der Name des Berges steht.",
+   "miejsce": "Nachbarpfarrei Słopnice",
+   "rok_tekst": "29. April 1892"
+  },
+  "lipiec-1851": {
+   "tytul": "Ast, Kirschbaum und Ochse",
+   "zajawka": "Innerhalb von zwölf Julitagen des Jahres 1851 kamen drei Menschen aus Słopnice bei alltäglichen Arbeiten ums Leben. Der Priester beschrieb jedes Mal, wie.",
+   "znacznik": "Pfarrei Słopnice · Juli 1851 · neue Geschichte aus den Kirchenbüchern der Nachbarpfarrei",
+   "lead": "Bei einem der Unfälle war sich der Priester nicht sicher, ob das lateinische Wort genügt. In Klammern fügte er hinzu: „wiśnia“, Sauerkirsche.",
+   "miejsce": "Nachbarpfarrei Słopnice",
+   "rok_tekst": "Juli 1851"
+  },
+  "sniezyce-1854": {
+   "tytul": "Schnee im November",
+   "zajawka": "Im November 1854 töteten Schnee und Frost in Słopnice vier Menschen in zwölf Tagen. Das jüngste Opfer war fünfeinhalb Jahre alt.",
+   "znacznik": "Pfarrei Słopnice · 1853–1855 · neue Geschichte aus den Kirchenbüchern der Nachbarpfarrei",
+   "lead": "Eine Bettlerin und ihre Tochter erfroren am selben Tag. Am Tag darauf verschüttete der Schnee eine Frau aus dem anderen Teil des Dorfes.",
+   "miejsce": "Nachbarpfarrei Słopnice",
+   "rok_tekst": "1853–1855"
+  },
+  "dwie-ksiegi": {
+   "tytul": "Ein Dorf, zwei Bücher",
+   "zajawka": "Słopnice hatte zwei Teile, zwei Reihen von Hausnummern und zwei Sterbebücher. Die Priester irrten sich manchmal und hinterließen Streichungen.",
+   "znacznik": "Pfarrei Słopnice · 1785–1834 · neue Geschichte aus den Kirchenbüchern der Nachbarpfarrei",
+   "lead": "In dem einen Buch fiel ein Mann von einer Eiche, in dem anderen von einer Buche. Beide beschreiben denselben Tod.",
+   "miejsce": "Nachbarpfarrei Słopnice",
+   "rok_tekst": "1785–1834"
   }
  }
 }

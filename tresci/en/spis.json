@@ -529,6 +529,54 @@
    "lead": "The line from Żywiec to Nowy Sącz was built in two years, with spades and the hands of locals and newcomers. The registers of Tymbark parish remembered its victims and its first railroad men. After 140 years the railroad is being built here a second time.",
    "miejsce": "Jasna and Tymbark, neighboring parish",
    "rok_tekst": "1882–2026"
+  },
+  "utonieci-1812": {
+   "tytul": "The Nine of September 25",
+   "zajawka": "On a single day in 1812, nine people from Słopnice drowned. Most of them were under twenty. The priest did not write where or how. A few weeks earlier, a flood had torn away more than fifty bridges in the Sącz district.",
+   "znacznik": "Słopnice parish · September 25, 1812 · a new story from the registers of a neighboring parish",
+   "lead": "According to the register, the youngest were fifteen, the oldest thirty-eight. Only the two registers together show that nine people from one village drowned that day.",
+   "miejsce": "the neighboring parish of Słopnice",
+   "rok_tekst": "September 25, 1812"
+  },
+  "slopnice-1847": {
+   "tytul": "Słopnice, 1847",
+   "zajawka": "Usually just under sixty people a year died here. In 1847 the last entry in the death register is number 454. The parish priest and the organist died too.",
+   "znacznik": "Słopnice parish · 1847–1848 · a new story from the registers of a neighboring parish",
+   "lead": "On June 9 a nameless woman was recorded, dead of hunger in a field of the manor. Nine days later the parish priest died.",
+   "miejsce": "the neighboring parish of Słopnice",
+   "rok_tekst": "1847–1848"
+  },
+  "mogielica-1892": {
+   "tytul": "Lost on Mogielica",
+   "zajawka": "In spring, eight-year-old Katarzyna from Słopnice went into the forest on Mogielica. She was found only on the sixth day.",
+   "znacznik": "Słopnice parish · April 29, 1892 · a new story from the registers of a neighboring parish",
+   "lead": "Her mother had died half a year earlier. The priest recorded the girl’s death in a single sentence that contains the name of the mountain.",
+   "miejsce": "the neighboring parish of Słopnice",
+   "rok_tekst": "April 29, 1892"
+  },
+  "lipiec-1851": {
+   "tytul": "A Branch, a Cherry Tree, and an Ox",
+   "zajawka": "Within twelve days in July 1851, three people from Słopnice were killed while going about ordinary tasks. Each time, the priest described how.",
+   "znacznik": "Słopnice parish · July 1851 · a new story from the registers of a neighboring parish",
+   "lead": "For one of the accidents, the priest was not sure that the Latin word would be enough. He added in parentheses: “wiśnia,” cherry tree.",
+   "miejsce": "the neighboring parish of Słopnice",
+   "rok_tekst": "July 1851"
+  },
+  "sniezyce-1854": {
+   "tytul": "Snow in November",
+   "zajawka": "In November 1854, snow and frost killed four people in Słopnice in twelve days. The youngest was five and a half.",
+   "znacznik": "Słopnice parish · 1853–1855 · a new story from the registers of a neighboring parish",
+   "lead": "A beggar woman and her daughter froze to death on the same day. The next day, snow buried a woman from the other part of the village.",
+   "miejsce": "the neighboring parish of Słopnice",
+   "rok_tekst": "1853–1855"
+  },
+  "dwie-ksiegi": {
+   "tytul": "One Village, Two Registers",
+   "zajawka": "Słopnice had two parts, two sets of house numbers, and two death registers. The priests sometimes made mistakes and left crossed-out entries behind.",
+   "znacznik": "Słopnice parish · 1785–1834 · a new story from the registers of a neighboring parish",
+   "lead": "In one register a man fell from an oak, in the other from a beech. Both describe the same death.",
+   "miejsce": "the neighboring parish of Słopnice",
+   "rok_tekst": "1785–1834"
   }
  }
 }
