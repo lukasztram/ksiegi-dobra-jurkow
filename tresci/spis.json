@@ -1090,6 +1090,108 @@
       "znacznik": "Mszana Dolna · 1907 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "Jeden wpis w księdze zmarłych Mszany Dolnej nie pasuje do żadnego innego. Dotyczy człowieka, który przyjechał z cyrkiem i został tu na zawsze.",
       "cytat_obrazek": "Gustavus Farkas (dyrektor cyrku) · 36 an."
+    },
+    {
+      "id": "utonieci-1812",
+      "rok": 1812,
+      "rok_tekst": "25 września 1812",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Dziewięcioro z 25 września",
+      "zajawka": "Jednego dnia 1812 roku utonęło dziewięcioro młodych ludzi ze Słopnic. Ksiądz nie napisał gdzie ani jak. Ślad zostawiła kolejność wpisów w dwóch księgach.",
+      "tematy": [
+        "zywioly",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 25 września 1812 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Najmłodsi mieli piętnaście lat, najstarszy trzydzieści osiem. Dopiero z dwóch ksiąg razem widać, że tego dnia utonęło dziewięć osób z jednej wsi.",
+      "cytat_obrazek": "Suffocatus in aqua · 25 IX 1812"
+    },
+    {
+      "id": "slopnice-1847",
+      "rok": 1847,
+      "rok_tekst": "1847–1848",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Słopnice, rok 1847",
+      "zajawka": "Zwykle umierało tu niecałe sześćdziesiąt osób rocznie. W 1847 roku ostatni wpis w księdze zmarłych ma numer 454. Zmarli też proboszcz i organista.",
+      "tematy": [
+        "zaraza",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 1847–1848 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "9 czerwca zapisano bezimienną kobietę, zmarłą z głodu na dworskim polu. Dziewięć dni później zmarł proboszcz.",
+      "cytat_obrazek": "Sine nomine et cognomine · inedia et fame"
+    },
+    {
+      "id": "mogielica-1892",
+      "rok": 1892,
+      "rok_tekst": "29 kwietnia 1892",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Zabłądziła na Mogielicy",
+      "zajawka": "Ośmioletnia Katarzyna ze Słopnic weszła wiosną w las na Mogielicy. Znaleziono ją dopiero szóstego dnia.",
+      "tematy": [
+        "zywioly",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 29 kwietnia 1892 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Pół roku wcześniej zmarła jej matka. Ksiądz zapisał śmierć dziewczynki jednym zdaniem, w którym jest nazwa góry.",
+      "cytat_obrazek": "Erravit in silva Mogielica"
+    },
+    {
+      "id": "lipiec-1851",
+      "rok": 1851,
+      "rok_tekst": "lipiec 1851",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Gałąź, wiśnia i wół",
+      "zajawka": "W ciągu dwunastu dni lipca 1851 roku trzy osoby ze Słopnic zginęły przy zwykłych zajęciach. Ksiądz za każdym razem opisał jak.",
+      "tematy": [
+        "ludzie",
+        "slowa"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · lipiec 1851 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Przy jednym z wypadków zabrakło księdzu pewności, czy łacińskie słowo wystarczy. Dopisał w nawiasie: wiśnia.",
+      "cytat_obrazek": "de ceraso (wisnia) cadens"
+    },
+    {
+      "id": "sniezyce-1854",
+      "rok": 1854,
+      "rok_tekst": "1853–1855",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Śnieg w listopadzie",
+      "zajawka": "W listopadzie 1854 roku śnieg i mróz zabiły w Słopnicach cztery osoby w dwanaście dni. Najmłodsza miała pięć i pół roku.",
+      "tematy": [
+        "zywioly",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 1853–1855 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Żebraczka i jej córka zamarzły tego samego dnia. Nazajutrz śnieg zasypał kobietę z drugiej części wsi.",
+      "cytat_obrazek": "eundo frigore interiit"
+    },
+    {
+      "id": "dwie-ksiegi",
+      "rok": 1800,
+      "rok_tekst": "1785–1834",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Jedna wieś, dwie księgi",
+      "zajawka": "Słopnice miały dwie części, dwie numeracje domów i dwie księgi zmarłych. Księża czasem się mylili i zostawiali po sobie skreślenia.",
+      "tematy": [
+        "slowa",
+        "dwor"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 1785–1834 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "W jednej księdze człowiek spadł z dębu, w drugiej z buka. Obie opisują tę samą śmierć.",
+      "cytat_obrazek": "ex Parte Regali"
     }
   ]
 }
