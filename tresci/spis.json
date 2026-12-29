@@ -1224,6 +1224,56 @@
       "znacznik": "Parafia Słopnice · 1897 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "29 września 1897 roku ochrzczono w Słopnicach dziewiętnastoletnią Żydówkę Esterę Schancer. Chrzestni pochodzili z dworów, a chrztu udzielił przełożony krakowskich kapucynów.",
       "cytat_obrazek": "Baptisata est judea Estera"
+    },
+    {
+      "id": "trzy-polozne",
+      "rok": 1832,
+      "rok_tekst": "1832–1899",
+      "miejsce": "Chyszówki",
+      "tytul": "Trzy położne z jednej rodziny",
+      "zajawka": "Matka i dwie córki z Chyszówek przyjęły 139 dzieci, w tym własne wnuki, bratanków i siostrzenice. Każda pracowała prawie do śmierci.",
+      "tematy": [
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Chyszówki · 1832–1899 · nowa historia z ksiąg",
+      "lead": "Katarzyna Brzeniowa przyjęła w Chyszówkach 76 dzieci w niecałe cztery lata. Potem położnymi zostały dwie jej córki, a na koniec siostrzenica po drugiej stronie Mogielicy.",
+      "cytat_obrazek": "Catharina Brzeniowa non examinata"
+    },
+    {
+      "id": "utonal-na-morzu",
+      "rok": 1883,
+      "rok_tekst": "1883",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Utonął na morzu",
+      "zajawka": "Łukasz Wojciesak ze Słopnic nie dopłynął do Ameryki. Data z dopisku w księdze chrztów pasuje do katastrofy parowca „Cimbria”.",
+      "tematy": [
+        "daleko",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 1883 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "W styczniu 1883 roku dwudziestotrzyletni Łukasz Wojciesak ze Słopnic Królewskich płynął do Ameryki i utonął. Został po nim jeden dopisek w księdze chrztów. Jego data pasuje do katastrofy parowca „Cimbria”.",
+      "cytat_obrazek": "na morzu w drodze do Ameryki"
+    },
+    {
+      "id": "slopnice-1918",
+      "rok": 1918,
+      "rok_tekst": "1914–1919",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Hiszpanka i czerwonka",
+      "zajawka": "Bitwa pod Limanową zostawiła w księgach zmarłych Słopnic dwa wpisy. Hiszpanka i czerwonka zabrały potem ponad sto pięćdziesiąt osób.",
+      "tematy": [
+        "zaraza",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 1914–1919 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Front przeszedł tuż obok Słopnic, a w księgach zmarłych zostały po nim dwa wpisy. Dwie choroby z końca wojny i pierwszego roku po niej zabrały w trzynaście miesięcy ponad sto pięćdziesiąt osób.",
+      "cytat_obrazek": "Ignotum · 1 militaris equitalis"
     }
   ]
 }
