@@ -1230,16 +1230,33 @@
       "rok": 1832,
       "rok_tekst": "1832–1901",
       "miejsce": "Chyszówki",
-      "tytul": "Trzy położne z jednej rodziny",
-      "zajawka": "Matka i dwie córki z Chyszówek przyjęły 139 dzieci, w tym własne wnuki, bratanków i siostrzenice. Każda pracowała prawie do śmierci.",
+      "tytul": "Cztery położne z jednej rodziny",
+      "zajawka": "Matka i trzy córki z Chyszówek przyjęły 149 dzieci, w tym własne wnuki, bratanków i siostrzenice. Żadna nie żyła dłużej niż pięćdziesiąt lat.",
       "tematy": [
         "ludzie"
       ],
       "zrodlo": "nowa",
       "gotowa": true,
       "znacznik": "Chyszówki · 1832–1901 · nowa historia z ksiąg",
-      "lead": "Katarzyna Brzeniowa przyjęła w Chyszówkach 76 dzieci w niecałe cztery lata. Potem położnymi zostały dwie jej córki, a na koniec siostrzenica po drugiej stronie Mogielicy.",
+      "lead": "Katarzyna Brzeniowa przyjęła w Chyszówkach 76 dzieci w niecałe cztery lata. Potem położnymi zostały trzy jej córki, a na koniec siostrzenica po drugiej stronie Mogielicy.",
       "cytat_obrazek": "Catharina Brzeniowa non examinata"
+    },
+    {
+      "id": "trzy-nazwiska-reginy",
+      "rok": 1851,
+      "rok_tekst": "1804–1904",
+      "miejsce": "Chyszówki",
+      "tytul": "Trzy nazwiska Reginy",
+      "zajawka": "Regina z Chyszówek straciła w siedem tygodni dwie córki i męża. Potem przyjmowała na świat cudze dzieci, a księga zna ją pod trzema nazwiskami.",
+      "tematy": [
+        "ludzie",
+        "zaraza"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Chyszówki · 1804–1904 · nowa historia z ksiąg",
+      "lead": "Matka i dwie siostry Reginy z Brzeniów były położnymi. Ona też nią została, ale ksiądz wpisywał ją raz jako Surmę, raz jako Czopek, a raz jako Brzeń.",
+      "cytat_obrazek": "Regina Surma consors Francisci"
     },
     {
       "id": "utonal-na-morzu",
