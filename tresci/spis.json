@@ -1192,6 +1192,38 @@
       "znacznik": "Parafia Słopnice · 1785–1834 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "W jednej księdze człowiek spadł z dębu, w drugiej z buka. Obie opisują tę samą śmierć.",
       "cytat_obrazek": "ex Parte Regali"
+    },
+    {
+      "id": "rachela-1840",
+      "rok": 1840,
+      "rok_tekst": "1839–1892",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Rachela zostaje Anną",
+      "zajawka": "Proboszcz Słopnic ochrzcił w niespełna siedem lat pięcioro dorosłych Żydów. Rachela Führer wyszła za kowala i przeżyła we wsi pół wieku.",
+      "tematy": [
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 1839–1892 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "W latach 1839–1846 proboszcz Słopnic ochrzcił pięcioro dorosłych Żydów. Rachela Führer wyszła potem za kowala i przeżyła we wsi pół wieku. Gdy umarła, ksiądz wciąż dopisał w nawiasie: neofitka.",
+      "cytat_obrazek": "Anna nata Führer (neophita)"
+    },
+    {
+      "id": "estera-1897",
+      "rok": 1897,
+      "rok_tekst": "1897",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Cztery imiona Estery",
+      "zajawka": "Dziewiętnastoletnią Żydówkę ochrzcił w Słopnicach przełożony krakowskich kapucynów. Do chrztu trzymał ją dziedzic Tymbarku.",
+      "tematy": [
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 1897 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "29 września 1897 roku ochrzczono w Słopnicach dziewiętnastoletnią Żydówkę Esterę Schancer. Chrzestni pochodzili z dworów, a chrztu udzielił przełożony krakowskich kapucynów.",
+      "cytat_obrazek": "Baptisata est judea Estera"
     }
   ]
 }
