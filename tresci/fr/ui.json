@@ -12,7 +12,7 @@
  "data": "{d} {m} {r}",
 
  "nazwa": "Ce que disent les registres de la paroisse de Dobra et Jurków",
- "opis": "Des histoires vraies d’habitants de la paroisse de Dobra et Jurków, lues dans les registres des baptêmes, des mariages et des sépultures de 1678 à 1926.",
+ "opis": "Des histoires vraies d’habitants de la paroisse de Dobra et Jurków, lues dans les registres des baptêmes, des mariages et des sépultures de 1634 à 1926.",
  "brand_html": "Ce que disent les registres <i>de la paroisse de Dobra et Jurków</i>",
  "skip": "Aller au contenu",
  "nav_aria": "Principale",
@@ -20,23 +20,23 @@
  "nav_ksiegi": "Registres",
  "nav_o": "À propos",
  "jezyki_aria": "Versions linguistiques",
- "stopka_opis": "histoires tirées des registres paroissiaux de 1678 à 1926",
+ "stopka_opis": "histoires tirées des registres paroissiaux de 1634 à 1926",
  "stopka_zrodla": "Scans des registres : le site Metryki de la Société généalogique polonaise (PTG), uniquement par des liens. Je lis les registres avec l’aide de Claude, un assistant d’intelligence artificielle.",
  "stopka_tlumaczenie": "Cette version a été traduite du polonais avec l’aide de Claude ; en cas de divergence, le texte polonais fait foi.",
 
  "hero_eyebrow": "Dobra · Jurków · Chyszówki · Półrzeczki · Gruszowiec · Porąbka · Wilczyce · Zadziele · Łostówka",
  "hero_h1_html": "Ce que disent les registres <em>de la paroisse de Dobra et Jurków</em>",
- "hero_dek": "Des histoires vraies de gens de nos villages, lues dans les registres des baptêmes, des mariages et des sépultures de 1678 à 1926. Et aussi ce que les prêtres notaient dans les marges.",
+ "hero_dek": "Des histoires vraies de gens de nos villages, lues dans les registres des baptêmes, des mariages et des sépultures de 1634 à 1926. Et aussi ce que les prêtres notaient dans les marges.",
  "epigraf_przeklad": "Ici commence le registre paroissial, après l’incendie de l’église.",
  "epigraf_cite": "Dobra, 1678 · première page du plus ancien registre conservé",
  "dane_html": [
   "<b>plus de 54 000</b> actes des registres de la paroisse",
-  "<b>près de 17 000</b> des paroisses voisines",
-  "registres de <b>1678 à 1944</b>",
+  "<b>près de 73 000</b> des paroisses voisines",
+  "registres de <b>1618 à 1944</b>",
   "histoires jusqu’en <b>1926</b>",
   "chacune avec <b>sa cote et son scan</b>"
  ],
- "odsylacz_ksiegi_html": "Quels registres ont été conservés et lesquels sont déjà transcrits, y compris ceux des paroisses voisines de Mszana Dolna, de Niedźwiedź et de Słopnice : <a href=\"{ksiegi}\">onglet Registres →</a>",
+ "odsylacz_ksiegi_html": "Quels registres ont été conservés et lesquels sont déjà transcrits, y compris ceux des paroisses voisines de Mszana Dolna, de Niedźwiedź, de Słopnice et de Tymbark : <a href=\"{ksiegi}\">onglet Registres →</a>",
 
  "historie_h2": "Histoires",
  "historie_p": "Les unes après les autres, comme dans un registre. Cliquez sur une histoire pour la lire.",

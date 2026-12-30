@@ -111,7 +111,7 @@ def main():
     spis = json.loads((KAT / 'tresci' / 'spis.json').read_text(encoding='utf-8'))
     WYNIK.mkdir(exist_ok=True)
     obrazek(WYNIK / 'start.png', 'Co mówią księgi', 'parafii Dobra i Jurków',
-            'Prawdziwe historie z ksiąg metrykalnych · 1678–1926',
+            'Prawdziwe historie z ksiąg metrykalnych · 1634–1926',
             'Incipit Liber Metrices post combustionem Ecclesiae')
     n = 1
     for h in spis['historie']:

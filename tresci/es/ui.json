@@ -12,7 +12,7 @@
  "data": "{d} de {m} de {r}",
 
  "nazwa": "Lo que cuentan los libros de la parroquia de Dobra y Jurków",
- "opis": "Historias reales de la gente de la parroquia de Dobra y Jurków, leídas en los libros de bautismos, matrimonios y entierros de 1678 a 1926.",
+ "opis": "Historias reales de la gente de la parroquia de Dobra y Jurków, leídas en los libros de bautismos, matrimonios y entierros de 1634 a 1926.",
  "brand_html": "Lo que cuentan los libros <i>de la parroquia de Dobra y Jurków</i>",
  "skip": "Saltar al contenido",
  "nav_aria": "Principal",
@@ -20,23 +20,23 @@
  "nav_ksiegi": "Libros",
  "nav_o": "Acerca del sitio",
  "jezyki_aria": "Idiomas",
- "stopka_opis": "historias de los libros parroquiales de 1678 a 1926",
+ "stopka_opis": "historias de los libros parroquiales de 1634 a 1926",
  "stopka_zrodla": "Escaneos de los libros: el sitio Metryki de la Sociedad Genealógica Polaca (PTG), solo mediante enlaces. Leo los libros con la ayuda de Claude, un asistente de inteligencia artificial.",
  "stopka_tlumaczenie": "Esta versión se ha traducido del polaco con la ayuda de Claude; en caso de discrepancia, prevalece el texto polaco.",
 
  "hero_eyebrow": "Dobra · Jurków · Chyszówki · Półrzeczki · Gruszowiec · Porąbka · Wilczyce · Zadziele · Łostówka",
  "hero_h1_html": "Lo que cuentan los libros <em>de la parroquia de Dobra y Jurków</em>",
- "hero_dek": "Historias reales de la gente de nuestros pueblos, leídas en los libros de bautismos, matrimonios y entierros de 1678 a 1926. También lo que los sacerdotes añadían en los márgenes.",
+ "hero_dek": "Historias reales de la gente de nuestros pueblos, leídas en los libros de bautismos, matrimonios y entierros de 1634 a 1926. También lo que los sacerdotes añadían en los márgenes.",
  "epigraf_przeklad": "Comienza el libro de registros después del incendio de la iglesia.",
  "epigraf_cite": "Dobra, 1678 · primera página del libro más antiguo que se conserva",
  "dane_html": [
   "<b>más de 54 mil</b> inscripciones de los libros de la parroquia",
-  "<b>casi 17 mil</b> de parroquias vecinas",
-  "libros de los años <b>1678–1944</b>",
+  "<b>casi 73 mil</b> de parroquias vecinas",
+  "libros de los años <b>1618–1944</b>",
   "historias hasta el año <b>1926</b>",
   "cada una con <b>signatura y escaneo</b>"
  ],
- "odsylacz_ksiegi_html": "Qué libros se han conservado y cuáles están ya transcritos, incluidos los de las parroquias vecinas de Mszana Dolna, Niedźwiedź y Słopnice: <a href=\"{ksiegi}\">pestaña Libros →</a>",
+ "odsylacz_ksiegi_html": "Qué libros se han conservado y cuáles están ya transcritos, incluidos los de las parroquias vecinas de Mszana Dolna, Niedźwiedź, Słopnice y Tymbark: <a href=\"{ksiegi}\">pestaña Libros →</a>",
 
  "historie_h2": "Historias",
  "historie_p": "En orden, como en el libro. Haz clic en una historia para leerla.",

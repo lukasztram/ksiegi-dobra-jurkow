@@ -1,6 +1,6 @@
 # Co mówią księgi parafii Dobra i Jurków
 
-Strona z prawdziwymi historiami z ksiąg metrykalnych parafii Dobra i Jurków (1678–1926).
+Strona z prawdziwymi historiami z ksiąg metrykalnych parafii Dobra i Jurków (1634–1926).
 
 ## Jak to działa
 

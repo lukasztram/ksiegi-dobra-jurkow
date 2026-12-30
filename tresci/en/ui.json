@@ -12,7 +12,7 @@
  "data": "{m} {d}, {r}",
 
  "nazwa": "What the Registers Tell of Dobra and Jurków Parish",
- "opis": "True stories of the people of Dobra and Jurków parish, read from the baptism, marriage, and burial registers of 1678–1926.",
+ "opis": "True stories of the people of Dobra and Jurków parish, read from the baptism, marriage, and burial registers of 1634–1926.",
  "brand_html": "What the Registers Tell <i>of Dobra and Jurków Parish</i>",
  "skip": "Skip to content",
  "nav_aria": "Main",
@@ -20,23 +20,23 @@
  "nav_ksiegi": "Registers",
  "nav_o": "About",
  "jezyki_aria": "Languages",
- "stopka_opis": "stories from the parish registers of 1678–1926",
+ "stopka_opis": "stories from the parish registers of 1634–1926",
  "stopka_zrodla": "Register scans: the Metryki website of the Polish Genealogical Society, by link only. I read the registers with the help of Claude, an AI assistant.",
  "stopka_tlumaczenie": "This English version was translated from the Polish with the help of Claude; where the two differ, the Polish text prevails.",
 
  "hero_eyebrow": "Dobra · Jurków · Chyszówki · Półrzeczki · Gruszowiec · Porąbka · Wilczyce · Zadziele · Łostówka",
  "hero_h1_html": "What the Registers Tell <em>of Dobra and Jurków Parish</em>",
- "hero_dek": "True stories of the people of our villages, read from the baptism, marriage, and burial registers of 1678–1926. And what the priests added in the margins.",
+ "hero_dek": "True stories of the people of our villages, read from the baptism, marriage, and burial registers of 1634–1926. And what the priests added in the margins.",
  "epigraf_przeklad": "Here begins the register book, after the burning of the church.",
  "epigraf_cite": "Dobra, 1678 · first page of the oldest surviving register",
  "dane_html": [
   "<b>over 54,000</b> entries from the parish registers",
-  "<b>nearly 17,000</b> from neighboring parishes",
-  "registers from <b>1678–1944</b>",
+  "<b>nearly 73,000</b> from neighboring parishes",
+  "registers from <b>1618–1944</b>",
   "stories up to <b>1926</b>",
   "each with an <b>archival reference and scan</b>"
  ],
- "odsylacz_ksiegi_html": "Which registers have survived and which have already been read, including those of the neighboring parishes of Mszana Dolna, Niedźwiedź, and Słopnice: <a href=\"{ksiegi}\">the Registers tab →</a>",
+ "odsylacz_ksiegi_html": "Which registers have survived and which have already been read, including those of the neighboring parishes of Mszana Dolna, Niedźwiedź, Słopnice, and Tymbark: <a href=\"{ksiegi}\">the Registers tab →</a>",
 
  "historie_h2": "Stories",
  "historie_p": "In order, as in the register. Click a story to read it.",

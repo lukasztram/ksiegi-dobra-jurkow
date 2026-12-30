@@ -1,5 +1,5 @@
 {
- "stan_na": "2026-11-25",
+ "stan_na": "2026-12-30",
  "wspolne": [
   {
    "typy": [
@@ -393,8 +393,8 @@
    "opis": "UMZ-1862-1867",
    "odpis": true,
    "skany": 189,
-   "wpisy": 0,
-   "status": "nieodczytana",
+   "wpisy": 6,
+   "status": "czesciowo",
    "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=3402&sy=1862&kt=1&plik=001.jpg"
   },
   {
@@ -859,7 +859,7 @@
   {
    "klucz": "jurkow",
    "nazwa": "Jurków",
-   "wpisy": 7498,
+   "wpisy": 7504,
    "ksiegi": [
     {
      "typy": [
@@ -2059,7 +2059,7 @@
     4275,
     5321
    ],
-   "wpisy": 247,
+   "wpisy": 44931,
    "ksiegi": [
     {
      "typy": [
@@ -2071,8 +2071,8 @@
      "opis": "U-1618-1728",
      "odpis": false,
      "skany": 252,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 5244,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3500&kt=1&plik=001.jpg"
     },
     {
@@ -2085,8 +2085,8 @@
      "opis": "M-1629-1779",
      "odpis": false,
      "skany": 90,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1653,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=4500&kt=1&plik=001.jpg"
     },
     {
@@ -2099,8 +2099,8 @@
      "opis": "Z-1629-1657",
      "odpis": false,
      "skany": 7,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 512,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=5500&kt=1&plik=001.jpg"
     },
     {
@@ -2113,8 +2113,8 @@
      "opis": "U-1738-1752",
      "odpis": false,
      "skany": 34,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 762,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3505&kt=1&plik=001.jpg"
     },
     {
@@ -2127,8 +2127,8 @@
      "opis": "U-1752-1766",
      "odpis": false,
      "skany": 88,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 963,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3510&kt=1&plik=001.jpg"
     },
     {
@@ -2141,8 +2141,8 @@
      "opis": "U-1766-1779",
      "odpis": false,
      "skany": 74,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1136,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3515&kt=1&plik=001.jpg"
     },
     {
@@ -2155,8 +2155,8 @@
      "opis": "M-1780-1793",
      "odpis": false,
      "skany": 22,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 86,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=4505&kt=1&plik=001.jpg"
     },
     {
@@ -2169,8 +2169,8 @@
      "opis": "Z-1780-1793",
      "odpis": false,
      "skany": 30,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 190,
+     "status": "czesciowo",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=5505&kt=1&plik=001.jpg"
     },
     {
@@ -2183,8 +2183,8 @@
      "opis": "U-1781-1793",
      "odpis": false,
      "skany": 68,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1167,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3520&kt=1&plik=001.jpg"
     },
     {
@@ -2197,8 +2197,8 @@
      "opis": "M-1785-1835",
      "odpis": false,
      "skany": 50,
-     "wpisy": 116,
-     "status": "czesciowo",
+     "wpisy": 827,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=4510&kt=1&plik=001.jpg"
     },
     {
@@ -2211,8 +2211,8 @@
      "opis": "Z-1785-1824",
      "odpis": false,
      "skany": 66,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 2045,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=5510&kt=1&plik=001.jpg"
     },
     {
@@ -2225,8 +2225,8 @@
      "opis": "U-1793-1807",
      "odpis": false,
      "skany": 58,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1073,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3525&kt=1&plik=001.jpg"
     },
     {
@@ -2239,8 +2239,8 @@
      "opis": "U-1798-1821",
      "odpis": false,
      "skany": 52,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 927,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3530&kt=1&plik=001.jpg"
     },
     {
@@ -2253,8 +2253,8 @@
      "opis": "M-1798-1842",
      "odpis": false,
      "skany": 34,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 461,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=4515&kt=1&plik=001.jpg"
     },
     {
@@ -2267,8 +2267,8 @@
      "opis": "Z-1798-1843",
      "odpis": false,
      "skany": 42,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1057,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=5515&kt=1&plik=001.jpg"
     },
     {
@@ -2281,8 +2281,8 @@
      "opis": "U-1807-1835",
      "odpis": false,
      "skany": 161,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1903,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3535&kt=1&plik=001.jpg"
     },
     {
@@ -2343,8 +2343,8 @@
      "opis": "U-1821-1838",
      "odpis": false,
      "skany": 50,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 953,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3540&kt=1&plik=001.jpg"
     },
     {
@@ -2373,8 +2373,8 @@
      "opis": "Z-1825-1843",
      "odpis": false,
      "skany": 24,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 694,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=5520&kt=1&plik=001.jpg"
     },
     {
@@ -2419,8 +2419,8 @@
      "opis": "U-1838-1854",
      "odpis": false,
      "skany": 116,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1692,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3545&kt=1&plik=001.jpg"
     },
     {
@@ -2433,8 +2433,8 @@
      "opis": "M-1843-1861",
      "odpis": false,
      "skany": 44,
-     "wpisy": 131,
-     "status": "czesciowo",
+     "wpisy": 453,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=4520&kt=1&plik=001.jpg"
     },
     {
@@ -2447,8 +2447,8 @@
      "opis": "Z-1843-1876",
      "odpis": false,
      "skany": 119,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 3288,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=5525&kt=1&plik=001.jpg"
     },
     {
@@ -2509,8 +2509,8 @@
      "opis": "U-1854-1889-Słopnice Królew.",
      "odpis": false,
      "skany": 243,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 4344,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3550&kt=1&plik=001.jpg"
     },
     {
@@ -2539,8 +2539,8 @@
      "opis": "M-1861-1879",
      "odpis": false,
      "skany": 50,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 505,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=4525&kt=1&plik=001.jpg"
     },
     {
@@ -2553,8 +2553,8 @@
      "opis": "Z-1876-1939-Słopnice Królew.",
      "odpis": false,
      "skany": 145,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 4484,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=5530&kt=1&plik=001.jpg"
     },
     {
@@ -2567,8 +2567,8 @@
      "opis": "M-1880-1923-Słopnice Królew.",
      "odpis": false,
      "skany": 98,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1288,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=4530&kt=1&plik=001.jpg"
     },
     {
@@ -2581,8 +2581,8 @@
      "opis": "U-1890-1924-Słopnice Królew.",
      "odpis": false,
      "skany": 184,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 3495,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3555&kt=1&plik=001.jpg"
     },
     {
@@ -2595,8 +2595,8 @@
      "opis": "U-1906-1924-Słopnice Szlach",
      "odpis": false,
      "skany": 148,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1185,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=3560&kt=1&plik=001.jpg"
     },
     {
@@ -2609,8 +2609,8 @@
      "opis": "Z-1906-1944-Słopnice Szlach",
      "odpis": false,
      "skany": 133,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1948,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=5535&kt=1&plik=001.jpg"
     },
     {
@@ -2623,9 +2623,477 @@
      "opis": "M-1924-1944",
      "odpis": false,
      "skany": 83,
+     "wpisy": 596,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=4535&kt=1&plik=001.jpg"
+    }
+   ]
+  },
+  {
+   "klucz": "tymbark-jasna",
+   "nazwa": "Tymbark: Jasna, Zawadka",
+   "zespoly": [
+    4274
+   ],
+   "wpisy": 11454,
+   "ksiegi": [
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3500",
+     "od": 1785,
+     "do": 1820,
+     "opis": "U-1785-1820-Jasna",
+     "odpis": false,
+     "skany": 117,
+     "wpisy": 1001,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3500&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3565",
+     "od": 1785,
+     "do": 1820,
+     "opis": "U-1785-1820-Zawadka",
+     "odpis": false,
+     "skany": 29,
+     "wpisy": 287,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3565&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "M"
+     ],
+     "sygn": "4274/4500",
+     "od": 1785,
+     "do": 1847,
+     "opis": "M-1785-1847-Jasna",
+     "odpis": false,
+     "skany": 49,
+     "wpisy": 417,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4500&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "M"
+     ],
+     "sygn": "4274/4530",
+     "od": 1785,
+     "do": 1897,
+     "opis": "M-1785-1897-Zawadka",
+     "odpis": false,
+     "skany": 45,
+     "wpisy": 235,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4530&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "Z"
+     ],
+     "sygn": "4274/5500",
+     "od": 1785,
+     "do": 1839,
+     "opis": "Z-1785-1839-Jasna",
+     "odpis": false,
+     "skany": 67,
+     "wpisy": 1134,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5500&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "Z"
+     ],
+     "sygn": "4274/5530",
+     "od": 1785,
+     "do": 1869,
+     "opis": "Z-1785-1869-Zawadka",
+     "odpis": false,
+     "skany": 46,
+     "wpisy": 576,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5530&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3505",
+     "od": 1821,
+     "do": 1837,
+     "opis": "U-1821-1837-Jasna",
+     "odpis": false,
+     "skany": 57,
+     "wpisy": 616,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3505&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3570",
+     "od": 1821,
+     "do": 1862,
+     "opis": "U-1821-1862-Zawadka",
+     "odpis": false,
+     "skany": 60,
+     "wpisy": 412,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3570&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3510",
+     "od": 1837,
+     "do": 1893,
+     "opis": "U-1837-1893-Jasna",
+     "odpis": false,
+     "skany": 194,
+     "wpisy": 2130,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3510&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "Z"
+     ],
+     "sygn": "4274/5505",
+     "od": 1840,
+     "do": 1902,
+     "opis": "Z-1840-1902-Jasna",
+     "odpis": false,
+     "skany": 98,
+     "wpisy": 1917,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5505&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "M"
+     ],
+     "sygn": "4274/4505",
+     "od": 1848,
+     "do": 1907,
+     "opis": "M-1848-1907-Jasna",
+     "odpis": false,
+     "skany": 70,
+     "wpisy": 507,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4505&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3575",
+     "od": 1862,
+     "do": 1912,
+     "opis": "U-1862-1912-Zawadka",
+     "odpis": false,
+     "skany": 67,
+     "wpisy": 578,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3575&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "Z"
+     ],
+     "sygn": "4274/5535",
+     "od": 1869,
+     "do": 1937,
+     "opis": "Z-1869-1937-Zawadka",
+     "odpis": false,
+     "skany": 44,
+     "wpisy": 600,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5535&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3515",
+     "od": 1894,
+     "do": 1916,
+     "opis": "U-1894-1916-Jasna",
+     "odpis": false,
+     "skany": 92,
+     "wpisy": 959,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3515&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "M"
+     ],
+     "sygn": "4274/4535",
+     "od": 1898,
+     "do": 1944,
+     "opis": "M-1898-1944-Zawadka",
+     "odpis": false,
+     "skany": 19,
+     "wpisy": 85,
+     "status": "odczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4535&kt=1&plik=001.jpg"
+    }
+   ]
+  },
+  {
+   "klucz": "tymbark",
+   "nazwa": "Tymbark, Zamieście",
+   "zespoly": [
+    4274
+   ],
+   "wpisy": 0,
+   "ksiegi": [
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3525",
+     "od": 1785,
+     "do": 1820,
+     "opis": "U-1785-1820-Tymbark",
+     "odpis": false,
+     "skany": 109,
      "wpisy": 0,
      "status": "nieodczytana",
-     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4275&sy=4535&kt=1&plik=001.jpg"
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3525&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3545",
+     "od": 1785,
+     "do": 1820,
+     "opis": "U-1785-1820-Zamieście",
+     "odpis": false,
+     "skany": 73,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3545&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "M"
+     ],
+     "sygn": "4274/4510",
+     "od": 1785,
+     "do": 1854,
+     "opis": "M-1785-1854-Tymbark",
+     "odpis": false,
+     "skany": 53,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4510&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "M"
+     ],
+     "sygn": "4274/4520",
+     "od": 1785,
+     "do": 1849,
+     "opis": "M-1785-1849-Zamieście",
+     "odpis": false,
+     "skany": 50,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4520&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "Z"
+     ],
+     "sygn": "4274/5510",
+     "od": 1785,
+     "do": 1839,
+     "opis": "Z-1785-1839-Tymbark",
+     "odpis": false,
+     "skany": 58,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5510&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "Z"
+     ],
+     "sygn": "4274/5520",
+     "od": 1785,
+     "do": 1839,
+     "opis": "Z-1785-1839-Zamieście",
+     "odpis": false,
+     "skany": 60,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5520&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3530",
+     "od": 1821,
+     "do": 1839,
+     "opis": "U-1821-1839-Tymbark",
+     "odpis": false,
+     "skany": 57,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3530&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3550",
+     "od": 1821,
+     "do": 1839,
+     "opis": "U-1821-1839-Zamieście",
+     "odpis": false,
+     "skany": 53,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3550&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3535",
+     "od": 1840,
+     "do": 1876,
+     "opis": "U-1840-1876-Tymbark",
+     "odpis": false,
+     "skany": 83,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3535&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3555",
+     "od": 1840,
+     "do": 1881,
+     "opis": "U-1840-1881-Zamieście",
+     "odpis": false,
+     "skany": 117,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3555&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "Z"
+     ],
+     "sygn": "4274/5515",
+     "od": 1840,
+     "do": 1916,
+     "opis": "Z-1840-1916-Tymbark",
+     "odpis": false,
+     "skany": 79,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5515&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "Z"
+     ],
+     "sygn": "4274/5525",
+     "od": 1840,
+     "do": 1907,
+     "opis": "Z-1840-1907-Zamieście",
+     "odpis": false,
+     "skany": 82,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5525&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "M"
+     ],
+     "sygn": "4274/4525",
+     "od": 1850,
+     "do": 1923,
+     "opis": "M-1850-1923-Zamieście",
+     "odpis": false,
+     "skany": 74,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4525&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "M"
+     ],
+     "sygn": "4274/4515",
+     "od": 1855,
+     "do": 1944,
+     "opis": "M-1855-1944-Tymbark",
+     "odpis": false,
+     "skany": 89,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4515&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3540",
+     "od": 1876,
+     "do": 1897,
+     "opis": "U-1876-1897-Tymbark",
+     "odpis": false,
+     "skany": 62,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3540&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3560",
+     "od": 1882,
+     "do": 1912,
+     "opis": "U-1882-1912-Zamieście",
+     "odpis": false,
+     "skany": 108,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3560&kt=1&plik=001.jpg"
+    },
+    {
+     "typy": [
+      "U"
+     ],
+     "sygn": "4274/3520",
+     "od": 1893,
+     "do": 1924,
+     "opis": "U-1893-1924-obce",
+     "odpis": false,
+     "skany": 15,
+     "wpisy": 0,
+     "status": "nieodczytana",
+     "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3520&kt=1&plik=001.jpg"
     }
    ]
   }

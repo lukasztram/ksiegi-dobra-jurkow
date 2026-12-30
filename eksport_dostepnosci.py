@@ -3,7 +3,7 @@
 
 Czyta bazę Fototeki TYLKO DO ODCZYTU i zapisuje tresci/dostepnosc.json, z którego buduj.py
 rysuje na stronie osie czasu „Jakie księgi się zachowały” (zakładka Księgi),
-razem z księgami sąsiednich parafii (Mszana Dolna, Niedźwiedź, Słopnice) pobranymi do bazy. Uruchamiać, gdy przybędzie odczytów.
+razem z księgami sąsiednich parafii (Mszana Dolna, Niedźwiedź, Słopnice, Tymbark) pobranymi do bazy. Uruchamiać, gdy przybędzie odczytów.
 
 Użycie:  python3 eksport_dostepnosci.py [ścieżka do baza.db]
 """
@@ -20,10 +20,16 @@ WSIE = [('dobra', 'Dobra'), ('jurkow', 'Jurków'), ('chyszowki', 'Chyszówki'), 
         ('gruszowiec', 'Gruszowiec'), ('porabka', 'Porąbka'), ('wilczyce', 'Wilczyce'),
         ('zadziele', 'Zadziele'), ('lostowka', 'Łostówka')]
 WSPOLNE_DLA = {'zadzielelostowka': ('zadziele', 'lostowka')}   # jedna księga dla dwóch wsi
-# sąsiednie parafie: tylko księgi pobrane do bazy (w serwisie PTG może być ich więcej)
-SASIEDNIE = [('mszana', 'Mszana Dolna', (2582, 4888)), ('niedzwiedz', 'Niedźwiedź', (4889,)),
-             ('slopnice', 'Słopnice', (4275, 5321))]
+# sąsiednie parafie: tylko księgi pobrane do bazy (w serwisie PTG może być ich więcej).
+# Czwarte pole = tylko te wsie. Tymbark ma osobne księgi dla wsi, więc idzie w dwóch blokach: odczytane i czekające;
+# w jednym odczytane zasłaniałyby na osi nieczytane. Skorowidze (4274/70xx) nie mają wsi i zostają poza spisem.
+SASIEDNIE = [('mszana', 'Mszana Dolna', (2582, 4888), None), ('niedzwiedz', 'Niedźwiedź', (4889,), None),
+             ('slopnice', 'Słopnice', (4275, 5321), None),
+             ('tymbark-jasna', 'Tymbark: Jasna, Zawadka', (4274,), ('jasna', 'zawadka')),
+             ('tymbark', 'Tymbark, Zamieście', (4274,), ('tymbark', 'zamiescie', 'obce'))]
 ODPISY = {3402, 2582, 4888, 4889, 5321}   # duplikaty i roczne odpisy akt
+# przeczytane w całości, choć wpisy są na mniejszości skanów: śluby 1785–1793 w tej księdze powtarzają 4275/4510
+PRZECZYTANE = {'4275/4505'}
 TYP = {'U': 'chrzty', 'M': 'śluby', 'Z': 'zgony'}
 
 
@@ -57,7 +63,7 @@ def ksiegi(wiersze):
             continue
         yield wies, {'typy': typy, 'sygn': f'{zesp}/{sy}', 'od': od, 'do': do or od, 'opis': opis,
                      'odpis': zesp in ODPISY, 'skany': skany, 'wpisy': wpisy,
-                     'status': status(skany, z_wp), 'url': url or ''}
+                     'status': 'odczytana' if f'{zesp}/{sy}' in PRZECZYTANE else status(skany, z_wp), 'url': url or ''}
 
 
 def main():
@@ -84,8 +90,8 @@ def main():
         'wsie': [{'klucz': k, 'nazwa': n, 'wpisy': ile.get(k, 0), 'ksiegi': wsie[k]} for k, n in WSIE],
         'sasiednie': [],
     }
-    for klucz, nazwa, zespoly in SASIEDNIE:
-        lista = [k for _, k in ksiegi(jednostki(c, zespoly))]
+    for klucz, nazwa, zespoly, tylko in SASIEDNIE:
+        lista = [k for wies, k in ksiegi(jednostki(c, zespoly)) if tylko is None or wies in tylko]
         wynik['sasiednie'].append({'klucz': klucz, 'nazwa': nazwa, 'zespoly': list(zespoly),
                                    'wpisy': sum(k['wpisy'] for k in lista), 'ksiegi': lista})
     WYNIK.write_text(json.dumps(wynik, ensure_ascii=False, indent=1), encoding='utf-8')

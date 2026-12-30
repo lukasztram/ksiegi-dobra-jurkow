@@ -1,6 +1,6 @@
 {
  "nazwa": "Ce que disent les registres de la paroisse de Dobra et Jurków",
- "opis": "Des histoires vraies d’habitants de la paroisse de Dobra et Jurków, lues dans les registres des baptêmes, des mariages et des sépultures de 1678 à 1926.",
+ "opis": "Des histoires vraies d’habitants de la paroisse de Dobra et Jurków, lues dans les registres des baptêmes, des mariages et des sépultures de 1634 à 1926.",
  "tematy": {"zaraza": "Épidémies et famine", "zywioly": "Forces de la nature", "dwor": "Manoir et presbytère", "daleko": "Loin de chez soi", "slowa": "Mots et registres", "ludzie": "Gens et familles"},
  "historie": {
   "ksiega-po-pozarze": {"tytul": "Le registre commence par un incendie", "zajawka": "L’église a brûlé pendant la nuit, et avec elle, sans doute, les registres plus anciens. Un demi-siècle plus tard, un vicaire a emporté de nuit plusieurs mois de baptêmes.", "znacznik": "Dobra · 1678 et 1733 · d’après la publication « Trzy stulecia Jurkowa » (Trois siècles de Jurków)", "lead": "Le plus ancien registre de la paroisse de Dobra s’ouvre par une note sur l’église incendiée. Un demi-siècle plus tard, un vicaire parti de nuit a emporté avec lui plusieurs mois de baptêmes.", "miejsce": "Dobra", "rok_tekst": "1678"},
