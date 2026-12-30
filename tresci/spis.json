@@ -1325,6 +1325,23 @@
       "znacznik": "Parafia Słopnice · 1838–1863 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "W zapowiedziach Cecylia Bulanda miała 19 lat, a w księdze ślubów 24. W Słopnicach postarzało się tak przed ołtarzem dwanaście panien.",
       "cytat_obrazek": "potrzebuje pozwolenia"
+    },
+    {
+      "id": "pietnascioro",
+      "rok": 1847,
+      "rok_tekst": "1846–1873",
+      "miejsce": "Chyszówki, dom nr 15",
+      "tytul": "Piętnaścioro pod numerem 15",
+      "zajawka": "Zagrodnik z rodziną, komornice, żebraczka i 78-letni żebrak. Z piętnastu osób spod jednego numeru w Chyszówkach siedem nie dożyło wiosny 1848 roku.",
+      "tematy": [
+        "ludzie",
+        "zaraza"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Chyszówki, dom nr 15 · 1846–1873 · nowa historia z ksiąg",
+      "lead": "W styczniu 1847 roku pod numerem 15 w Chyszówkach mieszkało co najmniej piętnaście osób, od niemowlęcia po 78-letniego żebraka. Po trzynastu miesiącach siedem z nich nie żyło.",
+      "cytat_obrazek": "mendica coelebs · 51 · asthma"
     }
   ]
 }
