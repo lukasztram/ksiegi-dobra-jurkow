@@ -1291,6 +1291,23 @@
       "znacznik": "Parafia Słopnice · 1914–1919 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "Front przeszedł tuż obok Słopnic, a w księgach zmarłych zostały po nim dwa wpisy. Dwie choroby z końca wojny i pierwszego roku po niej zabrały w trzynaście miesięcy ponad sto pięćdziesiąt osób.",
       "cytat_obrazek": "Ignotum · 1 militaris equitalis"
+    },
+    {
+      "id": "chyszowki-slopnice",
+      "rok": 1634,
+      "rok_tekst": "1634–1922",
+      "miejsce": "Chyszówki i Słopnice",
+      "tytul": "Do chrztu przez przełęcz",
+      "zajawka": "Do kościoła w Dobrej było bliżej i z górki, a jednak osiemnaścioro dzieci z Chyszówek ochrzczono w Słopnicach. Ślub brano u panny młodej, a chowano tam, gdzie kogo zastała śmierć.",
+      "tematy": [
+        "ludzie",
+        "daleko"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Chyszówki i Słopnice · 1634–1922 · nowa historia z ksiąg",
+      "lead": "Chyszówki należały do parafii w Dobrej, ale część dzieci niesiono do chrztu na drugą stronę góry, do Słopnic. Księgi podpowiadają dlaczego.",
+      "cytat_obrazek": "post obitum Parochi"
     }
   ]
 }
