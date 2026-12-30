@@ -1308,6 +1308,23 @@
       "znacznik": "Chyszówki i Słopnice · 1634–1922 · nowa historia z ksiąg",
       "lead": "Chyszówki należały do parafii w Dobrej, ale część dzieci niesiono do chrztu na drugą stronę góry, do Słopnic. Księgi podpowiadają dlaczego.",
       "cytat_obrazek": "post obitum Parochi"
+    },
+    {
+      "id": "dodane-lata",
+      "rok": 1843,
+      "rok_tekst": "1838–1863",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Dodane lata",
+      "zajawka": "W zapowiedziach Cecylia miała 19 lat, a na ślubie 24. Dwunastu pannom ze Słopnic przybyło przed ołtarzem od dwóch do ośmiu lat.",
+      "tematy": [
+        "ludzie",
+        "slowa"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 1838–1863 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "W zapowiedziach Cecylia Bulanda miała 19 lat, a w księdze ślubów 24. W Słopnicach postarzało się tak przed ołtarzem dwanaście panien.",
+      "cytat_obrazek": "potrzebuje pozwolenia"
     }
   ]
 }
