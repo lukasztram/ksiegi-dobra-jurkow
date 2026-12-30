@@ -72,7 +72,9 @@ body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh
 #panel .uwaga p{margin:0}
 #panel .chmura{line-height:1.75}
 .chmura span{white-space:nowrap}
+.wybor{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
 .wies{margin-top:18px}
+.wies>.drobne{margin:4px 0 0}
 .rzad{display:flex; flex-wrap:wrap; gap:8px; margin-top:9px}
 .rzad.gesty{gap:6px}
 .rzad .tab,.wiersz .tab,.tamze .tab{height:29px; min-width:32px}

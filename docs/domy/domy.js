@@ -13,7 +13,7 @@ const plik = n => { const l = $(`link[data-dane="${n}"]`); return fetch(l.href).
 
 function uruchom([T, KS]) {
 const SZ = T.roz[0], WY = T.roz[1], ZKS = 15.5;      // od tego zbliżenia widać numery wszystkich domów
-const S = {dek: null, dom: null, naz: null, szuk: ''};
+const S = {dek: null, dom: null, naz: null, szuk: '', w: null};
 
 /* ── tło: dane zapisane różnicowo ── */
 const KOD = new Uint8Array(128);
@@ -57,9 +57,11 @@ KS.d.forEach(d => d.r.concat(d.p).forEach((r, i) => {
 const poNorm = {}; Object.values(RODY).forEach(r => { const a = norm(r.n); if (!poNorm[a]) poNorm[a] = r.k; });
 const ZAKRES = [Math.min(...KS.d.map(d => d.od)), Math.max(...KS.d.map(d => d.do))];
 const KM = KS.d.filter(d => d.x != null), H = KS.hist || {};
+const WSIE = Object.keys(KS.wsie), naMapie = w => KM.some(d => d.w === w); S.w = WSIE[0];
 const wies = d => KS.wsie[d.w], domy = n => n === 1 ? 'dom' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14)) ? 'domy' : 'domów';
 const zapisy = n => n === 1 ? 'zapis' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14)) ? 'zapisy' : 'zapisów';
 const lata = (a, b) => a === b ? `${a}` : `${a}–${b}`, odc = s => s.map(([a, b]) => lata(a, b)).join(', ');
+const ileWsi = W => { const n = new Set(W.map(d => d.w)).size; return n === 1 ? 'jednej wsi' : `${['', '', 'dwóch', 'trzech', 'czterech', 'pięciu', 'sześciu', 'siedmiu', 'ośmiu', 'dziewięciu'][n]} wsiach`; };
 const wOdc = r => S.dek == null || r.s.some(([a, b]) => a <= S.dek + 9 && b >= S.dek);
 const rodziny = d => d.r.filter(wOdc), jestW = d => S.dek == null || rodziny(d).length || d.p.some(wOdc);
 const skan = i => { const [z, s, k, p] = KS.str[i].split('/'); return `https://metryki.genealodzy.pl/index.php?op=pg&amp;id=${z}&amp;sy=${s}&amp;kt=${k}&amp;plik=${p}.jpg`; };
@@ -86,7 +88,7 @@ function napisy(z) {
     return false;
   }
   const N = T.nazwy, obok = [[0, 0], [0, -1], [0, 1], [1, 0], [-1, 0], [0, -2.4], [0, 2.4], [1, -1.6], [-1, -1.6], [1, 1.6], [-1, 1.6]];
-  const wr = z < 12 ? 14 : z < 13 ? 16 : z < 14 ? 22 : z < 15 ? 28 : 34, nasze = new Set(Object.values(KS.wsie));
+  const wr = z < 12 ? 14 : z < 13 ? 16 : z < 14 ? 22 : z < 15 ? 28 : 34, nasze = new Set(WSIE.filter(naMapie).map(w => KS.wsie[w]));
   N.filter(n => n[0] === 'w' && (z >= 12.25 || !nasze.has(n[1]))).forEach(n => daj(n[1], `600 ${wr}px ${LITERY}`, wr, n[2], n[3], {proby: obok, odst: z >= 13 ? 10 : 0, kr: z >= 13 ? .82 : 1}));
   const min = z < 11 ? 2000 : z < 12 ? 1000 : z < 13 ? 900 : z < 14 ? 700 : 0;
   N.filter(n => n[0] === 's' && n[4] >= min).sort((a, b) => b[4] - a[4]).forEach(n => daj(n[4] ? `${n[1]} ${n[4]}` : n[1], `italic 500 14px ${LITERY}`, 14, n[2], n[3], {proby: [[0, -1], [0, 1], [1, 0], [-1, 0]], odst: 7, znak: 1}));
@@ -181,10 +183,11 @@ function rysujZnaki() {
   const zz = mapa.getZoom(), g = Math.pow(2, 17 - zz), wyr = wyroznione(), jasny = d => wyr ? !!wyr[d.id] : !!jestW(d);
   [warstwaZ, warstwaK, warstwaD].forEach(q => q.clearLayers()); for (const k in ZN) delete ZN[k];
   if (zz < 12.25) {
-    Object.keys(KS.wsie).forEach(w => {
-      const P = KM.filter(d => d.w === w), n = KS.d.filter(d => d.w === w && jasny(d)).length; if (!P.length) return;
-      warstwaZ.addLayer(znacznik(naMape(sr(P, 'x'), sr(P, 'y')), `<button type="button" class="znak" data-wies="${w}" aria-label="${esc(KS.wsie[w])}: ${n} ${domy(n)}. Przybliż"><b>${esc(KS.wsie[w])}</b><small>${n} ${domy(n)}</small></button>`));
-    }); return;
+    // podpisy wsi też nie mogą się zasłaniać
+    rozsun(WSIE.filter(naMapie).map(w => {
+      const P = KM.filter(d => d.w === w), n = KS.d.filter(d => d.w === w && jasny(d)).length, html = `<button type="button" class="znak" data-wies="${w}" aria-label="${esc(KS.wsie[w])}: ${n} ${domy(n)}. Przybliż"><b>${esc(KS.wsie[w])}</b><small>${n} ${domy(n)}</small></button>`, r = zmierz(html);
+      return {html, x: sr(P, 'x') / g, y: sr(P, 'y') / g, w: r[0], h: r[1]};
+    }), 5).forEach(e => warstwaZ.addLayer(znacznik(naMape(e.X * g, e.Y * g), e.html))); return;
   }
   const daj = e => { const d = e.d, w = d.id === S.dom, q = znacznik(naMape(e.X * g, e.Y * g), tabMapa(d), (w ? 'wybrana ' : '') + (jasny(d) || w ? '' : 'cien'), w ? 1000 : jasny(d) ? 10 : 0); warstwaZ.addLayer(q); ZN[d.id] = q; kreska(e, g); };
   if (zz >= ZKS) { ulozenie(zz).forEach(daj); return; }
@@ -210,30 +213,30 @@ function wyniki() {
   const t = S.szuk.trim(); if (!t) return '';
   if (/^\d+$/.test(t)) { const L_ = KS.d.filter(d => d.n === +t); return L_.length ? `<div class="rzad">${L_.map(d => `<span class="zNazwa">${tab(d)} ${wies(d)}</span>`).join('')}</div>` : `<p>Pod numerem ${esc(t)} księgi nie zapisały nikogo.</p>`; }
   const q = norm(t); if (q.length < 2) return '';
-  const W = Object.values(RODY).map(r => { const s = [...r.sz]; return [s.some(x => x === q) ? 0 : s.some(x => x.startsWith(q)) ? 1 : s.some(x => x.includes(q)) ? 2 : 9, r]; }).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || b[1].i - a[1].i).slice(0, 8);
+  const W = Object.values(RODY).map(r => { const s = [...r.sz], g = [norm(r.k), norm(r.n)]; return [g.includes(q) ? 0 : g.some(x => x.startsWith(q)) ? 1 : s.includes(q) ? 2 : s.some(x => x.startsWith(q)) ? 3 : s.some(x => x.includes(q)) ? 4 : 9, r]; }).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || b[1].i - a[1].i).slice(0, 8);
   return W.length ? `<ul class="nazwiska">${W.map(([, r]) => `<li><button type="button" class="lacze" data-naz="${esc(r.k)}">${esc(r.n)}</button> <span>${r.d.length} ${domy(r.d.length)}, ${lata(r.od, r.do)}</span></li>`).join('')}</ul>` : `<p>Nazwiska „${esc(t)}” nie ma w księdze domów. Spróbuj krócej, na przykład pierwszych czterech liter.</p>`;
 }
 const NAJ = Object.values(RODY).filter(r => r.d.some(x => x[2])).sort((a, b) => b.i - a.i).slice(0, 14).sort((a, b) => a.n.localeCompare(b.n, 'pl'));
 function panelGlowny(gora) {
   const y = panel.scrollTop, W = KS.d.filter(jestW);
   const lista = w => {
-    const L_ = W.filter(d => d.w === w); if (!L_.length) return '';
-    return `<section class="wies"><h3>${KS.wsie[w]} <span>${L_.length} ${domy(L_.length)}</span></h3>${S.dek == null ? `<div class="rzad gesty">${L_.map(d => tab(d)).join('')}</div>` : L_.map(d => { const R = rodziny(d), P = d.p.filter(wOdc); return `<div class="wiersz">${tab(d)}<span>${R.length ? R.map(r => esc(r.n)).join(', ') : `<span class="slabo">${P.slice(0, 3).map(r => esc(r.n)).join(', ')}</span>`}</span></div>`; }).join('')}</section>`;
+    const L_ = W.filter(d => d.w === w), uw = KS.uwagi && KS.uwagi[w]; if (!L_.length) return `<section class="wies"><h3>${KS.wsie[w]}</h3><p>Z tych lat nie ma w księgach żadnego domu z tej wsi.</p></section>`;
+    return `<section class="wies"><h3>${KS.wsie[w]} <span>${L_.length} ${domy(L_.length)}</span></h3>${uw && S.dek == null ? `<p class="drobne">${esc(uw)}</p>` : ''}${S.dek == null ? `<div class="rzad gesty">${L_.map(d => tab(d)).join('')}</div>` : L_.map(d => { const R = rodziny(d), P = d.p.filter(wOdc); return `<div class="wiersz">${tab(d)}<span>${R.length ? R.map(r => esc(r.n)).join(', ') : `<span class="slabo">${P.slice(0, 3).map(r => esc(r.n)).join(', ')}</span>`}</span></div>`; }).join('')}</section>`;
   };
   panel.innerHTML = (S.dek == null ? `<h1 tabindex="-1">Księga domów</h1>
-<p class="wstep">Kto mieszkał w domach Jurkowa i Chyszówek w latach ${lata(...ZAKRES)}, według ksiąg parafialnych.</p>
+<p class="wstep">Kto mieszkał w domach Jurkowa, Chyszówek, Półrzeczek, Wilczyc i części Łostówki w latach ${lata(...ZAKRES)}, według ksiąg parafialnych.</p>
 <div class="szukaj"><label for="szuk">Nazwisko albo numer domu</label><input type="search" id="szuk" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${esc(S.szuk)}"><div id="wyniki" aria-live="polite">${wyniki()}</div></div>
 <div class="uwaga"><p><b>Dzisiejszy numer to nie zawsze ten sam dom.</b> Wolne numery dostawały później nowe domy. Nr 123 w Jurkowie ma dziś dom z około 1970 roku, a w księgach mieszkali pod nim Gdowiczowie. Więcej w historii ${historia('numery-domow')}.</p></div>
 <h2>Najliczniejsze rodziny</h2><p class="chmura">${NAJ.map((r, i) => `<span><button type="button" class="lacze" data-naz="${esc(r.k)}">${esc(r.n)}</button>${i < NAJ.length - 1 ? ',' : ''}</span>`).join(' ')}</p>
 <h2>Wszystkie domy</h2>`
-: `<h1 tabindex="-1">${S.dek}–${S.dek + 9}</h1><p class="wstep">${W.length ? `Kto mieszkał wtedy w Jurkowie i Chyszówkach. Księgi mają z tych lat zapisy z ${W.length} ${W.length === 1 ? 'domu' : 'domów'}.` : 'Z tych lat nie ma w księgach żadnego numeru domu. Przesuń suwak albo wybierz „Wszystkie lata”.'}</p>`)
-+ Object.keys(KS.wsie).map(lista).join('') + (S.dek == null ? `<h2>Co znaczą tabliczki</h2>
+: `<h1 tabindex="-1">${S.dek}–${S.dek + 9}</h1><p class="wstep">${W.length ? `Kto wtedy tu mieszkał. Księgi mają z tych lat zapisy z ${W.length} ${W.length === 1 ? 'domu' : 'domów'} w ${ileWsi(W)}.` : 'Z tych lat nie ma w księgach żadnego numeru domu. Przesuń suwak albo wybierz „Wszystkie lata”.'}</p>`)
++ `<div class="wybor" role="group" aria-label="Wybierz wieś">${WSIE.map(w => `<button type="button" class="przycisk" data-w="${w}" aria-pressed="${w === S.w}">${esc(KS.wsie[w])}</button>`).join('')}</div>` + lista(S.w) + (S.dek == null ? `<h2>Co znaczą tabliczki</h2>
 <dl class="klucz"><dt>${probka('zh', '42')}</dt><dd>o tym domu opowiada historia na tej stronie</dd><dt>${probka('', '20')}</dt><dd>pozostałe domy</dd><dt>${probka('', '97<sup>?</sup>')}</dt><dd>miejsce prawdopodobne, ale dowodów jest mało</dd><dt class="luz">${probka('przybl', '12')}</dt><dd>miejsce przybliżone</dd></dl>
 <h2>Skąd wiadomo, gdzie stał dom</h2><p>Sam zgodny numer to za mało. Na mapie są tylko domy, których miejsce potwierdza coś jeszcze: osiedle nazwane od mieszkającej tam rodziny, ta sama rodzina zapisana też w sąsiednim domu, stare zdjęcie albo pamięć mieszkańców. To ${KM.length} z ${KS.d.length} domów. Pozostałe są na liście.</p>
 <p>Wiesz, który numer nadano później albo gdzie stał stary dom? <a href="o-stronie.html#kontakt">Napisz do mnie</a>, a poprawię mapę.</p>
 <h2>Skąd są te dane</h2><p>Księgę ułożył komputer z około ${tys(ILE)} zapisów o chrztach, ślubach i zgonach, odczytanych z ksiąg z pomocą Claude, asystenta sztucznej inteligencji. Kliknięcie w rok otwiera stronę księgi w serwisie Metryki Polskiego Towarzystwa Genealogicznego. Nie każdy zapis był sprawdzany na skanie, więc przed ważnym wnioskiem zajrzyj do księgi.</p>
-<p>Najpełniejsze są lata do 1890. Potem chrzty i śluby są tylko wyrywkowe, a zgony kończą się w Jurkowie w 1912, a w Chyszówkach w 1926 roku. Jeśli rodzina znika po 1890 roku, nie znaczy to, że się wyprowadziła.</p>
-<p>Pominięte są przyczyny śmierci, dzieci, przy których nie zapisano ojca, osoby urodzone po 1916 roku i wszystkie zapisy po 1926 roku.</p>
+<h3>Które lata są pełne</h3><ul class="spisik">${WSIE.map(w => `<li>${esc(KS.wsie[w])}: ${esc(KS.pelne[w])}</li>`).join('')}</ul><p>Późniejsze zapisy są wyrywkowe. Jeśli rodzina wtedy znika, nie znaczy to, że się wyprowadziła.</p>
+<p>Pominięte są przyczyny śmierci, część chrztów (na przykład dzieci, przy których nie zapisano ojca), osoby urodzone po 1916 roku i wszystkie zapisy po 1926 roku.</p>
 <p class="drobne">Tło mapy: © autorzy OpenStreetMap (ODbL), rzeźba terenu z Terrain Tiles (Mapzen, SRTM, EU-DEM).</p>` : '');
   panel.scrollTop = gora ? 0 : y;
 }
@@ -277,9 +280,9 @@ ${d.p.length ? `<details class="poj"${d.r.length ? '' : ' open'}><summary>Pojedy
   panel.scrollTop = 0;
 }
 function panelRodu(q) {
-  const G = q.d.filter(x => x[2]).sort((a, b) => a[1].s[0][0] - b[1].s[0][0]), P = q.d.filter(x => !x[2]).sort((a, b) => a[0].w < b[0].w ? 1 : a[0].w > b[0].w ? -1 : a[0].n - b[0].n), nz = [...new Set(q.d.flatMap(x => x[1].v || []))].slice(0, 8), n = q.d.length;
+  const G = q.d.filter(x => x[2]).sort((a, b) => a[1].s[0][0] - b[1].s[0][0]), P = q.d.filter(x => !x[2]).sort((a, b) => WSIE.indexOf(a[0].w) - WSIE.indexOf(b[0].w) || a[0].n - b[0].n), gdzie = WSIE.map(w => [KS.wsie[w], q.d.filter(x => x[0].w === w).length]).filter(x => x[1]), nz = [...new Set(q.d.flatMap(x => x[1].v || []))].slice(0, 8), n = q.d.length;
   panel.innerHTML = `<button type="button" class="wroc" data-wroc>Wszystkie domy</button><h1 tabindex="-1">${esc(q.n)}</h1>
-<p class="wstep">W Jurkowie i Chyszówkach zapisani w ${n} ${n === 1 ? 'domu' : 'domach'}, ${q.od === q.do ? `w ${q.od} r.` : `od ${q.od} do ${q.do} r.`}${nz.length ? ` Pisani też: ${nz.map(esc).join(', ')}.` : ''}</p>
+<p class="wstep">Zapisani w ${n} ${n === 1 ? 'domu' : 'domach'}${gdzie.length > 1 ? ` (${gdzie.map(x => `${esc(x[0])} ${x[1]}`).join(', ')})` : ` we wsi ${esc(gdzie[0][0])}`}, ${q.od === q.do ? `w ${q.od} r.` : `od ${q.od} do ${q.do} r.`}${nz.length ? ` Pisani też: ${nz.map(esc).join(', ')}.` : ''}</p>
 ${G.length ? `${osLat()}<ul class="wykres" ${WYKRES}>${G.map(([d, r]) => `<li class="zTab">${tab(d)} <span class="gdzie">${wies(d)}</span> <span class="razem">${odc(r.s)}</span>${belki(r)}</li>`).join('')}</ul>` : ''}
 ${P.length ? `<h2>Pojedyncze zapisy</h2><div class="rzad">${P.map(([d, r]) => `<span class="zNazwa">${tab(d)} ${wies(d)}, ${odc(r.s)}</span>`).join('')}</div>` : ''}
 <div class="podaj"><button type="button" class="przycisk" data-link>Podaj dalej</button><span id="skopiowane" role="status"></span></div>
@@ -294,7 +297,7 @@ const tytul = document.title, zapisz = o => {
 const odswiez = gora => { S.dom ? panelDomu(KD[S.dom]) : S.naz ? panelRodu(RODY[S.naz]) : panelGlowny(gora); rysujZnaki(); };
 const naglowek = () => { const h = $('h1', panel); if (h) h.focus({preventScroll: true}); };
 function pokazDom(id, o) {
-  o = o || {}; const d = KD[id]; if (!d) return; S.dom = id; S.naz = null; panelDomu(d); rysujZnaki();
+  o = o || {}; const d = KD[id]; if (!d) return; S.dom = id; S.naz = null; S.w = d.w; panelDomu(d); rysujZnaki();
   if (d.x != null) { const c = naMape(d.x, d.y); if (mapa.getZoom() < ZKS) CICHO || o.odRazu ? mapa.setView(c, 15.5, {animate: false}) : mapa.flyTo(c, 15.5, {duration: .9}); else { const zn = ZN[id] && ZN[id].getLatLng(); if (!zn || !mapa.getBounds().pad(-.12).contains(zn)) mapa.panTo(zn || c, {animate: !CICHO}); } }
   zapisz(o); if (o.fokus) naglowek();
 }
@@ -302,16 +305,22 @@ function pokazRod(k, o) {
   o = o || {}; const q = RODY[k]; if (!q) return; S.dom = null; S.naz = k; S.dek = null; pasek(); panelRodu(q); rysujZnaki();
   const P = q.d.filter(x => x[2] && x[0].x != null).map(x => x[0]); naDomy(P.length ? P : q.d.map(x => x[0]).filter(d => d.x != null), o.odRazu); zapisz(o); if (o.fokus) naglowek();
 }
+/* wybrana wieś: jej domy na liście i na mapie; przycisk zachowuje miejsce i fokus */
+function pokazWies(w, zPanelu) {
+  const bylo = zPanelu && $(`[data-w="${w}"]`), y = bylo && bylo.getBoundingClientRect().top; S.w = w;
+  if (!S.dom && !S.naz) { panelGlowny(); if (zPanelu) { const b = $(`[data-w="${w}"]`); panel.scrollTop += b.getBoundingClientRect().top - y; b.focus({preventScroll: true}); } }
+  if (naMapie(w)) naDomy(KM.filter(d => d.w === w));
+}
 function wroc(o) { S.dom = S.naz = null; panelGlowny(true); rysujZnaki(); zapisz(o); }
 function pasek() { const s = $('#lata'), w = S.dek == null; $('#wszystkie').setAttribute('aria-pressed', w); s.classList.toggle('uspiony', w); s.setAttribute('aria-valuetext', w ? 'wszystkie lata' : lata(S.dek, S.dek + 9)); $('#ktore').textContent = w ? lata(...ZAKRES) : lata(S.dek, S.dek + 9); }
 async function podaj() {
-  const l = new URL(adres(), location.href).href, o = $('#skopiowane'), t = S.dom ? `${wies(KD[S.dom])} ${KD[S.dom].n}: kto tu mieszkał` : `${RODY[S.naz].n} w Jurkowie i Chyszówkach`;
+  const l = new URL(adres(), location.href).href, o = $('#skopiowane'), t = S.dom ? `${wies(KD[S.dom])} ${KD[S.dom].n}: kto tu mieszkał` : `${RODY[S.naz].n}: w których domach mieszkali`;
   if (navigator.share && PALEC) { try { await navigator.share({title: t, url: l}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(l); o.textContent = 'Link skopiowany.'; } catch (e) { o.textContent = l; }
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-dom],[data-naz],[data-wies],[data-wroc],[data-do],[data-link]'); if (!b) return; const z = b.dataset, o = {fokus: e.detail === 0};
-  if ('wroc' in z) return wroc(); if ('link' in z) return podaj(); if (z.naz) return pokazRod(z.naz, o); if (z.wies) return naDomy(KM.filter(d => d.w === z.wies));
+  const b = e.target.closest('[data-dom],[data-naz],[data-wies],[data-w],[data-wroc],[data-do],[data-link]'); if (!b) return; const z = b.dataset, o = {fokus: e.detail === 0};
+  if ('wroc' in z) return wroc(); if ('link' in z) return podaj(); if (z.naz) return pokazRod(z.naz, o); if (z.wies || z.w) return pokazWies(z.wies || z.w, !!z.w);
   if (z.do) { const q = $('#' + z.do); if (q) q.scrollIntoView({behavior: CICHO ? 'auto' : 'smooth', block: 'start'}); return; }
   if (z.dom && b.tagName === 'BUTTON') pokazDom(z.dom, o);
 });
@@ -325,7 +334,7 @@ const zeStanu = (s, o) => s && s.dom ? pokazDom(s.dom, o) : s && s.naz ? pokazRo
 addEventListener('popstate', e => zeStanu(e.state, {zHistorii: true}));
 L.DomEvent.disableClickPropagation(mapa.getPane('markerPane'));
 mapa.on('zoomend', () => { const z = mapa.getZoom(), q = z - Math.round(z); if (q !== skala) { skala = q; tlo.redraw(); } rysujZnaki(); });
-let calosc = 14; const Cala = L.Control.extend({options: {position: 'topleft'}, onAdd() { const b = L.DomUtil.create('button', 'przycisk cala'); b.type = 'button'; b.textContent = 'Obie wsie'; b.hidden = true; L.DomEvent.disableClickPropagation(b); b.addEventListener('click', () => naDomy()); mapa.on('zoomend', () => b.hidden = mapa.getZoom() < Math.max(13, calosc + .5)); return b; }}); new Cala().addTo(mapa);
+let calosc = 14; const Cala = L.Control.extend({options: {position: 'topleft'}, onAdd() { const b = L.DomUtil.create('button', 'przycisk cala'); b.type = 'button'; b.textContent = 'Wszystkie wsie'; b.hidden = true; L.DomEvent.disableClickPropagation(b); b.addEventListener('click', () => naDomy()); mapa.on('zoomend', () => b.hidden = mapa.getZoom() < Math.max(13, calosc + .5)); return b; }}); new Cala().addTo(mapa);
 
 /* ── start ── */
 const s = $('#lata'); s.min = 1770; s.max = 1920; s.step = 10; s.value = 1850; pasek(); mapa.invalidateSize(); mapa.setMinZoom(Math.min(11, Math.max(9.5, mapa.getBoundsZoom(arkusz) - .5)));

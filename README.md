@@ -49,7 +49,7 @@ python3 eksport_dostepnosci.py && python3 obrazki.py && python3 buduj.py
 
 ## Księga domów (domy.html)
 
-Mapa i spis mieszkańców domów Jurkowa i Chyszówek, tylko po polsku. Dane i tło: `tresci/domy/` (`dane.json`, `tlo.json`,
+Mapa i spis mieszkańców domów Jurkowa, Chyszówek, Półrzeczek, Wilczyc i części Łostówki (domy 1–25 z parafii Dobra), tylko po polsku. Dane i tło: `tresci/domy/` (`dane.json`, `tlo.json`,
 napisy w `strona.json`), wygląd i skrypt: `szablony/domy/` (z biblioteką Leaflet 1.9.4, licencja BSD-2). `buduj.py` składa
 z nich `docs/domy.html` i `docs/domy/`. Tło mapy: © autorzy OpenStreetMap (ODbL), rzeźba terenu z Terrain Tiles (Mapzen, SRTM, EU-DEM).
 W danych nie ma osób urodzonych po 1916 roku, zapisów po 1926 roku, przyczyn śmierci ani dzieci, przy których nie zapisano ojca.
