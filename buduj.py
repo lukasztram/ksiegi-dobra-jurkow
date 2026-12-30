@@ -11,9 +11,11 @@ Treści:   tresci/spis.json (lista historii), tresci/historie/<id>.html, tresci/
 Tłumaczenia: tresci/<język>/ — spis.json, ui.json, o-stronie.html, historie/, wykresy/ (zasady: narzedzia/TLUMACZENIA.md).
           Język trafia na stronę, gdy ma ui.json i spis.json; historia — gdy ma plik w tresci/<język>/historie/.
 Wygląd:   szablony/styl.css, szablony/lista.js
+Księga domów (domy.html, tylko po polsku): tresci/domy/ (dane.json, tlo.json, strona.json) i szablony/domy/.
 
 Tylko biblioteka standardowa Pythona.  Użycie:  python3 buduj.py
 """
+import hashlib
 import html
 import json
 import re
@@ -94,6 +96,7 @@ class Jezyk:
         return kod == 'pl' or ((TRESCI / kod / 'ui.json').exists() and (TRESCI / kod / 'spis.json').exists())
 
 
+DOMY = json.loads((TRESCI / 'domy' / 'strona.json').read_text(encoding='utf-8')) if (TRESCI / 'domy' / 'strona.json').exists() else None
 JEZ = {}          # języki, które wchodzą na stronę: kod → Jezyk (wypełnia main)
 
 
@@ -159,6 +162,9 @@ class Linki:
     def ksiegi(self):
         return f'{self.do_jez}ksiegi.html'
 
+    def domy(self):
+        return f'{self.do_korzenia}domy.html'
+
     def historia(self, hid):
         if hid in self.J.ids:
             return f'{self.do_jez}historie/{hid}.html'
@@ -190,6 +196,9 @@ class LinkiPodglad:
     def ksiegi(self):
         return '#ksiegi'
 
+    def domy(self):
+        return self.plik('domy.html')
+
     def historia(self, hid):
         return f'#{hid}'
 
@@ -216,11 +225,12 @@ def naglowek(J, L, aktywna, sciezka=None, skok=True):
     akt = lambda k: ' aria-current="page"' if aktywna == k else ''
     skip = f'<a class="skip" href="#tresc">{e(ui["skip"])}</a>\n' if skok else ''
     jez = pasek_jezykow(J, L, sciezka) if sciezka is not None else ''
+    dom = f'\n    <a href="{L.domy()}"{akt("domy")}>{e(DOMY["nav"])}</a>' if J.pl and DOMY else ''      # księga domów jest tylko po polsku
     return f'''{skip}{jez}<header class="wrap top">
   <a class="brand" href="{L.start()}">{ui["brand_html"]}</a>
   <nav class="nav" aria-label="{e(ui["nav_aria"])}">
     <a href="{L.start()}"{akt("historie")}>{e(ui["nav_historie"])}</a>
-    <a href="{L.ksiegi()}"{akt("ksiegi")}>{e(ui["nav_ksiegi"])}</a>
+    <a href="{L.ksiegi()}"{akt("ksiegi")}>{e(ui["nav_ksiegi"])}</a>{dom}
     <a href="{L.o()}"{akt("o")}>{e(ui["nav_o"])}</a>
   </nav>
 </header>'''
@@ -261,6 +271,7 @@ def tresc_start(J, L):
     nl = '\n      '
     dane = ''.join(f'\n    <span>{d}</span>' for d in ui['dane_html'])
     rubryki = ''.join(f'<span>{r}</span>' for r in ui['rubryki_html'])
+    domy = f'\n  <p class="odsylacz">{DOMY["odsylacz_html"].format(domy=L.domy())}</p>' if J.pl and DOMY else ''
     return f'''<section class="wrap" id="tresc">
   <div class="hero">
     <div>
@@ -276,7 +287,7 @@ def tresc_start(J, L):
   </div>
   <div class="dane">{dane}
   </div>
-  <p class="odsylacz">{ui["odsylacz_ksiegi_html"].format(ksiegi=L.ksiegi())}</p>
+  <p class="odsylacz">{ui["odsylacz_ksiegi_html"].format(ksiegi=L.ksiegi())}</p>{domy}
   <div class="sekcja-tyt">
     <h2>{e(ui["historie_h2"])}</h2>
     <p>{e(ui["historie_p"])}</p>
@@ -323,9 +334,9 @@ def podstaw(tresc, J, L):
     tresc = re.sub(r'\{\{historia:([a-z0-9-]+)\}\}', lambda m: L.historia(m.group(1)), tresc)
     # pliki strony (ilustracje): {{plik:ilustracje/x.jpg}}
     tresc = re.sub(r'\{\{plik:([A-Za-z0-9_./-]+)\}\}', lambda m: L.plik(m.group(1)), tresc)
-    # zakładki strony: {{strona:ksiegi}}, {{strona:o-stronie}}, {{strona:start}}
-    strony = {'ksiegi': L.ksiegi, 'o-stronie': L.o, 'start': L.start}
-    tresc = re.sub(r'\{\{strona:(ksiegi|o-stronie|start)\}\}', lambda m: strony[m.group(1)](), tresc)
+    # zakładki strony: {{strona:ksiegi}}, {{strona:domy}}, {{strona:o-stronie}}, {{strona:start}}
+    strony = {'ksiegi': L.ksiegi, 'domy': L.domy, 'o-stronie': L.o, 'start': L.start}
+    tresc = re.sub(r'\{\{strona:(ksiegi|domy|o-stronie|start)\}\}', lambda m: strony[m.group(1)](), tresc)
     # wykresy: <!--WYKRES:nazwa--> → tresci/[<język>/]wykresy/nazwa.html (generuje narzedzia/wykresy.py)
     return re.sub(r'<!--WYKRES:([a-z0-9-]+)-->', lambda m: wykres(J, m.group(1)), tresc)
 
@@ -400,7 +411,7 @@ def glowa(J, tytul, opis, root, sciezka, typ='website', obraz='obrazki/start.png
     if ADRES:
         u = adres_strony(J, sciezka)
         w += [f'<link rel="canonical" href="{e(u)}">', f'<meta property="og:url" content="{e(u)}">']
-        if sciezka != '404.html' and len(JEZ) > 1:
+        if sciezka not in ('404.html', 'domy.html') and len(JEZ) > 1:
             for kod, J2 in JEZ.items():
                 if sciezka.startswith('historie/') and sciezka[9:-5] not in J2.ids:
                     continue
@@ -432,6 +443,71 @@ def strona(J, tytul, opis, L, sciezka, aktywna, tresc, skrypt='', typ='website',
 </body>
 </html>
 '''
+
+
+def spis_rodzin(dane):
+    """Rodziny i ich domy zwykłym tekstem: dla wyszukiwarek i przeglądarek bez skryptów; mapa zastępuje ten spis."""
+    rody = {}
+    for d in dane['d']:
+        for r in d['r']:
+            rody.setdefault(r['n'], []).append((dane['wsie'][d['w']], d['n']))
+    klucz = lambda n: [ 'aąbcćdeęfghijklłmnńoóprsśtuwyzźż'.find(z) for z in n.lower()]
+    w = []
+    for n in sorted(rody, key=klucz):
+        po = {}
+        for wies, nr in rody[n]:
+            po.setdefault(wies, []).append(nr)
+        w.append(f'    <li>{e(n)}: ' + '; '.join(f'{e(k)} {", ".join(str(x) for x in sorted(set(v)))}' for k, v in po.items()) + '</li>')
+    return '  <ul class="spis-stat">\n' + '\n'.join(w) + '\n  </ul>'
+
+
+def buduj_domy(J):
+    """domy.html: mapa domów z panelem; dane i skrypty w docs/domy/ (adresy z sumą kontrolną, żeby przeglądarka nie trzymała starych)."""
+    L, cel, wz = Linki(J, 0), DOCS / 'domy', {}
+    cel.mkdir()
+    dane = json.loads((TRESCI / 'domy' / 'dane.json').read_text(encoding='utf-8'))
+    dane['hist'] = {i: J.tytuly[i] for i in sorted({i for d in dane['d'] for i in d.get('h', [])})}
+    braki = [i for i in dane['hist'] if i not in J.ids]
+    if braki:
+        sys.exit(f'księga domów: brak historii {braki}')
+    zapisz(cel / 'dane.json', json.dumps(dane, ensure_ascii=False, separators=(',', ':')))
+    shutil.copy(TRESCI / 'domy' / 'tlo.json', cel / 'tlo.json')
+    for n in ('domy.js', 'domy.css', 'leaflet.js', 'leaflet.css'):
+        shutil.copy(SZABLONY / 'domy' / n, cel / n)
+    for p in cel.iterdir():
+        wz[p.name] = f'domy/{p.name}?v={hashlib.sha256(p.read_bytes()).hexdigest()[:10]}'
+    lata = f'{min(d["od"] for d in dane["d"])}–{max(d["do"] for d in dane["d"])}'
+    zapisz(DOCS / 'domy.html', f'''<!doctype html>
+<html lang="pl">
+<head>
+{glowa(J, f'{DOMY["tytul"]} · {J.nazwa}', DOMY['opis'], '', 'domy.html', obraz='obrazki/domy.png')}
+<link rel="stylesheet" href="{wz['leaflet.css']}">
+<link rel="stylesheet" href="{wz['domy.css']}">
+<link rel="preload" as="fetch" crossorigin="anonymous" data-dane="dane" href="{wz['dane.json']}">
+<link rel="preload" as="fetch" crossorigin="anonymous" data-dane="tlo" href="{wz['tlo.json']}">
+</head>
+<body class="mapa-domow">
+{naglowek(J, L, 'domy').replace('#tresc', '#panel')}
+<div class="uklad">
+<div id="mapa" role="region" aria-label="Mapa domów"></div>
+<div class="czas">
+  <button type="button" class="przycisk" id="wszystkie" aria-pressed="true">Wszystkie lata</button>
+  <input type="range" id="lata" class="uspiony" aria-label="Pokaż zapisy z wybranego dziesięciolecia">
+  <output for="lata" id="ktore">{lata}</output>
+</div>
+<main id="panel" tabindex="-1">
+  <h1>{e(DOMY['tytul'])}</h1>
+  <p class="wstep">{e(DOMY['wstep'])}</p>
+  <p id="stan">Wczytuję mapę…</p>
+  <noscript><p>Mapa i wyszukiwarka wymagają włączonego JavaScriptu. Poniżej jest spis rodzin i numerów domów.</p></noscript>
+{spis_rodzin(dane)}
+</main>
+</div>
+<script src="{wz['leaflet.js']}"></script>
+<script src="{wz['domy.js']}"></script>
+</body>
+</html>
+''')
 
 
 def zapisz(sciezka, tekst):
@@ -472,6 +548,9 @@ def buduj_strone():
         adresy += [adres_strony(J, s) for s in ('', 'ksiegi.html', 'o-stronie.html')]
         adresy += [adres_strony(J, f'historie/{h["id"]}.html') for h in J.pelne]
     J = JEZ['pl']
+    if DOMY:
+        buduj_domy(J)
+        adresy.insert(3, adres_strony(J, 'domy.html'))
     L = Linki(J, baza=f'{ADRES}/') if ADRES else Linki(J, 0)
     zapisz(DOCS / '404.html',
            strona(J, f'{J.ui["e404_tytul"]} · {J.nazwa}', f'{J.ui["e404_tytul"]}.', L, '404.html', '',

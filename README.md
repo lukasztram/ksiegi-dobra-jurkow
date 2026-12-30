@@ -46,3 +46,10 @@ python3 eksport_dostepnosci.py && python3 obrazki.py && python3 buduj.py
 1. Dopisz wpis w `tresci/spis.json` (`"gotowa": false` = zapowiedź na liście).
 2. Gdy tekst gotowy: plik `tresci/historie/<id>.html`, w spisie `"gotowa": true` oraz pola `znacznik` i `lead`.
 3. `python3 buduj.py`, przejrzyj podgląd, commit, push.
+
+## Księga domów (domy.html)
+
+Mapa i spis mieszkańców domów Jurkowa i Chyszówek, tylko po polsku. Dane i tło: `tresci/domy/` (`dane.json`, `tlo.json`,
+napisy w `strona.json`), wygląd i skrypt: `szablony/domy/` (z biblioteką Leaflet 1.9.4, licencja BSD-2). `buduj.py` składa
+z nich `docs/domy.html` i `docs/domy/`. Tło mapy: © autorzy OpenStreetMap (ODbL), rzeźba terenu z Terrain Tiles (Mapzen, SRTM, EU-DEM).
+W danych nie ma osób urodzonych po 1916 roku, zapisów po 1926 roku, przyczyn śmierci ani dzieci, przy których nie zapisano ojca.

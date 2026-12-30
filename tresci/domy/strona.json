@@ -1,0 +1,7 @@
+{
+  "nav": "Domy",
+  "tytul": "Księga domów",
+  "opis": "Kto mieszkał w domach Jurkowa i Chyszówek w latach 1776–1926, według ksiąg parafialnych. Mapa i spis rodzin: wpisz nazwisko albo numer domu.",
+  "wstep": "Kto mieszkał w domach Jurkowa i Chyszówek w latach 1776–1926, według ksiąg parafialnych.",
+  "odsylacz_html": "Kto mieszkał w którym domu Jurkowa i Chyszówek: <a href=\"{domy}\">Księga domów z mapą →</a>"
+}
