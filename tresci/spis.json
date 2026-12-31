@@ -1376,6 +1376,22 @@
       "znacznik": "Parafia Słopnice · lato 1885 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "28 czerwca 1885 roku utonął Jacek Banach. Osiem dni później spadł grad, a w sierpniu w jednym domu zmarły trzy siostry.",
       "cytat_obrazek": "Penes inundationem aqua submersus"
+    },
+    {
+      "id": "slub-poloznej",
+      "rok": 1907,
+      "rok_tekst": "1891–1912",
+      "miejsce": "Słomka, sąsiednia parafia",
+      "tytul": "Ślub położnej",
+      "zajawka": "Anna ze Słomki przyjęła na świat co najmniej 258 dzieci. Gdy jako wdowa wychodziła za mąż za przybysza z Moraw, świadkiem był ojciec ośmiorga z nich.",
+      "tematy": [
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Słomka, parafia Mszana Dolna · 1891–1912 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "25 września 1907 roku w Słomce wyszła za mąż położna, która odbierała tam co drugie dziecko. Pan młody pochodził z Moraw, a świadkiem był gospodarz, u którego przyjęła w sumie ośmioro dzieci.",
+      "cytat_obrazek": "Anna Mucha vidua post mort. Josephi"
     }
   ]
 }
