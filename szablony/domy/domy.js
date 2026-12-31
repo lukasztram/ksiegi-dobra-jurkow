@@ -235,7 +235,7 @@ function panelGlowny(gora) {
   panel.innerHTML = (S.dek == null ? `<h1 tabindex="-1">Księga domów</h1>
 <p class="wstep">Kto mieszkał w domach Jurkowa, Dobrej i okolicznych wsi w latach ${lata(...ZAKRES)}, według ksiąg parafialnych.</p>
 <div class="szukaj"><label for="szuk">Nazwisko albo numer domu</label><input type="search" id="szuk" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${esc(S.szuk)}"><div id="wyniki" aria-live="polite">${wyniki()}</div></div>
-<div class="uwaga"><p><b>Dzisiejszy numer to nie zawsze ten sam dom.</b> Wolne numery dostawały później nowe domy. Więcej w historii ${historia('numery-domow')}.</p></div>
+<div class="uwaga"><p><b>Dzisiejszy numer to nie zawsze ten sam dom.</b> Duża część domów powstała dopiero od lat 70. XX wieku i dostała wolne numery, które w księgach należą do innych, dawnych domów. Na przykład ${KD.J123 ? '<button type="button" class="lacze" data-dom="J123">numer 123 w Jurkowie</button>' : 'numer 123 w Jurkowie'} pojawia się w księgach tylko krótko, w latach 1872–1913. Mieszkali pod nim Gdowiczowie, więc być może dawny dom stał na osiedlu Gdowicze. Więcej w historii ${historia('numery-domow')}.</p></div>
 <h2>Najliczniejsze rodziny</h2><p class="chmura">${NAJ.map((r, i) => `<span><button type="button" class="lacze" data-naz="${esc(r.k)}">${esc(r.n)}</button>${i < NAJ.length - 1 ? ',' : ''}</span>`).join(' ')}</p>
 <h2>Wszystkie domy</h2>`
 : `<h1 tabindex="-1">${S.dek}–${S.dek + 9}</h1><p class="wstep">${W.length ? `Kto wtedy tu mieszkał. Księgi mają z tych lat zapisy z ${W.length} ${W.length === 1 ? 'domu' : 'domów'} w ${ileWsi(W)}.` : 'Z tych lat nie ma w księgach żadnego numeru domu. Przesuń suwak albo wybierz „Wszystkie lata”.'}</p>`)
