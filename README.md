@@ -4,8 +4,10 @@ Strona z prawdziwymi historiami z ksiąg metrykalnych parafii Dobra i Jurków (1
 
 ## Korzystanie
 
-Z historii i z Księgi domów wolno korzystać i je cytować z podaniem linku do strony. Skopiowanie całości wymaga zgody autora
-(kontakt na stronie „O stronie”). Biblioteka Leaflet, czcionki, ilustracje i dane OpenStreetMap mają własne licencje.
+Z historii i z Księgi domów wolno korzystać we własnych poszukiwaniach i cytować je z podaniem linku do strony. Autor zastrzega
+sobie prawa do treści opisanych historii i do Księgi domów i nie zgadza się na ich samowolne kopiowanie. Kto chce wykorzystać te
+informacje, na przykład w publikacji albo na innej stronie, może się z nim skontaktować (adres na stronie „O stronie”).
+Biblioteka Leaflet, czcionki, ilustracje i dane OpenStreetMap mają własne licencje.
 
 ## Jak to działa
 
