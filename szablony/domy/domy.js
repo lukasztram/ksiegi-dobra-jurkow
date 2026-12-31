@@ -51,14 +51,16 @@ const norm = s => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/
 KS.d.forEach(d => d.r.concat(d.p).forEach((r, i) => {
   if (r.n === 'bez nazwiska') return;
   const k = r.k || r.n, q = RODY[k] || (RODY[k] = {k, n: r.n, d: [], i: 0, od: 9999, do: 0, sz: new Set([norm(r.n)])});
+  if (r.k && q.n === k && r.n !== k) { q.n = r.n; q.sz.add(norm(r.n)); }   // we wsi, gdzie nazwisko jest rzadkie, stoi bez odmiany
   q.d.push([d, r, i < d.r.length]); q.i += r.i; r.s.forEach(([a, b]) => { q.od = Math.min(q.od, a); q.do = Math.max(q.do, b); });
   (r.v || []).concat(r.k || [], r.al || []).forEach(v => q.sz.add(norm(v)));
 }));
 /* adres rodziny: liczba mnoga („czopkowie”), a gdy zajęta („palkowie” to Palki i Pałka) – samo nazwisko, w ostateczności z numerem */
 const poNorm = {}, ADR = {}; Object.values(RODY).sort((a, b) => b.i - a.i).forEach(r => { const a = [norm(r.n), norm(r.k)].find(x => x && !poNorm[x]) || `${norm(r.k)}-${r.d[0][0].id.toLowerCase()}`; poNorm[a] = r.k; ADR[r.k] = a; });
+Object.values(RODY).sort((a, b) => b.i - a.i).forEach(r => { const b = norm(r.k); if (b && !poNorm[b]) poNorm[b] = r.k; });   // samo nazwisko też otwiera rodzinę (dawne linki)
 const ZAKRES = [Math.min(...KS.d.map(d => d.od)), Math.max(...KS.d.map(d => d.do))];
 const KM = KS.d.filter(d => d.x != null), H = KS.hist || {};
-const WSIE = Object.keys(KS.wsie), naMapie = w => KM.some(d => d.w === w); S.w = WSIE[0];
+const WSIE = Object.keys(KS.wsie), naMapie = w => KM.some(d => d.w === w), PW = KS.punkty || {}, zKartka = w => naMapie(w) || !!PW[w]; S.w = WSIE[0];   // PW: wsie znane tylko z listy, ich kartka stoi przy nazwie wsi
 const wies = d => KS.wsie[d.w], domy = n => n === 1 ? 'dom' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14)) ? 'domy' : 'domów';
 const zapisy = n => n === 1 ? 'zapis' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14)) ? 'zapisy' : 'zapisów';
 const lata = (a, b) => a === b ? `${a}` : `${a}–${b}`, odc = s => s.map(([a, b]) => lata(a, b)).join(', ');
@@ -97,7 +99,7 @@ function napisy(z) {
     return false;
   }
   const N = T.nazwy, obok = [[0, 0], [0, -1], [0, 1], [1, 0], [-1, 0], [0, -2.4], [0, 2.4], [1, -1.6], [-1, -1.6], [1, 1.6], [-1, 1.6]], dalej = [1.5, 2, 2.6].flatMap(d => [[d, 0], [-d, 0], [d, -1.4], [-d, -1.4], [d, 1.4], [-d, 1.4]]);   // wsie z księgi mają pierwszeństwo i szukają miejsca także dalej od swoich domów
-  const wr = z < 12 ? 14 : z < 13 ? 16 : z < 14 ? 22 : z < 15 ? 28 : 34, nasze = new Set(WSIE.filter(naMapie).map(w => KS.wsie[w]));
+  const wr = z < 12 ? 14 : z < 13 ? 16 : z < 14 ? 22 : z < 15 ? 28 : 34, nasze = new Set(WSIE.filter(zKartka).map(w => KS.wsie[w]));
   N.filter(n => n[0] === 'w' && (z >= 12.25 || !nasze.has(n[1]))).sort((a, b) => nasze.has(b[1]) - nasze.has(a[1])).forEach(n => daj(n[1], `600 ${wr}px ${LITERY}`, wr, n[2], n[3], {proby: nasze.has(n[1]) ? obok.concat(dalej) : obok, odst: z >= 13 ? 10 : 0, kr: z >= 13 ? .82 : 1}));
   const min = z < 11 ? 2000 : z < 12 ? 1000 : z < 13 ? 900 : z < 14 ? 700 : 0;
   N.filter(n => n[0] === 's' && n[4] >= min).sort((a, b) => b[4] - a[4]).forEach(n => daj(n[4] ? `${n[1]} ${n[4]}` : n[1], `italic 500 14px ${LITERY}`, 14, n[2], n[3], {proby: [[0, -1], [0, 1], [1, 0], [-1, 0]], odst: 7, znak: 1}));
@@ -193,9 +195,10 @@ function rysujZnaki() {
   [warstwaZ, warstwaK, warstwaD].forEach(q => q.clearLayers()); for (const k in ZN) delete ZN[k];
   if (zz < 12.25) {
     // podpisy wsi też nie mogą się zasłaniać
-    rozsun(WSIE.filter(naMapie).map(w => {
-      const P = KM.filter(d => d.w === w), n = KS.d.filter(d => d.w === w && jasny(d)).length, html = `<button type="button" class="znak" data-wies="${w}" aria-label="${esc(KS.wsie[w])}: ${n} ${domy(n)}. Przybliż"><b>${esc(KS.wsie[w])}</b><small>${n} ${domy(n)}</small></button>`, r = zmierz(html);
-      return {html, x: sr(P, 'x') / g, y: sr(P, 'y') / g, w: r[0], h: r[1]};
+    const ile = w => KS.d.filter(d => d.w === w && jasny(d)).length;
+    rozsun(WSIE.filter(w => zKartka(w) && (!S.naz || ile(w))).map(w => {
+      const P = KM.filter(d => d.w === w), n = ile(w), html = `<button type="button" class="znak" data-wies="${w}" aria-label="${esc(KS.wsie[w])}: ${n} ${domy(n)}. Przybliż"><b>${esc(KS.wsie[w])}</b><small>${n} ${domy(n)}</small></button>`, r = zmierz(html);
+      return {html, x: (P.length ? sr(P, 'x') : PW[w][0]) / g, y: (P.length ? sr(P, 'y') : PW[w][1]) / g, w: r[0], h: r[1]};
     }), 5).forEach(e => warstwaZ.addLayer(znacznik(naMape(e.X * g, e.Y * g), e.html))); return;
   }
   const daj = e => { const d = e.d, w = d.id === S.dom, q = znacznik(naMape(e.X * g, e.Y * g), tabMapa(d), (w ? 'wybrana ' : '') + (jasny(d) || w ? '' : 'cien'), w ? 1000 : jasny(d) ? 10 : 0); warstwaZ.addLayer(q); ZN[d.id] = q; kreska(e, g); };
@@ -210,6 +213,13 @@ function rysujZnaki() {
 }
 const granicePkt = P => L.latLngBounds(P.map(d => naMape(d.x, d.y)));
 function naDomy(P, odRazu) { P = P && P.length ? P : KM; const b = granicePkt(P).pad(.06), z = Math.min(15.5, Math.max(11.5, mapa.getBoundsZoom(b))); CICHO || odRazu ? mapa.setView(b.getCenter(), z, {animate: false}) : mapa.flyTo(b.getCenter(), z, {duration: .8}); }
+
+// wsie bez domów na mapie: środek przy nazwie wsi, w zbliżeniu, w którym widać kartki z nazwami
+function naWsie(W, odRazu, D) {
+  const P = W.filter(w => PW[w]).map(w => ({x: PW[w][0], y: PW[w][1]})).concat(D || []); if (!P.length) return naDomy(null, odRazu);
+  const b = granicePkt(P), zb = mapa.getBoundsZoom(b.pad(.1)), z = Math.min(12, Math.max(11.5, zb)), c = zb < 11.5 ? naMape(P[0].x, P[0].y) : b.getCenter();   // na telefonie wszystko się nie mieści: wtedy pierwsza, najliczniejsza wieś
+  CICHO || odRazu ? mapa.setView(c, z, {animate: false}) : mapa.flyTo(c, z, {duration: .8});
+}
 
 /* ── panel ── */
 const panel = $('#panel'), OS = [1770, 1930], poz = r => 100 * (r - OS[0]) / (OS[1] - OS[0]);
@@ -320,18 +330,21 @@ const naglowek = () => { const h = $('h1', panel); if (h) h.focus({preventScroll
 function pokazDom(id, o) {
   o = o || {}; const d = KD[id]; if (!d) return; S.dom = id; S.naz = null; S.w = d.w; panelDomu(d); rysujZnaki();
   if (d.x != null) { const c = naMape(d.x, d.y); if (mapa.getZoom() < ZKS) CICHO || o.odRazu ? mapa.setView(c, 15.5, {animate: false}) : mapa.flyTo(c, 15.5, {duration: .9}); else { const zn = ZN[id] && ZN[id].getLatLng(); if (!zn || !mapa.getBounds().pad(-.12).contains(zn)) mapa.panTo(zn || c, {animate: !CICHO}); } }
+  else if (PW[d.w] && !mapa.getBounds().contains(naMape(...PW[d.w]))) naWsie([d.w], o.odRazu);
   else { const W = KM.filter(q => q.w === d.w); if (W.length && !W.some(q => mapa.getBounds().contains(naMape(q.x, q.y)))) naDomy(W, o.odRazu); }   // miejsce nieznane: mapa pokazuje przynajmniej wieś
   zapisz(o); if (o.fokus) naglowek();
 }
 function pokazRod(k, o) {
   o = o || {}; const q = RODY[k]; if (!q) return; S.dom = null; S.naz = k; S.dek = null; pasek(); panelRodu(q); rysujZnaki();
-  const P = q.d.filter(x => x[2] && x[0].x != null).map(x => x[0]); naDomy(P.length ? P : q.d.map(x => x[0]).filter(d => d.x != null), o.odRazu); zapisz(o); if (o.fokus) naglowek();
+  const P = q.d.filter(x => x[2] && x[0].x != null).map(x => x[0]); const Q = P.length ? P : q.d.map(x => x[0]).filter(d => d.x != null); const poza = q.d.map(x => x[0].w).filter(w => PW[w]), ile = w => poza.filter(v => v === w).length;
+  // gdy większość domów rodziny jest we wsiach znanych tylko z listy, mapa pokazuje też te wsie
+  poza.length > Q.length ? naWsie([...new Set(poza)].sort((a, b) => ile(b) - ile(a)), o.odRazu, Q) : naDomy(Q, o.odRazu); zapisz(o); if (o.fokus) naglowek();
 }
 /* wybrana wieś: jej domy na liście i na mapie; przycisk zachowuje miejsce i fokus */
 function pokazWies(w, zPanelu) {
   const bylo = zPanelu && $(`[data-w="${w}"]`), y = bylo && bylo.getBoundingClientRect().top; S.w = w;
   if (!S.dom && !S.naz) { panelGlowny(); if (zPanelu) { const b = $(`[data-w="${w}"]`); panel.scrollTop += b.getBoundingClientRect().top - y; b.focus({preventScroll: true}); } }
-  if (naMapie(w)) naDomy(KM.filter(d => d.w === w)); wczytaj(w).catch(() => 0);
+  if (naMapie(w)) naDomy(KM.filter(d => d.w === w)); else naWsie([w]); wczytaj(w).catch(() => 0);
 }
 function wroc(o) { S.dom = S.naz = null; panelGlowny(true); rysujZnaki(); zapisz(o); }
 function pasek() { const s = $('#lata'), w = S.dek == null; $('#wszystkie').setAttribute('aria-pressed', w); s.classList.toggle('uspiony', w); s.setAttribute('aria-valuetext', w ? 'wszystkie lata' : lata(S.dek, S.dek + 9)); $('#ktore').textContent = w ? lata(...ZAKRES) : lata(S.dek, S.dek + 9); }
