@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Księga domów · Co mówią księgi parafii Dobra i Jurków</title>
-<meta name="description" content="Kto mieszkał w domach Dobrej, Jurkowa, Słopnic, Chyszówek, Gruszowca, Łostówki, Porąbki, Półrzeczek, Wilczyc i Zadziela w latach 1776–1926, według ksiąg parafialnych. Mapa i spis rodzin.">
+<meta name="description" content="Kto mieszkał w domach Dobrej, Jurkowa, Słopnic, Chyszówek, Gruszowca, Łostówki, Podłopienia, Porąbki, Półrzeczek, Wilczyc, Zadziela i Zawadki w latach 1776–1926, według ksiąg parafialnych. Mapa i spis rodzin.">
 <meta property="og:site_name" content="Co mówią księgi parafii Dobra i Jurków">
 <meta property="og:title" content="Księga domów · Co mówią księgi parafii Dobra i Jurków">
-<meta property="og:description" content="Kto mieszkał w domach Dobrej, Jurkowa, Słopnic, Chyszówek, Gruszowca, Łostówki, Porąbki, Półrzeczek, Wilczyc i Zadziela w latach 1776–1926, według ksiąg parafialnych. Mapa i spis rodzin.">
+<meta property="og:description" content="Kto mieszkał w domach Dobrej, Jurkowa, Słopnic, Chyszówek, Gruszowca, Łostówki, Podłopienia, Porąbki, Półrzeczek, Wilczyc, Zadziela i Zawadki w latach 1776–1926, według ksiąg parafialnych. Mapa i spis rodzin.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta name="theme-color" content="#EDF0EB" media="(prefers-color-scheme: light)">
@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="styl.css">
 <link rel="stylesheet" href="domy/leaflet.css?v=3fcc175dd3">
 <link rel="stylesheet" href="domy/domy.css?v=390c3cbb78">
-<link rel="preload" as="fetch" crossorigin="anonymous" data-dane="dane" href="domy/dane.json?v=0ef2589fa9">
-<link rel="preload" as="fetch" crossorigin="anonymous" data-dane="tlo" href="domy/tlo.json?v=bcf25b015c">
+<link rel="preload" as="fetch" crossorigin="anonymous" data-dane="dane" href="domy/dane.json?v=5a1ae952c2">
+<link rel="preload" as="fetch" crossorigin="anonymous" data-dane="tlo" href="domy/tlo.json?v=945dca5ad5">
 </head>
 <body class="mapa-domow">
 <a class="skip" href="#panel">Przejdź do treści</a>
@@ -47,12 +47,13 @@
 </div>
 <main id="panel" tabindex="-1">
   <h1>Księga domów</h1>
-  <p class="wstep">Kto mieszkał w domach Dobrej, Jurkowa, Słopnic i siedmiu sąsiednich wsi w latach 1776–1926, według ksiąg parafialnych.</p>
+  <p class="wstep">Kto mieszkał w domach Dobrej, Jurkowa, Słopnic i dziewięciu sąsiednich wsi w latach 1776–1926, według ksiąg parafialnych.</p>
   <p id="stan">Wczytuję mapę…</p>
   <noscript><p>Mapa i wyszukiwarka wymagają włączonego JavaScriptu. Poniżej jest spis rodzin i numerów domów.</p></noscript>
   <ul class="spis-stat">
     <li>Vankowie: Dobra 202</li>
-    <li>Adamczykowie: Porąbka 1, 6, 7, 16, 34, 40, 44, 50, 58, 80, 84</li>
+    <li>Adamczykowie: Porąbka 1, 6, 7, 16, 34, 40, 44, 50, 58, 80, 84; Podłopień 99</li>
+    <li>Atłasowie: Dobra 115; Podłopień 16, 19, 34, 97, 128, 157</li>
     <li>Bacowie: Słopnice Szlacheckie 21, 94, 194, 254</li>
     <li>Banachowie: Słopnice Królewskie 13, 42, 71, 72, 82, 84, 91, 96, 98, 104, 105, 106, 107, 122, 155, 185, 186, 212, 229, 261, 262, 289, 291, 294, 308, 312, 329; Słopnice Szlacheckie 59, 64, 93, 131, 213</li>
     <li>Banikowie: Półrzeczki 116; Wilczyce 16, 48; Łostówka 4, 9</li>
@@ -66,19 +67,22 @@
     <li>Bienikowie: Słopnice Szlacheckie 153</li>
     <li>Bieniowie: Słopnice Królewskie 90, 139, 150, 184, 220, 230, 303, 309; Słopnice Szlacheckie 263</li>
     <li>Biernacińscy: Dobra 29</li>
-    <li>Biernatowie: Dobra 129, 211</li>
+    <li>Biernatowie: Dobra 129, 211; Podłopień 25</li>
+    <li>Bindowie: Podłopień 79; Zawadka 4, 40</li>
     <li>Błachutowie: Słopnice Królewskie 146; Słopnice Szlacheckie 2, 33, 79, 110, 129, 181</li>
     <li>Boczoniowie: Jurków 20, 23, 63; Półrzeczki 10, 17, 18, 31, 43, 54, 64, 85; Łostówka 20</li>
-    <li>Bokowi: Słopnice Szlacheckie 125, 291</li>
-    <li>Bolisęgowie: Chyszówki 24, 47; Półrzeczki 32, 37, 42, 45, 52, 62, 74, 75, 78; Wilczyce 1, 67; Dobra 38, 158, 168, 303; Zadziele 22; Słopnice Królewskie 159</li>
+    <li>Bokowi: Słopnice Szlacheckie 125, 291; Podłopień 29, 42; Zawadka 25, 35</li>
+    <li>Bolisęgowie: Chyszówki 24, 47; Półrzeczki 32, 37, 42, 45, 52, 62, 74, 75, 78; Wilczyce 1, 67; Dobra 38, 158, 168, 303; Zadziele 22; Słopnice Królewskie 159; Podłopień 14</li>
     <li>Brodkowie: Słopnice Królewskie 1, 2, 32, 61, 62, 112, 113, 188, 249</li>
     <li>Brogowie: Jurków 31; Dobra 101; Gruszowiec 2, 12, 13, 28, 29, 44, 46, 56, 62</li>
     <li>Brudzianowie: Dobra 12, 116; Gruszowiec 11, 12; Zadziele 7, 22</li>
     <li>Bryndzkowie: Dobra 250</li>
+    <li>Brzazgoniowie: Podłopień 82, 158; Zawadka 6, 26</li>
     <li>Brzegowi: Jurków 2, 81; Półrzeczki 43; Dobra 38, 81, 133, 138; Porąbka 33</li>
     <li>Brzeniowie: Chyszówki 8, 14; Półrzeczki 35</li>
-    <li>Brzezulowie: Dobra 151, 184</li>
+    <li>Brzezulowie: Dobra 151, 184; Podłopień 74</li>
     <li>Brzoskowie: Słopnice Królewskie 88, 89, 103, 197</li>
+    <li>Bubulowie: Podłopień 5, 26, 27, 28, 38, 45, 63, 71, 85, 103, 113, 145; Zawadka 4, 6, 12, 13, 14, 18, 19, 27, 38</li>
     <li>Budaczowie: Półrzeczki 18; Wilczyce 44, 61; Łostówka 17; Dobra 86; Gruszowiec 14, 16, 19, 38, 39, 48</li>
     <li>Bujakowie: Słopnice Szlacheckie 21, 84</li>
     <li>Bukowscy: Słopnice Szlacheckie 22</li>
@@ -100,46 +104,50 @@
     <li>Chwałowie: Dobra 43</li>
     <li>Chwatowie: Dobra 33</li>
     <li>Ciężadłowie: Chyszówki 25, 28, 31, 48, 54; Półrzeczki 83; Łostówka 1; Dobra 84</li>
-    <li>Ciułowie: Słopnice Królewskie 176</li>
+    <li>Ciułowie: Słopnice Królewskie 176; Podłopień 9</li>
     <li>Ciupkowie: Słopnice Królewskie 66, 207; Słopnice Szlacheckie 113</li>
-    <li>Curzydłowie: Chyszówki 28; Słopnice Królewskie 7, 10, 58, 115, 122, 131, 140, 142, 143, 151, 179, 193, 230, 306, 307</li>
+    <li>Curzydłowie: Chyszówki 28; Słopnice Królewskie 7, 10, 58, 115, 122, 131, 140, 142, 143, 151, 179, 193, 230, 306, 307; Zawadka 22</li>
     <li>Cygalowie: Porąbka 9, 25, 28, 30, 35, 50, 67</li>
     <li>Cygankowie: Gruszowiec 4</li>
     <li>Cyganowie: Słopnice Królewskie 75, 285; Słopnice Szlacheckie 179</li>
     <li>Cyrkowie: Jurków 57</li>
-    <li>Czechowie: Chyszówki 36, 40; Dobra 6, 10, 14, 49, 55, 65, 103, 122, 147, 149, 204, 209, 274; Gruszowiec 17; Zadziele 14</li>
+    <li>Czechowie: Chyszówki 36, 40; Dobra 6, 10, 14, 49, 55, 65, 103, 122, 147, 149, 204, 209, 274; Gruszowiec 17; Zadziele 14; Podłopień 209; Zawadka 7</li>
     <li>Czeczotkowie: Słopnice Królewskie 15, 19, 213, 232</li>
     <li>Czepielowie: Słopnice Królewskie 51, 58, 61, 100, 110, 111, 128, 191, 269; Słopnice Szlacheckie 31, 32, 183</li>
     <li>Czopkowie: Jurków 2, 5, 44, 46, 57, 61, 66, 97; Chyszówki 6, 17, 21, 22, 23, 25, 28, 44, 45, 53, 55, 63, 110, 126; Wilczyce 65</li>
-    <li>Czyrnkowie: Jurków 13, 43, 45, 50, 52, 56, 59, 60, 67, 72, 91, 103, 109, 111, 135; Chyszówki 8, 9, 15, 41; Półrzeczki 14; Łostówka 14; Dobra 66, 87, 91, 165, 211, 253; Gruszowiec 3, 4, 10, 12, 50, 54; Porąbka 79, 80; Zadziele 5, 23</li>
+    <li>Czyrnkowie: Jurków 13, 43, 45, 50, 52, 56, 59, 60, 67, 72, 91, 103, 109, 111, 135; Chyszówki 8, 9, 15, 41; Półrzeczki 14; Łostówka 14; Dobra 66, 87, 91, 165, 211, 253; Gruszowiec 3, 4, 10, 12, 50, 54; Porąbka 79, 80; Zadziele 5, 23; Podłopień 32, 35, 44, 54, 57, 96, 98, 105, 116, 122, 126, 128, 147, 150</li>
     <li>Czyszczoniowie: Dobra 302</li>
     <li>Ćwikowie: Dobra 44, 279, 397</li>
     <li>Danajowie: Półrzeczki 15, 111; Łostówka 6</li>
+    <li>Dawcowie: Podłopień 7</li>
     <li>Dąbrowscy: Dobra 112, 181</li>
     <li>Deczeńscy: Dobra 101, 120, 126</li>
+    <li>Deresińscy: Wilczyce 13</li>
     <li>Dębscy: Słopnice Królewskie 106, 152</li>
     <li>Domkowie: Półrzeczki 20</li>
     <li>Drabowie: Wilczyce 5</li>
     <li>Drągowie: Dobra 208; Gruszowiec 10, 15, 16, 38, 39, 50, 58; Zadziele 22</li>
     <li>Drobolowie: Wilczyce 9, 23</li>
-    <li>Drozdowie: Dobra 4, 5, 7, 17, 19, 37, 109, 130, 159, 183, 242, 334</li>
+    <li>Drozdowie: Dobra 4, 5, 7, 17, 19, 37, 109, 130, 159, 183, 242, 334; Podłopień 17, 18, 19, 130</li>
     <li>Drożdżakowie: Słopnice Szlacheckie 19</li>
     <li>Drożdżowie: Słopnice Szlacheckie 11, 108, 212</li>
-    <li>Drzyzgowie: Chyszówki 7, 8, 9, 10, 13, 16, 17, 25, 29, 33, 34, 42, 52, 53, 55, 64, 82, 99, 105; Półrzeczki 18, 33, 40, 41, 47, 95, 107; Dobra 71, 270, 332; Słopnice Królewskie 120, 173</li>
+    <li>Drzyzgowie: Chyszówki 7, 8, 9, 10, 13, 16, 17, 25, 29, 33, 34, 42, 52, 53, 55, 64, 82, 99, 105; Półrzeczki 18, 33, 40, 41, 47, 95, 107; Dobra 71, 270, 332; Słopnice Królewskie 120, 173; Podłopień 21, 64; Zawadka 17, 19, 20</li>
     <li>Duchnikowie: Dobra 110</li>
     <li>Dudarowie: Słopnice Szlacheckie 33, 67, 120, 165, 215</li>
     <li>Dudkowie: Słopnice Królewskie 242</li>
-    <li>Dudowie: Dobra 93, 327; Porąbka 4; Słopnice Szlacheckie 24</li>
-    <li>Dudzikowie: Jurków 24, 37, 57, 63, 70, 94, 115, 127; Chyszówki 3, 8, 10, 12, 13, 16, 21, 44, 46, 49, 52, 58, 59, 68, 69, 74, 85, 106, 135; Półrzeczki 1, 2, 6, 7, 8, 10, 17, 20, 28, 30, 37, 56, 57, 63, 66, 77; Wilczyce 2, 4, 6, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 24, 26, 28, 31, 32, 38, 42, 52, 54; Dobra 11, 18, 34, 76, 93, 142, 277; Gruszowiec 33, 38, 55; Porąbka 5; Słopnice Królewskie 36; Słopnice Szlacheckie 184</li>
+    <li>Dudowie: Dobra 93, 327; Porąbka 4; Słopnice Szlacheckie 24; Podłopień 16, 37, 43, 44, 49, 51, 57, 69, 75, 91, 102, 111, 123; Zawadka 7, 48</li>
+    <li>Dudzikowie: Jurków 24, 37, 57, 63, 70, 94, 115, 127; Chyszówki 3, 8, 10, 12, 13, 16, 21, 44, 46, 49, 52, 58, 59, 68, 69, 74, 85, 106, 135; Półrzeczki 1, 2, 6, 7, 8, 10, 17, 20, 28, 30, 37, 56, 57, 63, 66, 77; Wilczyce 2, 4, 6, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 24, 26, 28, 31, 32, 38, 42, 52, 54; Dobra 11, 18, 34, 76, 93, 142, 277; Gruszowiec 33, 38, 55; Porąbka 5; Słopnice Królewskie 36; Słopnice Szlacheckie 184; Podłopień 41, 44, 46, 59, 80, 84, 115, 116, 126, 129, 131</li>
     <li>Dunikowscy: Słopnice Szlacheckie 22</li>
-    <li>Duszowie: Jurków 33, 114; Dobra 26, 33, 90, 91, 136, 142, 167, 190; Porąbka 15, 19</li>
-    <li>Dziadoniowie: Słopnice Królewskie 2, 17, 57, 65, 144, 219, 242, 270; Słopnice Szlacheckie 2, 17</li>
+    <li>Duszowie: Jurków 33, 114; Dobra 26, 33, 90, 91, 136, 142, 167, 190; Porąbka 15, 19; Podłopień 81</li>
+    <li>Dylągowie: Podłopień 63, 72</li>
+    <li>Dyrlowie: Podłopień 55, 71, 136</li>
+    <li>Dziadoniowie: Słopnice Królewskie 2, 17, 57, 65, 144, 219, 242, 270; Słopnice Szlacheckie 2, 17; Podłopień 46, 80</li>
     <li>Dzierżkowscy: Dobra 162</li>
     <li>Faronowie: Półrzeczki 45</li>
     <li>Fiejtkowie: Słopnice Szlacheckie 253</li>
     <li>Figlowiczowie: Dobra 115</li>
     <li>Fijasowie: Półrzeczki 13, 109, 112; Wilczyce 2, 5, 9, 39</li>
-    <li>Filipiakowie: Słopnice Królewskie 39, 67</li>
+    <li>Filipiakowie: Słopnice Królewskie 39, 67; Podłopień 10, 11, 20, 49, 88, 97, 120; Zawadka 13</li>
     <li>Filipkiewiczowie: Dobra 18</li>
     <li>Firasowie: Chyszówki 47; Dobra 7</li>
     <li>Fischbockowie: Półrzeczki 5</li>
@@ -157,16 +165,20 @@
     <li>Gardoniowie: Słopnice Królewskie 35; Słopnice Szlacheckie 15</li>
     <li>Gargasowie: Porąbka 2</li>
     <li>Gaurowie: Słopnice Królewskie 24, 63, 64, 93, 94, 104, 110, 118, 121, 126, 135, 136, 142, 147, 150, 155, 162, 164, 168, 177, 252, 270, 271, 274, 277, 300, 341</li>
-    <li>Gąsiorowie: Jurków 1, 12, 119; Chyszówki 33, 34, 37, 38, 57, 62, 73, 80; Półrzeczki 1; Dobra 12, 13, 27, 34, 44, 47, 60, 70, 79, 101, 142, 154, 192, 203, 222, 248, 272, 299, 302, 304, 376; Gruszowiec 15, 16, 54; Porąbka 5, 8, 16; Zadziele 13; Słopnice Królewskie 28, 229</li>
+    <li>Gawlakowie: Podłopień 8, 12, 13, 30</li>
+    <li>Gąsiorkowie: Zawadka 6</li>
+    <li>Gąsiorowie: Jurków 1, 12, 119; Chyszówki 33, 34, 37, 38, 57, 62, 73, 80; Półrzeczki 1; Dobra 12, 13, 27, 34, 44, 47, 60, 70, 79, 101, 142, 154, 192, 203, 222, 248, 272, 299, 302, 304, 376; Gruszowiec 15, 16, 54; Porąbka 5, 8, 16; Zadziele 13; Słopnice Królewskie 28, 229; Podłopień 27, 60, 84; Zawadka 18, 19, 20, 43</li>
     <li>Gątkowscy: Słopnice Szlacheckie 163</li>
     <li>Gdowiczowie: Jurków 10, 11, 15, 70, 80, 123; Chyszówki 1, 30, 46, 58, 106</li>
     <li>Gębikowie: Dobra 253</li>
     <li>Gęślowie: Słopnice Szlacheckie 34, 110</li>
-    <li>Giemzikowie: Chyszówki 15; Słopnice Królewskie 45, 51, 90, 91, 102, 129, 136, 140, 154, 158, 168, 177, 265, 276; Słopnice Szlacheckie 42, 51, 77, 229</li>
+    <li>Giemzikowie: Chyszówki 15; Słopnice Królewskie 45, 51, 90, 91, 102, 129, 136, 140, 154, 158, 168, 177, 265, 276; Słopnice Szlacheckie 42, 51, 77, 229; Zawadka 15</li>
+    <li>Gizowie: Podłopień 1, 59, 61, 77, 134, 136, 142; Zawadka 8, 9, 10, 15, 17, 30, 33, 44, 45</li>
     <li>Golińscy: Słopnice Królewskie 4, 5, 33, 54, 66, 137; Słopnice Szlacheckie 1, 4, 290</li>
-    <li>Golonkowie: Dobra 163</li>
+    <li>Golonkowie: Dobra 163; Podłopień 21, 163</li>
     <li>Gorniewscy: Dobra 122</li>
     <li>Goryczkowie: Słopnice Królewskie 27; Słopnice Szlacheckie 1, 12, 17, 69, 121, 190, 256</li>
+    <li>Górkowie: Zawadka 43</li>
     <li>Grabowscy: Słopnice Królewskie 6, 8</li>
     <li>Grosowie: Słopnice Królewskie 71, 208; Słopnice Szlacheckie 19, 28, 40, 82, 83, 121, 122, 151, 162, 237, 287</li>
     <li>Grucelowie: Słopnice Królewskie 41, 72, 139, 218, 272; Słopnice Szlacheckie 67, 160, 264, 283</li>
@@ -181,55 +193,60 @@
     <li>Guzikowie: Słopnice Szlacheckie 321</li>
     <li>Gwiazdonikowie: Dobra 122</li>
     <li>Gwiżdżowie: Słopnice Królewskie 53, 315</li>
-    <li>Hajdowie: Słopnice Królewskie 6, 9, 10</li>
+    <li>Hajdowie: Słopnice Królewskie 6, 9, 10; Podłopień 9, 156; Zawadka 24</li>
     <li>Halcarzowie: Słopnice Szlacheckie 42, 47, 49</li>
     <li>Hanulowie: Słopnice Królewskie 2</li>
-    <li>Hochołowie: Jurków 14; Dobra 4, 8, 22, 23, 26, 40, 43, 51, 109, 112, 162, 181, 229; Zadziele 14, 27</li>
+    <li>Hochołowie: Jurków 14; Dobra 4, 8, 22, 23, 26, 40, 43, 51, 109, 112, 162, 181, 229; Zadziele 14, 27; Podłopień 22, 23, 66; Zawadka 6, 11, 45</li>
     <li>Homowie: Półrzeczki 18, 25, 29, 35, 48, 56, 61, 75, 76, 86, 97, 118; Dobra 70; Gruszowiec 27, 47</li>
     <li>Hujkowie: Porąbka 14, 18, 21, 31</li>
     <li>Jabłońscy: Porąbka 30</li>
     <li>Jagiełłowie: Chyszówki 31, 51, 114; Dobra 336</li>
     <li>Jakubcowie: Jurków 57, 61, 66, 100, 138; Chyszówki 42; Dobra 89, 189, 323, 327; Gruszowiec 7, 13, 15, 18, 42</li>
-    <li>Jamrozowie: Jurków 8; Słopnice Szlacheckie 14</li>
+    <li>Jamrozowie: Jurków 8; Słopnice Szlacheckie 14; Podłopień 39, 70, 76, 80, 83, 131, 133; Zawadka 23</li>
     <li>Janasowie: Chyszówki 11, 101, 120, 121, 122; Słopnice Królewskie 161</li>
-    <li>Janczy: Słopnice Szlacheckie 227</li>
+    <li>Janczowie: Słopnice Szlacheckie 227; Podłopień 79</li>
     <li>Janikowie: Chyszówki 23; Półrzeczki 8; Wilczyce 24, 26, 27, 37, 40, 41, 42, 46; Łostówka 4; Słopnice Szlacheckie 120, 134, 165</li>
     <li>Janiowie: Jurków 16, 21, 37, 43, 45, 47, 55, 77, 95, 96, 118, 124; Chyszówki 3, 29, 39, 45, 51, 58, 59, 70, 89, 97, 119, 140; Półrzeczki 55; Wilczyce 1; Dobra 91, 115, 147, 161; Gruszowiec 2, 28, 59</li>
-    <li>Jaroszowie: Jurków 25; Chyszówki 1, 46, 49; Półrzeczki 10, 29, 33, 46, 76; Wilczyce 33, 42; Dobra 16, 19, 43, 110, 116, 124, 149, 198, 199, 200, 213, 265, 336; Porąbka 10; Zadziele 10</li>
+    <li>Jaroszowie: Jurków 25; Chyszówki 1, 46, 49; Półrzeczki 10, 29, 33, 46, 76; Wilczyce 33, 42; Dobra 16, 19, 43, 110, 116, 124, 149, 198, 199, 200, 213, 265, 336; Porąbka 10; Zadziele 10; Podłopień 19, 146; Zawadka 20</li>
     <li>Jaworscy: Dobra 321; Słopnice Szlacheckie 72, 73, 154</li>
     <li>Jędrzejowscy: Słopnice Szlacheckie 104, 105</li>
     <li>Jopołowie: Porąbka 8, 9, 13, 17</li>
     <li>Jordanowie: Jurków 76; Chyszówki 93; Dobra 67, 113, 145, 274; Gruszowiec 6, 7, 10, 15, 28, 29, 30, 31, 40, 41, 51, 61; Porąbka 61</li>
     <li>Judkowie: Jurków 77, 96, 123; Łostówka 8; Dobra 20, 47, 62, 67, 68, 69, 70, 72, 86, 101, 139, 152, 157, 190, 208, 239, 281; Gruszowiec 6, 36; Porąbka 5, 76</li>
     <li>Jurkowie: Słopnice Królewskie 45, 54, 56, 57, 139, 155, 160, 219</li>
-    <li>Juszczakowie: Słopnice Królewskie 85, 169, 175, 255, 314; Słopnice Szlacheckie 50, 59, 64, 72</li>
+    <li>Juszczakowie: Słopnice Królewskie 85, 169, 175, 255, 314; Słopnice Szlacheckie 50, 59, 64, 72; Podłopień 57, 62, 120, 146, 148; Zawadka 2, 7, 12</li>
     <li>Juszczykowie: Dobra 305</li>
-    <li>Kaczmarczykowie: Słopnice Królewskie 24; Słopnice Szlacheckie 32, 89, 143</li>
+    <li>Kaczmarczykowie: Słopnice Królewskie 24; Słopnice Szlacheckie 32, 89, 143; Podłopień 140</li>
     <li>Kaczorowie: Chyszówki 4, 10; Półrzeczki 5, 8, 9, 10, 13, 18, 21, 31, 41, 58, 69, 90, 97, 103; Słopnice Królewskie 210</li>
-    <li>Kaimowie: Chyszówki 1, 3, 9, 12, 44, 67; Półrzeczki 9; Słopnice Królewskie 71, 85, 86, 98, 99, 100, 101, 113, 133, 161, 163, 164, 165, 185, 208, 222, 227, 281, 290, 310, 314; Słopnice Szlacheckie 35, 38, 64, 65, 91, 174, 177, 191</li>
+    <li>Kaimowie: Chyszówki 1, 3, 9, 12, 16, 44, 67; Półrzeczki 9; Słopnice Królewskie 71, 85, 86, 98, 99, 100, 101, 113, 133, 161, 163, 164, 165, 185, 208, 222, 227, 281, 290, 310, 314; Słopnice Szlacheckie 35, 38, 64, 65, 91, 174, 177, 191; Podłopień 2, 3, 70, 76, 104; Zawadka 22, 23</li>
     <li>Kaletowie: Dobra 48, 144; Porąbka 4, 5, 6, 12, 14, 18, 28, 34, 35, 41, 44, 79, 83; Słopnice Szlacheckie 6, 74</li>
     <li>Kamińscy: Słopnice Szlacheckie 41</li>
     <li>Kaperowie: Dobra 5, 8, 34, 44</li>
     <li>Kapicowie: Słopnice Szlacheckie 117</li>
-    <li>Kapturkiewiczowie: Słopnice Królewskie 25, 112</li>
-    <li>Kapturowie: Słopnice Królewskie 27</li>
+    <li>Kapturkiewiczowie: Słopnice Królewskie 25, 112; Podłopień 43, 51, 97; Zawadka 1, 4</li>
+    <li>Kapturowie: Słopnice Królewskie 27; Podłopień 22, 58, 60, 66, 69, 70, 81, 82, 87, 96, 97, 105</li>
+    <li>Karbowie: Podłopień 28, 66, 92</li>
     <li>Karczowie: Półrzeczki 21; Słopnice Królewskie 85</li>
     <li>Karczowscy: Słopnice Królewskie 86, 87; Słopnice Szlacheckie 64</li>
     <li>Kasperscy: Słopnice Szlacheckie 137</li>
+    <li>Kasprzykowie: Podłopień 87</li>
     <li>Kaszowie: Gruszowiec 25</li>
-    <li>Kawalcowie: Dobra 35; Słopnice Królewskie 99, 100, 101, 107, 115, 116, 117, 304</li>
+    <li>Kawalcowie: Dobra 35; Słopnice Królewskie 99, 100, 101, 107, 115, 116, 117, 304; Podłopień 38, 45, 58, 70, 71</li>
     <li>Kawalkiewicz: Słopnice Królewskie 242</li>
     <li>Kaweccy: Dobra 81; Porąbka 27; Zadziele 12</li>
     <li>Kawiakowie: Słopnice Królewskie 49</li>
     <li>Kawowie: Półrzeczki 92</li>
+    <li>Kawulowie: Podłopień 86, 125; Zawadka 15, 17, 21, 25, 29, 32, 35, 36</li>
     <li>Kazalscy: Słopnice Szlacheckie 54</li>
     <li>Kątscy: Słopnice Szlacheckie 41</li>
     <li>Kędroniowie: Słopnice Szlacheckie 57, 212, 214</li>
     <li>Kępicki: Słopnice Szlacheckie 11</li>
-    <li>Kęskowie: Chyszówki 45, 75, 104; Półrzeczki 19; Słopnice Królewskie 2, 28, 32, 35, 37, 41, 44, 49, 50, 54, 55, 60, 77, 93, 94, 96, 97, 98, 102, 103, 105, 125, 141, 144, 151, 154, 156, 157, 163, 172, 180, 183, 195, 201, 206, 226, 233, 260, 267, 279, 290, 298, 306; Słopnice Szlacheckie 29, 36, 62, 167, 185, 228, 235, 255</li>
+    <li>Kęskowie: Chyszówki 45, 75, 104; Półrzeczki 19; Słopnice Królewskie 2, 28, 32, 35, 37, 41, 44, 49, 50, 54, 55, 60, 77, 93, 94, 96, 97, 98, 102, 103, 105, 125, 141, 144, 151, 154, 156, 157, 163, 172, 180, 183, 195, 201, 206, 226, 233, 260, 267, 279, 290, 298, 306; Słopnice Szlacheckie 29, 36, 62, 167, 185, 228, 235, 255; Podłopień 49; Zawadka 27, 42</li>
+    <li>Kiedaczowie: Podłopień 30, 38, 48, 95, 104, 118, 131; Zawadka 3, 14</li>
     <li>Kierzykowie: Porąbka 1; Zadziele 10</li>
     <li>Kisielewscy: Dobra 1; Porąbka 1</li>
     <li>Klimkowie: Wilczyce 6, 10; Słopnice Królewskie 3, 55, 88, 187</li>
+    <li>Klimondowie: Podłopień 137</li>
     <li>Klimowie: Dobra 81</li>
     <li>Kluskowie: Dobra 321</li>
     <li>Knapczykowie: Wilczyce 26, 67</li>
@@ -239,51 +256,53 @@
     <li>Koisowie: Dobra 303</li>
     <li>Kokoszkowie: Porąbka 21, 22, 25, 26, 28, 29</li>
     <li>Kolarczykowie: Dobra 126, 254, 315; Słopnice Szlacheckie 1, 197</li>
-    <li>Kołodziejowie: Jurków 17, 18, 35, 36, 89; Chyszówki 68; Półrzeczki 1, 34, 39, 52; Wilczyce 16, 19, 30, 31, 32, 44, 47, 58; Łostówka 8, 9, 12, 14, 15; Dobra 5, 21, 30, 41, 50, 52, 84, 87, 92, 145, 147, 157, 174, 191, 197, 224, 229, 244, 349; Słopnice Szlacheckie 22, 24, 50, 59, 80, 114, 183, 204</li>
+    <li>Kołodziejowie: Jurków 17, 18, 35, 36, 89; Chyszówki 68; Półrzeczki 1, 34, 39, 52; Wilczyce 16, 19, 30, 31, 32, 44, 47, 58; Łostówka 8, 9, 12, 14, 15; Dobra 5, 21, 30, 41, 50, 52, 84, 87, 92, 145, 147, 157, 174, 191, 197, 224, 229, 244, 349; Słopnice Szlacheckie 22, 24, 50, 59, 80, 114, 183, 204; Podłopień 21, 88, 145</li>
     <li>Kopaniowie: Jurków 17</li>
     <li>Kopetschnowie: Jurków 105</li>
-    <li>Kordeczkowie: Dobra 21, 106, 136, 200; Słopnice Królewskie 126</li>
+    <li>Kordeczkowie: Dobra 21, 106, 136, 200; Słopnice Królewskie 126; Podłopień 16, 17, 20, 26, 37, 46, 49, 54, 57, 58, 59, 61, 62, 67, 71, 72, 75, 77, 78, 82, 85, 93, 95, 106, 109, 112, 116, 120, 148; Zawadka 16, 17, 25</li>
     <li>Kormanowie: Słopnice Królewskie 169</li>
-    <li>Kosmalowie: Jurków 26; Chyszówki 30, 31, 32, 34, 35, 54; Półrzeczki 36, 38; Wilczyce 20, 21, 24, 25, 26; Gruszowiec 14, 27, 55</li>
+    <li>Kosmalowie: Jurków 26; Chyszówki 30, 31, 32, 34, 35, 54; Półrzeczki 36, 38; Wilczyce 20, 21, 24, 25, 26; Łostówka 3; Gruszowiec 14, 27, 55</li>
+    <li>Kostrzeccy: Podłopień 29</li>
     <li>Kościelniakowie: Dobra 125; Gruszowiec 9</li>
     <li>Kotarowie: Chyszówki 46</li>
     <li>Kowalczykowie: Dobra 61; Słopnice Królewskie 70, 81, 107, 124, 193, 196, 247, 248; Słopnice Szlacheckie 36</li>
     <li>Kowalscy: Jurków 11, 13, 104; Łostówka 10; Dobra 88, 123, 144, 154; Gruszowiec 6, 25, 37; Słopnice Królewskie 319</li>
     <li>Kozowie: Jurków 48, 50; Chyszówki 39, 41, 66; Półrzeczki 24, 35; Gruszowiec 14, 25; Porąbka 9, 24, 25, 27, 29, 32, 33, 46, 48, 49, 66, 68, 77, 78</li>
     <li>Krawcowie: Jurków 20, 24, 27, 28, 39; Wilczyce 7, 18, 25, 57, 70; Dobra 153</li>
-    <li>Kronenbergerowie: Słopnice Królewskie 319</li>
+    <li>Kronenbergerowie: Słopnice Królewskie 319; Podłopień 7</li>
     <li>Królikowscy: Słopnice Szlacheckie 105</li>
     <li>Królowie: Półrzeczki 92; Słopnice Szlacheckie 2, 126, 170, 234</li>
     <li>Krzysztofiakowie: Półrzeczki 4, 30, 56, 60, 80; Wilczyce 5, 22, 29; Dobra 18, 185</li>
-    <li>Krzyściakowie: Słopnice Królewskie 167, 224, 284; Słopnice Szlacheckie 64, 153</li>
-    <li>Kubowiczowie: Jurków 57; Dobra 6, 8, 9, 34, 161; Gruszowiec 15, 49</li>
+    <li>Krzyściakowie: Słopnice Królewskie 167, 224, 284; Słopnice Szlacheckie 64, 153; Podłopień 52, 82, 88; Zawadka 20</li>
+    <li>Kubowiczowie: Jurków 57; Dobra 6, 8, 9, 34, 161; Gruszowiec 15, 49; Podłopień 55</li>
     <li>Kucharczykowie: Łostówka 9</li>
     <li>Kuchtowie: Jurków 24, 38, 86, 108; Półrzeczki 7, 12, 17, 28, 37, 38, 40, 41, 48, 53, 55, 59, 84, 93, 101, 105, 107; Łostówka 1; Dobra 245; Gruszowiec 70</li>
+    <li>Kucowie: Podłopień 7, 12, 22, 33, 34, 68, 69, 138; Zawadka 5, 20</li>
     <li>Kuczajowie: Półrzeczki 28; Wilczyce 18, 45, 46</li>
-    <li>Kudłaczowie: Jurków 32; Półrzeczki 25, 36, 37, 81; Wilczyce 1, 2; Dobra 57, 58, 59, 61, 258</li>
+    <li>Kudłaczowie: Jurków 32; Półrzeczki 25, 36, 37, 81; Wilczyce 1, 2; Dobra 57, 58, 59, 61, 258; Podłopień 36, 37, 54, 135; Zawadka 17, 24</li>
     <li>Kudrasowie: Dobra 55</li>
     <li>Kukuczkowie: Słopnice Królewskie 2, 58, 65, 76, 93, 103, 106, 107, 110, 124, 125, 126, 127, 198, 204, 260, 264; Słopnice Szlacheckie 50</li>
     <li>Kukułowie: Jurków 28, 35; Dobra 385</li>
     <li>Kulakowie: Jurków 118</li>
-    <li>Kuligowie: Jurków 15, 18, 20, 21, 23, 27, 36, 39; Chyszówki 60; Półrzeczki 22, 49; Dobra 40, 113</li>
+    <li>Kuligowie: Jurków 15, 18, 20, 21, 23, 27, 36, 39; Chyszówki 60; Półrzeczki 22, 49; Dobra 40, 113; Podłopień 24, 25, 55, 104, 110, 134; Zawadka 18, 23, 29, 37</li>
     <li>Kulpowie: Słopnice Królewskie 100, 111, 117, 118, 119, 120, 129, 148, 167, 168, 177, 178, 179, 180, 181, 198, 209, 266, 292, 302, 321, 332; Słopnice Szlacheckie 37</li>
     <li>Kuniccy: Słopnice Królewskie 52, 225, 334; Słopnice Szlacheckie 39, 49, 55, 56, 57, 61, 179</li>
     <li>Kuntzowie: Dobra 75</li>
     <li>Kurczabowie: Dobra 300, 303</li>
-    <li>Kurkowie: Jurków 52; Wilczyce 28, 60; Dobra 95; Porąbka 64; Zadziele 10; Słopnice Królewskie 129, 130, 132, 141, 145, 344; Słopnice Szlacheckie 18, 112</li>
+    <li>Kurkowie: Jurków 52; Wilczyce 28, 60; Dobra 95; Porąbka 64; Zadziele 10; Słopnice Królewskie 129, 130, 132, 141, 145, 344; Słopnice Szlacheckie 18, 112; Podłopień 10, 14, 15, 18, 19, 20, 23, 24, 25, 26, 38, 46, 47, 55, 56, 64, 65, 70, 72, 79, 84, 89, 91, 96, 108, 113; Zawadka 5, 16</li>
     <li>Kurletowie: Chyszówki 25</li>
     <li>Kurzejowie: Jurków 21</li>
     <li>Kusiowie: Wilczyce 11, 41</li>
-    <li>Kuzielowie: Jurków 33, 36, 73, 75, 88, 89, 111, 134; Półrzeczki 54; Dobra 69; Gruszowiec 21, 26, 53; Słopnice Królewskie 101, 108, 109, 196, 205</li>
-    <li>Kwaśniakowie: Słopnice Królewskie 9, 17, 20, 21, 22, 26, 28, 237</li>
+    <li>Kuzielowie: Jurków 33, 36, 73, 75, 88, 89, 111, 134; Półrzeczki 54; Dobra 69; Gruszowiec 21, 26, 53; Słopnice Królewskie 101, 108, 109, 196, 205; Podłopień 13, 55</li>
+    <li>Kwaśniakowie: Słopnice Królewskie 9, 17, 20, 21, 22, 26, 28, 237; Podłopień 1, 4, 78, 79, 92, 96</li>
     <li>Kwiatkowscy: Słopnice Królewskie 21, 88, 225, 226, 343; Słopnice Szlacheckie 48, 49, 59, 60, 61, 62, 74, 75, 76, 84, 159, 164, 181, 279</li>
     <li>Lachowie: Jurków 31, 36, 38, 46, 52, 56, 58, 59, 102; Chyszówki 20, 21, 26, 27, 60, 66; Dobra 14, 49, 51, 56, 59, 66, 84, 85, 86, 90, 104, 123, 159, 160, 173, 174, 201, 271, 277, 284; Gruszowiec 1, 6, 59; Porąbka 7, 13, 55; Zadziele 10</li>
     <li>Laskowie: Gruszowiec 6</li>
     <li>Laskowscy: Chyszówki 43, 54, 60; Dobra 303</li>
     <li>Latorowie: Półrzeczki 32</li>
-    <li>Leśniakowie: Chyszówki 41; Dobra 53, 55, 108, 158, 176, 305; Słopnice Królewskie 81</li>
+    <li>Leśniakowie: Chyszówki 41; Dobra 53, 55, 108, 158, 176, 305; Słopnice Królewskie 81; Podłopień 115; Zawadka 1, 2, 10, 31</li>
     <li>Liskowie: Słopnice Królewskie 21, 27, 29, 63, 64, 65, 73, 74, 75, 76, 111, 112, 119, 122, 123, 127, 133, 147, 149, 156, 167, 168, 185, 198, 200, 210, 211, 233, 245, 254, 262, 271, 280, 282, 301, 317, 343; Słopnice Szlacheckie 31, 55, 252</li>
-    <li>Liszkowie: Dobra 27, 57, 62, 101, 180; Porąbka 10, 11, 12, 22, 23, 24, 32, 47, 52, 60, 61, 64, 65, 74, 81; Zadziele 18, 25</li>
+    <li>Liszkowie: Dobra 27, 57, 62, 101, 180; Porąbka 10, 11, 12, 22, 23, 24, 32, 47, 52, 60, 61, 64, 65, 74, 81; Zadziele 18, 25; Podłopień 11, 27</li>
     <li>Literowie: Dobra 270</li>
     <li>Lizakowie: Dobra 80; Porąbka 12, 18, 24, 29</li>
     <li>Lubeccy: Słopnice Szlacheckie 34, 70, 140</li>
@@ -291,23 +310,26 @@
     <li>Łabędziowie: Słopnice Królewskie 50, 313</li>
     <li>Łaskudowie: Jurków 12, 78; Półrzeczki 1; Dobra 286</li>
     <li>Łatosińscy: Dobra 111</li>
+    <li>Łąccy: Zawadka 37</li>
     <li>Łęczkosiowie: Porąbka 22, 26, 45</li>
     <li>Łukasiakowie: Gruszowiec 11, 17, 22, 29, 30, 34, 35, 36, 40, 43, 61</li>
     <li>Łukasikowie: Słopnice Królewskie 196, 203, 252; Słopnice Szlacheckie 17, 30, 35, 48, 64, 87, 163, 198, 205</li>
     <li>Łyszczarzowie: Porąbka 17</li>
     <li>Macielowie: Łostówka 15</li>
-    <li>Mackowie: Słopnice Królewskie 16; Słopnice Szlacheckie 16</li>
+    <li>Mackowie: Słopnice Królewskie 16; Słopnice Szlacheckie 16; Podłopień 5</li>
     <li>Maćkowcowie: Półrzeczki 24, 52; Wilczyce 11, 12, 17</li>
     <li>Majchrzakowie: Chyszówki 17; Półrzeczki 11; Wilczyce 46</li>
     <li>Majdowie: Słopnice Szlacheckie 79, 85, 158, 260</li>
     <li>Majerscy: Dobra 48, 61, 63, 64, 91, 94, 328</li>
     <li>Majkowie: Zadziele 17</li>
+    <li>Malarzowie: Zawadka 2, 21, 39</li>
     <li>Maliszewscy: Półrzeczki 109</li>
     <li>Maludowie: Jurków 18, 19, 30, 47, 51, 59, 75, 79; Wilczyce 8, 11, 48; Dobra 3, 13, 94, 101, 105, 108, 115, 144, 146, 150, 170, 197, 222, 285, 293, 321, 367; Porąbka 68</li>
     <li>Małuchowie: Słopnice Królewskie 28, 49, 77, 172</li>
     <li>Maniecki: Słopnice Szlacheckie 41</li>
     <li>Marcinkowie: Dobra 94</li>
     <li>Marciszowie: Słopnice Królewskie 33, 34, 109, 118, 119, 177, 209, 223, 258, 319; Słopnice Szlacheckie 65, 95</li>
+    <li>Marcowie: Podłopień 96</li>
     <li>Marczakowie: Jurków 55; Chyszówki 47, 48, 87; Słopnice Królewskie 10, 183, 187, 235, 349; Słopnice Szlacheckie 197</li>
     <li>Markiewiczowie: Porąbka 10, 12, 16, 80</li>
     <li>Markowie: Dobra 134; Porąbka 1</li>
@@ -324,15 +346,16 @@
     <li>Mąkowie: Jurków 18</li>
     <li>Menkowie: Dobra 202</li>
     <li>Mgerowie: Półrzeczki 77</li>
-    <li>Michałkowie: Jurków 9, 14, 22, 26, 29, 30, 37, 87, 90; Chyszówki 6, 7, 8, 12, 30, 37, 38, 50, 51, 52, 53, 55, 62, 63, 90; Półrzeczki 41, 43; Wilczyce 11, 20, 25, 28, 34; Łostówka 3, 8, 14, 22, 25; Dobra 35, 39, 55, 96, 105, 124, 132, 187, 195, 198, 248, 288; Gruszowiec 26; Słopnice Królewskie 77, 78, 91, 192, 196, 312</li>
+    <li>Michalczykowie: Podłopień 55, 98, 127</li>
+    <li>Michałkowie: Jurków 9, 14, 22, 26, 29, 30, 37, 87, 90; Chyszówki 6, 7, 8, 12, 30, 37, 38, 50, 51, 52, 53, 55, 62, 63, 90; Półrzeczki 41, 43; Wilczyce 11, 20, 25, 28, 34; Łostówka 3, 8, 14, 22, 25; Dobra 35, 39, 55, 96, 105, 124, 132, 187, 195, 198, 248, 288; Gruszowiec 26; Słopnice Królewskie 77, 78, 91, 192, 196, 312; Podłopień 153</li>
     <li>Michorczykowie: Jurków 17, 83, 84; Chyszówki 49, 81; Półrzeczki 6, 11, 23, 24, 66, 114; Wilczyce 4, 10, 49, 68; Łostówka 16; Dobra 112</li>
     <li>Mierniccy: Słopnice Królewskie 37</li>
     <li>Mikołajczykowie: Słopnice Szlacheckie 224</li>
-    <li>Miłkowie: Jurków 40, 44, 71, 74, 94; Wilczyce 2, 3, 5, 6, 8, 9, 10, 11, 14, 23, 25, 33, 43; Dobra 28, 37, 38, 57, 60, 82, 83, 133, 187, 268; Gruszowiec 20, 43, 48; Zadziele 19</li>
+    <li>Miłkowie: Jurków 40, 44, 71, 74, 94; Wilczyce 2, 3, 5, 6, 8, 9, 10, 11, 14, 23, 25, 33, 43; Dobra 28, 37, 38, 57, 60, 82, 83, 133, 187, 268; Gruszowiec 20, 43, 48; Zadziele 19; Zawadka 45</li>
     <li>Miłkowski: Słopnice Szlacheckie 41</li>
     <li>Mirkowie: Słopnice Królewskie 45, 65, 81, 82, 93, 189</li>
-    <li>Miśkowcowie: Jurków 3, 57, 85, 94, 102, 112, 139; Chyszówki 11; Łostówka 9; Dobra 9, 13, 44, 48, 50, 57, 82, 91, 96, 110, 136, 137, 144, 158, 180, 188, 218, 246, 248, 260; Gruszowiec 1, 4, 7, 8, 9, 12, 13, 14, 15, 18, 19, 21, 32, 35, 36, 40, 48, 50, 51, 54, 60; Zadziele 5, 17</li>
-    <li>Mizgała: Słopnice Szlacheckie 104</li>
+    <li>Miśkowcowie: Jurków 3, 57, 85, 94, 102, 112, 139; Chyszówki 11; Łostówka 9; Dobra 9, 13, 44, 48, 50, 57, 82, 91, 96, 110, 136, 137, 144, 158, 180, 188, 218, 246, 248, 260; Gruszowiec 1, 4, 7, 8, 9, 12, 13, 14, 15, 18, 19, 21, 32, 35, 36, 40, 48, 50, 51, 54, 60; Zadziele 5, 17; Zawadka 1</li>
+    <li>Mizgałowie: Słopnice Szlacheckie 104</li>
     <li>Młynarczykowie: Słopnice Królewskie 6, 17, 18, 31, 37, 64, 73, 114, 167, 174, 175, 176, 183, 184, 185, 186, 206, 209, 274, 288, 302; Słopnice Szlacheckie 3, 231</li>
     <li>Moczarnikowie: Chyszówki 32</li>
     <li>Morawieccy: Słopnice Szlacheckie 118</li>
@@ -340,7 +363,7 @@
     <li>Mrózkowie: Jurków 14, 15, 16, 55, 64, 66; Chyszówki 17, 26, 41, 47, 57, 84; Półrzeczki 1, 2, 3, 4, 5, 6, 7, 20, 25, 27, 43, 49, 57, 64, 65, 100, 106, 113, 116, 120; Łostówka 12; Dobra 92, 165, 174, 175, 260, 352; Słopnice Królewskie 76; Słopnice Szlacheckie 45</li>
     <li>Muchowie: Półrzeczki 19</li>
     <li>Myconiowie: Jurków 51; Dobra 3, 14, 28, 38, 39, 59, 92, 103, 111, 120, 137, 147, 154, 201, 230, 275, 297, 335</li>
-    <li>Myszowie: Jurków 1, 28, 40, 48, 49, 57, 77, 101; Półrzeczki 4, 8, 9, 26, 37, 49, 59, 77, 84; Wilczyce 8, 43; Dobra 17, 25, 29, 31, 32, 43, 71, 76, 83, 101, 120, 125, 134, 140, 152, 174, 189, 207, 224, 276, 283, 333; Gruszowiec 1, 17, 37; Zadziele 9</li>
+    <li>Myszowie: Jurków 1, 28, 40, 48, 49, 57, 77, 101; Półrzeczki 4, 8, 9, 26, 37, 49, 59, 77, 84; Wilczyce 8, 43; Dobra 17, 25, 29, 31, 32, 43, 71, 76, 83, 101, 120, 125, 134, 140, 152, 174, 189, 207, 224, 276, 283, 333; Gruszowiec 1, 17, 37; Zadziele 9; Podłopień 17, 25</li>
     <li>Nadkańscy: Jurków 39, 73; Dobra 33, 68, 90, 96, 118, 208, 236; Gruszowiec 52; Zadziele 1, 4, 8</li>
     <li>Nawarowie: Słopnice Królewskie 119</li>
     <li>Nawroccy: Jurków 20, 85; Chyszówki 7, 42, 63, 101; Półrzeczki 105; Słopnice Królewskie 164</li>
@@ -351,9 +374,10 @@
     <li>Niewiadomscy: Dobra 24</li>
     <li>Niezabitowscy: Słopnice Szlacheckie 14, 195</li>
     <li>Nosalowie: Półrzeczki 31</li>
-    <li>Nowakowie: Chyszówki 31; Dobra 9, 23, 24, 40, 79, 160, 261, 265; Gruszowiec 17, 60, 63; Porąbka 19, 22, 31, 76; Zadziele 8, 9, 10, 11, 12, 22; Słopnice Królewskie 84, 202, 299; Słopnice Szlacheckie 10, 11, 12, 23, 37, 76, 82, 88, 121, 175, 220, 303</li>
+    <li>Nowakowie: Chyszówki 31; Dobra 9, 23, 24, 40, 79, 160, 261, 265; Gruszowiec 17, 60, 63; Porąbka 19, 22, 31, 76; Zadziele 8, 9, 10, 11, 12, 22; Słopnice Królewskie 84, 202, 299; Słopnice Szlacheckie 10, 11, 12, 23, 37, 76, 82, 88, 121, 175, 220, 303; Podłopień 14, 22, 23, 24, 44, 61, 62, 63, 64, 109; Zawadka 20</li>
     <li>Nowomiejscy: Dobra 139</li>
     <li>Nurkowscy: Słopnice Szlacheckie 8</li>
+    <li>Nuziowie: Zawadka 10</li>
     <li>Ogielowie: Dobra 92</li>
     <li>Ogryzkowie: Jurków 2, 76; Półrzeczki 14, 37; Wilczyce 4; Dobra 133, 143, 310; Zadziele 13, 14, 17, 20; Słopnice Królewskie 163</li>
     <li>Olejarczykowie: Jurków 19, 85; Półrzeczki 11, 33; Łostówka 2, 10, 11, 16, 20, 21; Dobra 88</li>
@@ -363,22 +387,22 @@
     <li>Ornawowie: Słopnice Królewskie 130, 133, 134</li>
     <li>Orzeszkowie: Porąbka 60</li>
     <li>Osuchowie: Półrzeczki 34</li>
-    <li>Pachowiczowie: Jurków 1; Chyszówki 11, 25, 28, 29; Słopnice Królewskie 99, 170, 171, 179; Słopnice Szlacheckie 41, 73, 74, 75, 142</li>
-    <li>Pachowie: Chyszówki 15; Słopnice Królewskie 11, 52, 61, 70, 72, 75, 87, 89, 106, 108, 113, 114, 115, 130, 132, 134, 137, 139, 170, 182, 183, 184, 208, 210, 227, 253, 269, 273, 283, 303, 336, 347, 349; Słopnice Szlacheckie 78, 145, 274</li>
+    <li>Pachowiczowie: Jurków 1; Chyszówki 11, 25, 28, 29; Słopnice Królewskie 99, 170, 171, 179; Słopnice Szlacheckie 41, 73, 74, 75, 142; Zawadka 6, 8, 12, 14, 18</li>
+    <li>Pachowie: Chyszówki 15; Słopnice Królewskie 11, 52, 61, 70, 72, 75, 87, 89, 106, 108, 113, 114, 115, 130, 132, 134, 137, 139, 170, 182, 183, 184, 208, 210, 227, 253, 269, 273, 283, 303, 336, 347, 349; Słopnice Szlacheckie 78, 145, 274; Podłopień 86</li>
     <li>Pachutowie: Słopnice Królewskie 202, 322; Słopnice Szlacheckie 29, 30, 33, 48, 55, 59, 65, 105, 106, 171, 176, 205, 233, 268</li>
-    <li>Pająkowie: Dobra 107</li>
+    <li>Pająkowie: Dobra 107; Podłopień 24</li>
     <li>Pajdzikowie: Półrzeczki 20, 62</li>
     <li>Pajgh: Dobra 107</li>
     <li>Palacowie: Słopnice Królewskie 26, 34, 152, 167; Słopnice Szlacheckie 1, 2, 16, 28, 35, 42, 53, 59, 60, 83, 88, 93, 103, 104, 135, 224, 240</li>
     <li>Palaczowie: Półrzeczki 39</li>
     <li>Palkowie: Jurków 3, 106, 109, 124, 132; Chyszówki 1, 5, 14, 22, 46, 47, 50, 65, 78, 87; Półrzeczki 14, 16, 61, 94, 96; Wilczyce 40; Łostówka 1, 11, 19</li>
     <li>Palowie: Porąbka 3, 4, 5, 13, 20, 37, 38, 40, 82; Zadziele 18, 24</li>
-    <li>Pałkowie: Dobra 3, 4, 5, 6, 7, 8, 11, 12, 13, 20, 30, 31, 35, 42, 43, 49, 77, 105, 122, 125, 128, 129, 141, 143, 173, 186, 189, 210, 216, 265, 280, 281, 289, 301; Słopnice Szlacheckie 126</li>
-    <li>Papieżowie: Porąbka 10; Słopnice Królewskie 20, 244; Słopnice Szlacheckie 6, 7, 10, 13, 26, 30, 31, 42, 54, 79, 81, 122, 145, 156, 170, 185, 195, 200, 201</li>
+    <li>Pałkowie: Dobra 3, 4, 5, 6, 7, 8, 11, 12, 13, 20, 30, 31, 35, 42, 43, 49, 77, 105, 122, 125, 128, 129, 141, 143, 173, 186, 189, 210, 216, 265, 280, 281, 289, 301; Słopnice Szlacheckie 126; Podłopień 11, 17, 20, 37, 122, 128</li>
+    <li>Papieżowie: Porąbka 10; Słopnice Królewskie 20, 244; Słopnice Szlacheckie 6, 7, 10, 13, 26, 30, 31, 42, 54, 79, 81, 122, 145, 156, 170, 185, 195, 200, 201; Podłopień 78; Zawadka 8</li>
     <li>Pardonowie: Porąbka 37</li>
     <li>Paruźnikowie: Jurków 12, 29, 39, 73, 110; Gruszowiec 54</li>
     <li>Passendorferowie: Dobra 135</li>
-    <li>Pasykowie: Dobra 247, 329</li>
+    <li>Pasykowie: Dobra 247, 329; Podłopień 2, 18</li>
     <li>Pawlakowie: Wilczyce 26; Dobra 9, 58, 63, 64, 67, 69, 77, 184; Gruszowiec 14, 24</li>
     <li>Pazdonowie: Porąbka 37</li>
     <li>Pazdurowie: Porąbka 65</li>
@@ -389,34 +413,34 @@
     <li>Pierzchałowie: Słopnice Królewskie 106, 111, 115, 116, 117, 140, 259, 293; Słopnice Szlacheckie 66, 181</li>
     <li>Pierzgowie: Półrzeczki 20, 62, 73</li>
     <li>Pietrzkiewiczowie: Dobra 112</li>
-    <li>Piętoniowie: Dobra 80, 351; Słopnice Królewskie 4, 5</li>
-    <li>Piórkowscy: Dobra 102</li>
+    <li>Piętoniowie: Dobra 80, 351; Słopnice Królewskie 4, 5; Podłopień 4, 6, 10, 15, 16, 22, 26, 37, 45, 50, 54, 58, 65, 72, 81, 92, 96, 97, 101, 114, 128, 152, 161; Zawadka 20, 46</li>
+    <li>Piórkowscy: Dobra 102; Podłopień 15, 20, 24, 91</li>
     <li>Pisarski: Słopnice Szlacheckie 22</li>
     <li>Piszczkowie: Słopnice Królewskie 240</li>
     <li>Piwkowie: Porąbka 23, 31, 60</li>
-    <li>Piwowarczykowie: Słopnice Królewskie 13</li>
+    <li>Piwowarczykowie: Słopnice Królewskie 13; Zawadka 12</li>
     <li>Plaskoniowie: Dobra 7, 8, 9, 11, 124, 125</li>
     <li>Pleniowie: Chyszówki 3, 69, 70; Półrzeczki 29; Dobra 20, 26, 63, 101, 146, 161, 328; Gruszowiec 20, 32, 33, 42, 57, 67</li>
     <li>Płoniowie: Dobra 57</li>
     <li>Płoszczycowie: Dobra 62; Gruszowiec 11, 20, 21, 26, 42, 45</li>
-    <li>Podgórni: Jurków 2, 5, 6, 21, 23, 32, 67, 68, 108, 117, 122, 142; Chyszówki 70; Półrzeczki 19, 72; Dobra 148, 271; Porąbka 27; Słopnice Królewskie 8, 9, 30, 51, 62, 79, 80, 101, 102, 119, 121, 122, 123, 150, 152, 153, 156, 157, 158, 159, 160, 161, 162, 165, 166, 167, 171, 185, 191, 200, 217, 229, 238, 240, 254, 278, 284, 287, 318, 339; Słopnice Szlacheckie 7, 9, 13, 27, 51, 84, 92, 93, 104, 114, 121, 134, 148, 154, 180, 236, 261</li>
+    <li>Podgórni: Jurków 2, 5, 6, 21, 23, 32, 67, 68, 108, 117, 122, 142; Chyszówki 70; Półrzeczki 19, 72; Dobra 148, 271; Porąbka 27; Słopnice Królewskie 8, 9, 30, 51, 62, 79, 80, 101, 102, 119, 121, 122, 123, 150, 152, 153, 156, 157, 158, 159, 160, 161, 162, 165, 166, 167, 171, 185, 191, 200, 217, 229, 238, 240, 254, 278, 284, 287, 318, 339; Słopnice Szlacheckie 7, 9, 13, 27, 51, 84, 92, 93, 104, 114, 121, 134, 148, 154, 180, 236, 261; Podłopień 30, 67</li>
     <li>Ponurski: Słopnice Szlacheckie 30</li>
-    <li>Porębowie: Słopnice Królewskie 2, 6, 11, 12, 13, 22, 23, 24, 25, 37, 47, 55, 56, 57, 65, 78, 141, 163, 165, 200, 259, 311; Słopnice Szlacheckie 49</li>
+    <li>Porębowie: Słopnice Królewskie 2, 6, 11, 12, 13, 22, 23, 24, 25, 37, 47, 55, 56, 57, 65, 78, 141, 163, 165, 200, 259, 311; Słopnice Szlacheckie 49; Podłopień 4, 9, 92</li>
     <li>Porębscy: Słopnice Szlacheckie 36, 86</li>
     <li>Postrożni: Słopnice Szlacheckie 35, 86</li>
     <li>Prosz: Dobra 17</li>
     <li>Przybytkowie: Dobra 15, 18, 21, 52, 53, 54, 72, 73, 74, 93, 108, 113, 143, 148, 168, 175, 176, 200, 213, 222, 237, 251, 256, 334, 356</li>
     <li>Przysiecki: Porąbka 1</li>
     <li>Przyworscy: Dobra 45, 46, 192</li>
-    <li>Puchałowie: Dobra 329</li>
+    <li>Puchałowie: Dobra 329; Podłopień 18, 27, 33, 34, 68, 74, 90, 94, 110, 125</li>
     <li>Puchowie: Dobra 330</li>
     <li>Pulkowie: Chyszówki 50; Półrzeczki 34, 55, 61, 113; Wilczyce 2, 21, 22, 29, 33, 34, 35, 59, 64; Łostówka 1; Dobra 89, 105, 143, 146</li>
     <li>Purtkowie: Wilczyce 4, 5, 54; Dobra 29</li>
-    <li>Putowie: Dobra 89; Słopnice Królewskie 19, 74; Słopnice Szlacheckie 103, 104, 137, 149, 167, 216, 222</li>
+    <li>Putowie: Dobra 89; Słopnice Królewskie 19, 74; Słopnice Szlacheckie 103, 104, 137, 149, 167, 216, 222; Podłopień 79</li>
     <li>Putyrowie: Dobra 344</li>
     <li>Pyrdołowie: Słopnice Królewskie 101</li>
     <li>Rakoczowie: Chyszówki 6, 9, 35, 117; Półrzeczki 10, 39, 58, 69, 70, 102; Łostówka 12</li>
-    <li>Ranoszowie: Chyszówki 17, 18, 41; Łostówka 7; Dobra 102; Gruszowiec 46; Zadziele 1, 3, 19; Słopnice Królewskie 58, 73, 74, 75, 146</li>
+    <li>Ranoszowie: Chyszówki 17, 18, 41; Łostówka 7; Dobra 102; Gruszowiec 46; Zadziele 1, 3, 19; Słopnice Królewskie 58, 73, 74, 75, 146; Podłopień 113</li>
     <li>Rapaczowie: Jurków 12, 22, 37, 38, 39, 42, 45, 91, 93; Chyszówki 4, 40, 44, 45, 55, 61, 112, 135; Półrzeczki 14, 18, 25, 26, 31, 34, 50, 51, 57, 61, 79; Wilczyce 2, 22; Łostówka 2, 4, 5, 7, 9, 12, 17, 19; Dobra 13, 14, 49, 94; Porąbka 63</li>
     <li>Ratajowie: Jurków 3, 25, 67; Chyszówki 29, 92; Półrzeczki 27, 51</li>
     <li>Rojkowie: Słopnice Królewskie 3; Słopnice Szlacheckie 124</li>
@@ -424,46 +448,53 @@
     <li>Różanowie: Gruszowiec 27</li>
     <li>Rudniccy: Dobra 98</li>
     <li>Rusnakowie: Półrzeczki 45</li>
-    <li>Rybkowie: Dobra 59, 113, 141, 144, 145, 227, 314</li>
+    <li>Rybkowie: Dobra 59, 113, 141, 144, 145, 227, 314; Podłopień 99, 108, 141, 145; Zawadka 25</li>
     <li>Rychliccy: Dobra 102</li>
     <li>Rymarczykowie: Porąbka 24</li>
-    <li>Rysiowie: Dobra 12, 294</li>
-    <li>Ryżowie: Słopnice Królewskie 85, 92, 93, 94, 95, 102, 136, 196, 214, 222, 234, 329; Słopnice Szlacheckie 77, 188</li>
+    <li>Rysiowie: Dobra 12, 294; Podłopień 8, 14, 85, 89</li>
+    <li>Ryżowie: Słopnice Królewskie 85, 92, 93, 94, 95, 102, 136, 196, 214, 222, 234, 329; Słopnice Szlacheckie 77, 188; Podłopień 8, 9, 24, 30</li>
+    <li>Rzegoccy: Podłopień 29; Zawadka 12, 15, 16</li>
     <li>Rzepkowie: Półrzeczki 18, 47</li>
     <li>Saburowie: Jurków 26, 64, 138; Gruszowiec 3, 4, 5, 9, 51, 54, 59, 66</li>
     <li>Sajdakowie: Dobra 95</li>
     <li>Sarneccy: Słopnice Królewskie 40</li>
     <li>Saryszowie: Jurków 59, 61; Chyszówki 19, 20, 21, 22, 61, 76, 123; Gruszowiec 34</li>
+    <li>Sawiccy: Podłopień 41</li>
     <li>Seifertowie: Dobra 1</li>
     <li>Sekułowie: Chyszówki 2, 5; Słopnice Królewskie 16; Słopnice Szlacheckie 4, 7, 15, 64, 179</li>
     <li>Sellakowie: Półrzeczki 21</li>
+    <li>Sędzikowie: Podłopień 2, 8, 28, 37, 46, 49, 51, 83; Zawadka 3, 5, 27, 36, 41</li>
     <li>Sędziołowie: Jurków 3, 38, 65, 74; Chyszówki 5, 19, 58; Wilczyce 29; Dobra 44</li>
     <li>Sidorowie: Porąbka 92</li>
     <li>Siejowie: Jurków 55; Gruszowiec 12</li>
     <li>Sięgowie: Zadziele 26</li>
     <li>Sitkowie: Wilczyce 10</li>
     <li>Skakalscy: Słopnice Królewskie 37</li>
-    <li>Skrzatkowie: Porąbka 5</li>
+    <li>Skowrońscy: Zawadka 1</li>
+    <li>Skrzatkowie: Porąbka 5; Podłopień 1, 142</li>
     <li>Skrzekutowie: Słopnice Szlacheckie 60, 104</li>
     <li>Skupieniowie: Słopnice Królewskie 7</li>
     <li>Skwarczkowie: Wilczyce 26, 29, 36; Porąbka 25, 33</li>
     <li>Słowiakowie: Słopnice Królewskie 150, 245</li>
-    <li>Smagowie: Porąbka 5, 22, 26, 28, 41, 69; Słopnice Królewskie 20, 59, 75, 76, 119, 127, 151, 155, 182, 228, 258, 312, 339</li>
+    <li>Smagowie: Porąbka 5, 22, 26, 28, 41, 69; Słopnice Królewskie 20, 59, 75, 76, 119, 127, 151, 155, 182, 228, 258, 312, 339; Podłopień 5, 6, 73, 83, 94, 157</li>
     <li>Smajdowie: Półrzeczki 19, 22, 131</li>
-    <li>Smoleniowie: Jurków 4, 7, 8, 9, 12, 43, 62, 68, 69, 81, 82, 104, 113, 121, 132; Chyszówki 1, 2, 4, 10, 12, 16, 30, 34, 36, 41, 42, 51, 52, 60, 68, 71, 73, 74, 94, 95, 124, 129, 131; Półrzeczki 26, 40, 57, 101; Wilczyce 42; Łostówka 5, 8, 12, 14, 15; Dobra 28, 38, 48, 49, 73, 114, 170, 173, 184, 189, 217, 240, 262</li>
+    <li>Smoleniowie: Jurków 4, 7, 8, 9, 12, 43, 62, 68, 69, 81, 82, 104, 113, 121, 132; Chyszówki 1, 2, 4, 10, 12, 16, 30, 34, 36, 41, 42, 51, 52, 60, 68, 71, 73, 74, 94, 95, 124, 129, 131; Półrzeczki 26, 40, 57, 101; Wilczyce 42; Łostówka 5, 8, 12, 14, 15; Dobra 28, 38, 48, 49, 73, 114, 170, 173, 184, 189, 217, 240, 262; Podłopień 13, 83, 121</li>
     <li>Smołowie: Dobra 167; Słopnice Królewskie 55</li>
-    <li>Smoterowie: Porąbka 70</li>
-    <li>Sobczakowie: Zadziele 7</li>
+    <li>Smoterowie: Porąbka 70; Podłopień 44; Zawadka 22</li>
+    <li>Sobczakowie: Zadziele 7; Podłopień 16, 23, 49, 53, 57, 61, 89, 99, 100, 116, 117, 121, 128, 150, 151, 152, 157; Zawadka 32</li>
+    <li>Sokołowie: Podłopień 4</li>
     <li>Sołtysowie: Jurków 1, 49; Dobra 24, 45, 61, 100, 117; Gruszowiec 41; Słopnice Królewskie 2, 6, 22, 51, 53, 58, 103, 142, 187, 247, 287; Słopnice Szlacheckie 25, 38, 245</li>
     <li>Sopałowie: Dobra 217</li>
-    <li>Sowowie: Słopnice Szlacheckie 8</li>
+    <li>Sowowie: Słopnice Szlacheckie 8; Podłopień 51, 57, 155</li>
     <li>Srobowie: Słopnice Szlacheckie 24</li>
-    <li>Srokowie: Chyszówki 48; Słopnice Królewskie 6, 7, 8, 15, 16, 18, 28, 34, 39, 42, 43, 46, 52, 53, 58, 70, 77, 81, 131, 138, 140, 147, 149, 156, 173, 218, 244, 250, 253, 282, 320, 352; Słopnice Szlacheckie 69</li>
+    <li>Srokowie: Chyszówki 48; Słopnice Królewskie 6, 7, 8, 15, 16, 18, 28, 34, 39, 42, 43, 46, 52, 53, 58, 70, 77, 81, 131, 138, 140, 147, 149, 156, 173, 218, 244, 250, 253, 282, 320, 352; Słopnice Szlacheckie 69; Podłopień 49, 58</li>
     <li>Stachoniowie: Słopnice Szlacheckie 49</li>
     <li>Staniszewscy: Chyszówki 29, 76; Dobra 118; Słopnice Królewskie 55, 251; Słopnice Szlacheckie 114</li>
+    <li>Staniszowie: Podłopień 140</li>
     <li>Staroniowie: Półrzeczki 74, 119; Słopnice Królewskie 35, 41</li>
     <li>Staśkowie: Słopnice Królewskie 47, 49, 72</li>
     <li>Steczkowie: Jurków 14; Wilczyce 29, 43; Dobra 88</li>
+    <li>Steczowiczowie: Podłopień 34, 118</li>
     <li>Steiner: Jurków 105</li>
     <li>Stokłosowie: Jurków 31, 34, 38, 48, 51, 52, 54, 91, 99, 100, 111, 140; Chyszówki 41, 80; Dobra 12, 46, 66, 78, 79, 94, 162, 199, 206; Gruszowiec 3, 22, 23, 28, 32, 37, 67; Porąbka 1, 2, 3, 6, 7, 9, 10, 15, 19, 20, 35, 36; Zadziele 1, 2, 8, 11, 15, 16, 17, 23</li>
     <li>Strączkowie: Słopnice Królewskie 10, 13, 49, 50</li>
@@ -471,14 +502,14 @@
     <li>Stysiowie: Jurków 53, 57; Dobra 33; Gruszowiec 41; Słopnice Królewskie 166</li>
     <li>Suchanowie: Jurków 1, 3, 57, 61, 79, 106; Dobra 1, 159</li>
     <li>Sułkowscy: Dobra 82; Gruszowiec 14, 26, 36; Porąbka 64; Słopnice Szlacheckie 35, 50, 183</li>
-    <li>Surdzielowie: Słopnice Królewskie 10</li>
+    <li>Surdzielowie: Słopnice Królewskie 10; Podłopień 7, 9, 24, 30, 31, 32, 36, 42, 101, 107, 115, 137; Zawadka 13</li>
     <li>Sutorowie: Półrzeczki 11, 41, 79; Wilczyce 32</li>
     <li>Syrszeniowie: Jurków 4, 36, 38, 80, 106, 141; Chyszówki 53, 72; Dobra 155, 173, 369; Gruszowiec 8, 45</li>
-    <li>Szczepaniakowie: Słopnice Królewskie 88, 92, 94, 101, 165</li>
+    <li>Szczepaniakowie: Słopnice Królewskie 88, 92, 94, 101, 165; Podłopień 124</li>
     <li>Szczurczykowie: Półrzeczki 110</li>
     <li>Szczurowie: Dobra 244</li>
     <li>Szczyptowie: Słopnice Szlacheckie 5</li>
-    <li>Szewczykowie: Słopnice Królewskie 6, 224; Słopnice Szlacheckie 2, 37, 100, 104, 121, 173</li>
+    <li>Szewczykowie: Słopnice Królewskie 6, 224; Słopnice Szlacheckie 2, 37, 100, 104, 121, 173; Podłopień 58, 60, 64, 82, 140, 141, 142</li>
     <li>Szopowie: Półrzeczki 55</li>
     <li>Szumlasowie: Słopnice Królewskie 83; Słopnice Szlacheckie 1, 45, 46, 47, 62, 63, 73, 152, 183, 187</li>
     <li>Ślagowie: Słopnice Szlacheckie 71</li>
@@ -491,7 +522,7 @@
     <li>Świderscy: Chyszówki 15</li>
     <li>Świetałowie: Dobra 239</li>
     <li>Świstakowie: Wilczyce 33; Dobra 91, 95, 239, 269, 308; Słopnice Królewskie 3, 115, 181, 332</li>
-    <li>Tajdusiowie: Słopnice Królewskie 148</li>
+    <li>Tajdusiowie: Słopnice Królewskie 148; Podłopień 2, 15, 54, 81, 87</li>
     <li>Talaskowie: Słopnice Królewskie 235, 256; Słopnice Szlacheckie 3, 4, 8, 40, 85, 87, 93, 106, 189, 214</li>
     <li>Titzowie: Chyszówki 102; Słopnice Królewskie 309, 319</li>
     <li>Tokarczykowie: Słopnice Królewskie 47, 92</li>
@@ -499,30 +530,37 @@
     <li>Tomasikowie: Słopnice Szlacheckie 172</li>
     <li>Tomerowie: Jurków 38, 91; Chyszówki 4, 5, 7, 34, 37, 41, 43, 60, 64, 72, 77, 78, 93; Półrzeczki 41, 43, 44; Wilczyce 4, 5</li>
     <li>Trajanowski: Dobra 114</li>
+    <li>Trogowie: Zawadka 20, 21, 26, 34</li>
     <li>Trybusowie: Wilczyce 6, 23</li>
     <li>Trzajnowie: Słopnice Królewskie 41, 48; Słopnice Szlacheckie 23, 26, 28, 30, 39, 103, 184, 226, 255, 301</li>
-    <li>Trzópkowie: Dobra 87, 298; Gruszowiec 26; Porąbka 2, 4, 5, 7, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 25, 27, 30, 33, 34, 36, 37, 38, 40, 43, 52, 53, 57, 62, 63, 65, 73, 77; Zadziele 21; Słopnice Królewskie 1, 13, 17, 18, 20, 24, 49, 59, 232, 235, 249, 286, 297, 340; Słopnice Szlacheckie 7, 11, 125</li>
+    <li>Trzópkowie: Dobra 87, 298; Gruszowiec 26; Porąbka 2, 4, 5, 7, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 25, 27, 30, 33, 34, 36, 37, 38, 40, 43, 52, 53, 57, 62, 63, 65, 73, 77; Zadziele 21; Słopnice Królewskie 1, 13, 17, 18, 20, 24, 49, 59, 232, 235, 249, 286, 297, 340; Słopnice Szlacheckie 7, 11, 125; Podłopień 34, 69</li>
+    <li>Turkiewiczowie: Podłopień 13, 139</li>
     <li>Twardowscy: Dobra 114, 115</li>
     <li>Twarogowie: Słopnice Królewskie 56, 208; Słopnice Szlacheckie 204</li>
     <li>Ubikowie: Słopnice Królewskie 35, 51, 52, 53, 54, 55, 56, 57, 58, 63, 65, 66, 67, 98, 99, 109, 117, 150, 154, 168, 199, 220, 238, 239, 251, 308, 311</li>
+    <li>Urbańscy: Podłopień 40</li>
     <li>Urbasowie: Jurków 31, 33</li>
     <li>Wadowski: Słopnice Szlacheckie 236</li>
     <li>Walczakowie: Jurków 124; Chyszówki 3, 29, 47; Półrzeczki 13, 24, 27, 28, 30, 34, 35, 47, 50, 66, 78, 80, 87, 96, 126; Wilczyce 2, 3, 14, 36; Łostówka 16</li>
     <li>Wątorowie: Jurków 11, 51, 62, 71; Chyszówki 13, 31; Dobra 4, 6, 7, 26, 47, 57, 67, 73, 75, 80, 81, 83, 107, 132, 133, 134, 144, 155, 159, 170, 237, 245, 247, 285, 298, 346; Gruszowiec 35, 45; Porąbka 5</li>
+    <li>Wątrobowie: Podłopień 150</li>
     <li>Weselscy: Dobra 1, 2</li>
     <li>Wesołowscy: Porąbka 70</li>
-    <li>Węgrzynowie: Chyszówki 11, 27, 36, 38, 42, 56, 80; Półrzeczki 9; Wilczyce 4, 5, 13, 14, 15, 16, 18, 32, 33, 39, 40, 50, 56; Dobra 38, 66, 91, 118, 146, 157; Gruszowiec 28; Słopnice Królewskie 190</li>
-    <li>Wieczorkowie: Słopnice Królewskie 270; Słopnice Szlacheckie 41, 141, 219, 222</li>
+    <li>Węgrzynowie: Chyszówki 11, 27, 36, 38, 42, 56, 80; Półrzeczki 9; Wilczyce 4, 5, 13, 14, 15, 16, 18, 32, 33, 39, 40, 50, 56; Dobra 38, 66, 91, 118, 146, 157; Gruszowiec 28; Słopnice Królewskie 190; Podłopień 54</li>
+    <li>Wieczorkowie: Słopnice Królewskie 270; Słopnice Szlacheckie 41, 141, 219, 222; Podłopień 86; Zawadka 18, 29</li>
     <li>Wielgoszewski: Słopnice Szlacheckie 105</li>
     <li>Wielochowie: Słopnice Szlacheckie 20, 42, 112</li>
     <li>Wiepucińscy: Chyszówki 28; Dobra 29</li>
+    <li>Wiewiórscy: Podłopień 55, 118, 149</li>
     <li>Więckowie: Słopnice Królewskie 10, 135, 138, 300; Słopnice Szlacheckie 27, 38, 39, 40, 57, 63, 150, 252, 302</li>
     <li>Więcławkowie: Słopnice Szlacheckie 229</li>
     <li>Wigusowie: Dobra 112; Zadziele 11, 14</li>
-    <li>Wikarowie: Porąbka 5; Słopnice Królewskie 10, 29, 30, 31, 36, 43, 46, 49, 51, 55, 59, 117, 168, 184, 203, 230, 272, 298, 303; Słopnice Szlacheckie 92, 208</li>
+    <li>Wikarowie: Porąbka 5; Słopnice Królewskie 10, 29, 30, 31, 36, 43, 46, 49, 51, 55, 59, 117, 168, 184, 203, 230, 272, 298, 303; Słopnice Szlacheckie 92, 208; Podłopień 89, 103, 119, 130; Zawadka 1, 22</li>
+    <li>Wilczkowie: Zawadka 2</li>
     <li>Wojciaczykowie: Dobra 247</li>
     <li>Wojcieszakowie: Słopnice Królewskie 10, 77, 243, 289; Słopnice Szlacheckie 17, 24, 35, 36, 37, 38, 47, 78, 84, 86, 138, 225, 259</li>
     <li>Wojtasowie: Słopnice Szlacheckie 88</li>
+    <li>Wojtynowie: Podłopień 72</li>
     <li>Woźniakowie: Porąbka 35; Słopnice Królewskie 141; Słopnice Szlacheckie 5, 15, 41, 46, 51, 52, 64, 66, 69, 77, 88, 91, 119, 126, 143, 166, 170, 178, 203, 283</li>
     <li>Wójcikowie: Półrzeczki 40; Dobra 55, 67, 110, 348; Słopnice Królewskie 42, 186; Słopnice Szlacheckie 60</li>
     <li>Wójtowiczowie: Słopnice Królewskie 186; Słopnice Szlacheckie 108, 219</li>
@@ -530,25 +568,28 @@
     <li>Wróblewscy: Słopnice Królewskie 38</li>
     <li>Wróblowie: Półrzeczki 55, 65; Wilczyce 44; Łostówka 2, 4, 7, 12, 14, 16; Dobra 309; Gruszowiec 1; Słopnice Szlacheckie 227</li>
     <li>Wrzecionkowie: Dobra 21, 41, 101, 102, 104, 110, 120, 126, 144, 155, 194, 208, 218; Zadziele 5</li>
-    <li>Wydrowie: Dobra 136, 156; Porąbka 11, 37, 67, 71, 91; Zadziele 2</li>
+    <li>Wydrowie: Dobra 136, 156; Porąbka 11, 37, 67, 71, 91; Zadziele 2, 4, 5; Podłopień 40, 70</li>
     <li>Wyjadłowie: Jurków 21, 28, 37; Wilczyce 8, 9; Dobra 189</li>
     <li>Wyrwichowie: Chyszówki 3, 39, 59</li>
     <li>Załupski: Słopnice Szlacheckie 104</li>
-    <li>Zapałowie: Słopnice Szlacheckie 18</li>
+    <li>Zapałowie: Słopnice Szlacheckie 18; Podłopień 1, 19, 20, 21, 26, 30, 43, 55, 71, 75, 96, 113, 119, 134; Zawadka 7, 13, 21, 24, 26, 28, 29, 34</li>
     <li>Zaprzałowie: Słopnice Królewskie 80</li>
+    <li>Zarembowie: Zawadka 1</li>
     <li>Zasadni: Półrzeczki 20</li>
-    <li>Zawadowie: Chyszówki 14, 15, 17, 60, 103, 111; Półrzeczki 23; Wilczyce 6, 9, 38; Dobra 66; Słopnice Królewskie 165, 167; Słopnice Szlacheckie 103</li>
+    <li>Zawadowie: Chyszówki 14, 15, 17, 60, 103, 111; Półrzeczki 23; Wilczyce 6, 9, 38; Dobra 66; Słopnice Królewskie 165, 167; Słopnice Szlacheckie 103; Podłopień 7, 9</li>
     <li>Ząbczykowie: Słopnice Szlacheckie 14, 15, 16, 30, 31, 44, 46, 54, 202</li>
-    <li>Zborowscy: Słopnice Królewskie 41, 42, 147, 188, 204, 216; Słopnice Szlacheckie 28</li>
+    <li>Zborowscy: Słopnice Królewskie 41, 42, 147, 188, 204, 216; Słopnice Szlacheckie 28; Podłopień 47</li>
     <li>Zglinczewscy: Dobra 106, 139</li>
     <li>Zielińscy: Słopnice Królewskie 173</li>
     <li>Ziemianinowie: Jurków 48; Dobra 156</li>
     <li>Ziębowie: Słopnice Szlacheckie 2</li>
     <li>Ziomkowie: Dobra 95</li>
     <li>Zoniowie: Słopnice Królewskie 142, 180</li>
-    <li>Żakowie: Jurków 16, 122; Chyszówki 26, 40, 43; Półrzeczki 23, 24, 29; Wilczyce 12; Łostówka 4, 5; Dobra 8, 22, 42, 56; Gruszowiec 11, 61; Słopnice Królewskie 102; Słopnice Szlacheckie 41</li>
+    <li>Żabówkowie: Podłopień 56</li>
+    <li>Żakowie: Jurków 16, 122; Chyszówki 26, 40, 43; Półrzeczki 23, 24, 29; Wilczyce 12; Łostówka 4, 5; Dobra 8, 22, 42, 56; Gruszowiec 11, 61; Słopnice Królewskie 102; Słopnice Szlacheckie 41; Podłopień 95</li>
     <li>Żołądkowie: Gruszowiec 21, 36, 52, 56</li>
-    <li>Żurowscy: Dobra 101, 141, 161, 196, 285</li>
+    <li>Żurkowie: Podłopień 55, 66, 154; Zawadka 21</li>
+    <li>Żurowscy: Dobra 101, 141, 161, 196, 285; Podłopień 133</li>
   </ul>
 </main>
 </div>
