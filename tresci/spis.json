@@ -1342,6 +1342,23 @@
       "znacznik": "Chyszówki, dom nr 15 · 1846–1873 · nowa historia z ksiąg",
       "lead": "W styczniu 1847 roku pod numerem 15 w Chyszówkach mieszkało co najmniej piętnaście osób, od niemowlęcia po 78-letniego żebraka. Po trzynastu miesiącach siedem z nich nie żyło.",
       "cytat_obrazek": "mendica coelebs · 51 · asthma"
+    },
+    {
+      "id": "kury-i-most",
+      "rok": 1882,
+      "rok_tekst": "1882",
+      "miejsce": "Podłopień, sąsiednia parafia Tymbark",
+      "tytul": "Kury i most",
+      "zajawka": "W sierpniu 1882 roku zginęło w Podłopieniu w ciągu tygodnia dwóch ludzi: gospodarz w kłótni o kury i piętnastoletni Michał, pod którym runął most.",
+      "tematy": [
+        "ludzie",
+        "zywioly"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Podłopień, parafia Tymbark · 1882 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "4 sierpnia 1882 roku gospodarz z Jasnej zginął w kłótni o kury. Sześć dni później, w wielkiej ulewie, runął most, a z nim piętnastoletni Michał.",
+      "cytat_obrazek": "in rixa de galinis damnum causantibus"
     }
   ]
 }
