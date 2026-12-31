@@ -72,7 +72,9 @@ body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh
 #panel .uwaga p{margin:0}
 #panel .chmura{line-height:1.75}
 .chmura span{white-space:nowrap}
-.wybor{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+.grupa{margin-top:16px}
+.grupa p{margin:0; font-size:1rem; color:var(--ink-2)}
+.wybor{display:flex; flex-wrap:wrap; gap:7px; margin-top:7px}
 .wies{margin-top:18px}
 .wies>.drobne{margin:4px 0 0}
 .rzad{display:flex; flex-wrap:wrap; gap:8px; margin-top:9px}

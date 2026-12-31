@@ -11,7 +11,7 @@ Treści:   tresci/spis.json (lista historii), tresci/historie/<id>.html, tresci/
 Tłumaczenia: tresci/<język>/ — spis.json, ui.json, o-stronie.html, historie/, wykresy/ (zasady: narzedzia/TLUMACZENIA.md).
           Język trafia na stronę, gdy ma ui.json i spis.json; historia — gdy ma plik w tresci/<język>/historie/.
 Wygląd:   szablony/styl.css, szablony/lista.js
-Księga domów (domy.html, tylko po polsku): tresci/domy/ (dane.json, tlo.json, strona.json) i szablony/domy/.
+Księga domów (domy.html, tylko po polsku): tresci/domy/ (spis.json, wsie/<kod>.json, tlo.json, strona.json) i szablony/domy/.
 
 Tylko biblioteka standardowa Pythona.  Użycie:  python3 buduj.py
 """
@@ -465,11 +465,17 @@ def buduj_domy(J):
     """domy.html: mapa domów z panelem; dane i skrypty w docs/domy/ (adresy z sumą kontrolną, żeby przeglądarka nie trzymała starych)."""
     L, cel, wz = Linki(J, 0), DOCS / 'domy', {}
     cel.mkdir()
-    dane = json.loads((TRESCI / 'domy' / 'dane.json').read_text(encoding='utf-8'))
+    dane = json.loads((TRESCI / 'domy' / 'spis.json').read_text(encoding='utf-8'))
     dane['hist'] = {i: J.tytuly[i] for i in sorted({i for d in dane['d'] for i in d.get('h', [])})}
     braki = [i for i in dane['hist'] if i not in J.ids]
     if braki:
         sys.exit(f'księga domów: brak historii {braki}')
+    # zapisy z domów osobno dla każdej wsi: strona wczytuje je dopiero po otwarciu domu
+    dane['pliki'] = {}
+    for w in dane['wsie']:
+        zr = TRESCI / 'domy' / 'wsie' / f'{w}.json'
+        shutil.copy(zr, cel / f'w-{w}.json')
+        dane['pliki'][w] = f'domy/w-{w}.json?v={hashlib.sha256(zr.read_bytes()).hexdigest()[:10]}'
     zapisz(cel / 'dane.json', json.dumps(dane, ensure_ascii=False, separators=(',', ':')))
     shutil.copy(TRESCI / 'domy' / 'tlo.json', cel / 'tlo.json')
     for n in ('domy.js', 'domy.css', 'leaflet.js', 'leaflet.css'):

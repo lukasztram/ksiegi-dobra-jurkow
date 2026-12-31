@@ -1,7 +1,7 @@
 {
   "nav": "Domy",
   "tytul": "Księga domów",
-  "opis": "Kto mieszkał w domach Jurkowa, Chyszówek, Półrzeczek, Wilczyc i Łostówki w latach 1776–1926, według ksiąg parafialnych. Mapa i spis rodzin.",
-  "wstep": "Kto mieszkał w domach Jurkowa, Chyszówek, Półrzeczek, Wilczyc i części Łostówki w latach 1776–1926, według ksiąg parafialnych.",
-  "odsylacz_html": "Kto mieszkał w którym domu Jurkowa, Chyszówek, Półrzeczek, Wilczyc i Łostówki: <a href=\"{domy}\">Księga domów z mapą →</a>"
+  "opis": "Kto mieszkał w domach Dobrej, Jurkowa, Chyszówek, Gruszowca, Łostówki, Porąbki, Półrzeczek, Wilczyc i Zadziela w latach 1776–1926, według ksiąg parafialnych. Mapa i spis rodzin.",
+  "wstep": "Kto mieszkał w domach Dobrej, Jurkowa i siedmiu sąsiednich wsi w latach 1776–1926, według ksiąg parafialnych.",
+  "odsylacz_html": "Kto mieszkał w którym domu Dobrej, Jurkowa i siedmiu sąsiednich wsi: <a href=\"{domy}\">Księga domów z mapą →</a>"
 }
