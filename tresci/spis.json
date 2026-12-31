@@ -1359,6 +1359,23 @@
       "znacznik": "Podłopień, parafia Tymbark · 1882 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "4 sierpnia 1882 roku gospodarz z Jasnej zginął w kłótni o kury. Sześć dni później, w wielkiej ulewie, runął most, a z nim piętnastoletni Michał.",
       "cytat_obrazek": "in rixa de galinis damnum causantibus"
+    },
+    {
+      "id": "lato-1885",
+      "rok": 1885,
+      "rok_tekst": "lato 1885",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Jedno lato w Słopnicach",
+      "zajawka": "W 1885 roku przyszły po kolei powódź, grad, krztusiec i ospa. Całe lato zmieściło się na dwóch stronach księgi zmarłych.",
+      "tematy": [
+        "zywioly",
+        "zaraza"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · lato 1885 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "28 czerwca 1885 roku utonął Jacek Banach. Osiem dni później spadł grad, a w sierpniu w jednym domu zmarły trzy siostry.",
+      "cytat_obrazek": "Penes inundationem aqua submersus"
     }
   ]
 }
