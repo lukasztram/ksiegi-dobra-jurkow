@@ -1,12 +1,12 @@
 /* Księga domów (domy.html): mapa na całą wysokość okna i panel z księgą obok, na telefonie pod mapą.
    Kolory i kroje pisma ze styl.css; numer domu wygląda jak tabliczka na ścianie. */
-:root{--tab:#FBFCFA; --kreska:#A9B3A9; --na-spruce:#FBFCFA}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tab:#2B332E; --kreska:#5C6860; --na-spruce:#101412}}
+:root{--tab:#FBFCFA; --wpis:#FBFCFA; --pod-mapa:#DFE6DB; --kreska:#A9B3A9; --na-spruce:#FBFCFA}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tab:#4A564F; --wpis:#2B332E; --pod-mapa:#3A4740; --kreska:#84918A; --na-spruce:#101412}}
 html,body.mapa-domow{height:100%}
 body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; -webkit-text-size-adjust:100%}
 .mapa-domow .top{width:100%; max-width:none; padding-block:11px; padding-inline:max(20px, env(safe-area-inset-left, 0px)); flex:none}
 .uklad{flex:1; min-height:0; display:grid; grid-template:minmax(0,1fr) auto/minmax(0,1fr) 430px; grid-template-areas:"mapa panel" "czas panel"}
-#mapa{grid-area:mapa; background:var(--paper-2); font:inherit; outline-offset:-3px}
+#mapa{grid-area:mapa; background:var(--pod-mapa); font:inherit; outline-offset:-3px}
 .czas{grid-area:czas; display:flex; align-items:center; gap:14px; padding:8px 18px 10px; border-top:1px solid var(--rule)}
 #panel{grid-area:panel; overflow-y:auto; overscroll-behavior:contain; border-left:1px solid var(--rule); padding:26px 28px 44px; outline:none}
 .mapa-domow button,.mapa-domow input,.mapa-domow label{font:inherit; color:inherit}
@@ -27,6 +27,8 @@ body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh
   background:var(--tab); color:var(--ink); font:500 14px/1 var(--f-mono); text-decoration:none; flex:none}
 .mapa-domow button.tab{appearance:none; font:500 14px/1 var(--f-mono); color:var(--ink)}
 .tab.zh,.mapa-domow button.tab.zh{background:var(--spruce); border-color:var(--spruce); color:var(--na-spruce)}
+.tab.poza,.mapa-domow button.tab.poza{background:transparent; border-color:var(--rule); color:var(--ink-2)}
+.tab.zh.poza,.mapa-domow button.tab.zh.poza{border-color:var(--spruce); color:var(--spruce)}
 .tab sup{font-size:.78em; line-height:0; vertical-align:.3em; margin-left:1px}
 .przybl::after{content:""; position:absolute; inset:-6px; border:1.5px dashed var(--ink-2); border-radius:6px; pointer-events:none}
 .tab.duza{min-width:58px; height:50px; padding:0 13px; font-size:30px; border-width:2px; border-radius:5px}
@@ -63,7 +65,7 @@ body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh
 /* panel: strona główna */
 .szukaj{margin-top:20px}
 .szukaj label{display:block; font-weight:600}
-.szukaj input{width:100%; margin-top:7px; padding:10px 12px; border:1.5px solid var(--ink-2); border-radius:4px; background:var(--tab); font-size:1.06rem}
+.szukaj input{width:100%; margin-top:7px; padding:10px 12px; border:1.5px solid var(--ink-2); border-radius:4px; background:var(--wpis); font-size:1.06rem}
 .nazwiska{list-style:none; margin:10px 0 0; padding:0}
 .nazwiska li{display:flex; flex-wrap:wrap; gap:0 10px; align-items:baseline; padding:5px 0}
 .nazwiska .lacze{font-weight:600}
@@ -152,3 +154,10 @@ body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh
 }
 @media (max-width:860px) and (max-height:560px) and (orientation:landscape){.uklad{grid-template:minmax(0,1fr) auto/minmax(0,1fr) 46%; grid-template-areas:"mapa panel" "czas panel"}}
 @media (prefers-reduced-motion:reduce){.mapa-domow *{transition:none!important}}
+
+/* domy, których miejsca nie znamy */
+.skad{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:7px; font-size:.95rem; line-height:1.35}
+.skad li{display:flex; align-items:center; gap:9px}
+#panel .brak{margin:12px 0 0; padding:9px 12px; background:var(--paper-2); border-radius:4px; font-size:1rem; line-height:1.4}
+.brakNaMapie{position:absolute; left:50%; bottom:30px; transform:translateX(-50%); z-index:700; width:max-content; max-width:min(300px, calc(100% - 24px)); padding:8px 13px; background:var(--paper); color:var(--ink); border:1px solid var(--rule); border-radius:4px; font-size:.95rem; line-height:1.35; text-align:center; text-wrap:balance; pointer-events:none}
+.brakNaMapie[hidden]{display:none}

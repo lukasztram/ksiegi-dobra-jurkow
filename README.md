@@ -36,7 +36,7 @@ python3 eksport_dostepnosci.py && python3 obrazki.py && python3 buduj.py
 ## Zasady treści
 
 - Tylko ludzie zmarli dawno temu; historie do roku 1926; o żyjących nie piszemy.
-- Samobójstwa i dzieci nieślubne bez imion i nazwisk.
+- W historiach samobójstwa i dzieci nieślubne bez imion i nazwisk. W Księdze domów dzieci tak jak w księgach (także z samą matką), bez samobójstw i przyczyn śmierci.
 - Skany ksiąg tylko jako link do serwisu Metryki PTG (metryki.genealodzy.pl), z sygnaturą i numerem skanu.
 - Przy każdym wniosku etykieta pewności: Pewne / Prawdopodobne / Możliwe / Do sprawdzenia.
 - Historie z książek rodzinnych autor pisze w pierwszej osobie.
