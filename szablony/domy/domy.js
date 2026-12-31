@@ -256,7 +256,9 @@ function panelGlowny(gora) {
 <h2>Skąd są te dane</h2><p>Księgę ułożył komputer z około ${tys(ILE)} zapisów o chrztach, ślubach i zgonach, odczytanych z ksiąg z pomocą Claude, asystenta sztucznej inteligencji. Kliknięcie w rok otwiera stronę księgi w serwisie Metryki Polskiego Towarzystwa Genealogicznego. Nie każdy zapis był sprawdzany na skanie, więc przed ważnym wnioskiem zajrzyj do księgi.</p>
 <p>Przy każdej wsi podane jest, z których lat księgi są pełne. Późniejsze zapisy są wyrywkowe. Jeśli rodzina wtedy znika, nie znaczy to, że się wyprowadziła. Z parafii Mszana Dolna w serwisie Metryki są tylko lata 1890–1916 i trzy wcześniejsze: 1825, 1839 i 1844.</p>
 <p>Jeśli przy dziecku stoi tylko matka, ojca nie wpisano do księgi. Pominięte są przyczyny śmierci, osoby urodzone po 1916 roku i wszystkie zapisy po 1926 roku.</p>
-<p class="drobne">Tło mapy: © autorzy OpenStreetMap (ODbL), rzeźba terenu z Terrain Tiles (Mapzen, SRTM, EU-DEM).</p>` : '');
+<p class="drobne">Tło mapy: © autorzy OpenStreetMap (ODbL), rzeźba terenu z Terrain Tiles (Mapzen, SRTM, EU-DEM).</p>
+<p class="drobne" data-licznik hidden>Licznik odwiedzin całej strony: <b></b></p>` : '');
+  if (window.pokazLicznik) window.pokazLicznik();
   panel.scrollTop = gora ? 0 : y;
 }
 const ILE = Object.values(KS.ile).reduce((a, b) => a + b, 0), tys = n => (Math.round(n / 100) / 10).toLocaleString('pl') + ' tys.';
