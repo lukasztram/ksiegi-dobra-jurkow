@@ -2,6 +2,11 @@
 
 Strona z prawdziwymi historiami z ksiąg metrykalnych parafii Dobra i Jurków (1634–1926).
 
+## Korzystanie
+
+Z historii i z Księgi domów wolno korzystać i je cytować z podaniem linku do strony. Skopiowanie całości wymaga zgody autora
+(kontakt na stronie „O stronie”). Biblioteka Leaflet, czcionki, ilustracje i dane OpenStreetMap mają własne licencje.
+
 ## Jak to działa
 
 - `tresci/spis.json` — lista wszystkich historii (gotowych i w przygotowaniu): tytuł, rok, miejsce, zajawka, tematy, źródło.
