@@ -238,21 +238,22 @@ function wyniki() {
 }
 // nad numerami wsi: które z nich są na mapie, a które tylko na liście
 const naLiscie = L_ => { const m = L_.filter(d => d.x != null).length; return m === L_.length ? '' : `<ul class="skad">${m ? `<li>${probka('', '20')} <span>jest na mapie: ${m} z ${L_.length}</span></li>` : ''}<li>${probka('poza', '20')} <span>${m ? 'tylko na liście, bo nie wiadomo, gdzie stał dom' : 'domy z tej wsi są tylko na liście, bo nie wiadomo, gdzie stały'}</span></li></ul>`; };
-const NAJ = Object.values(RODY).filter(r => r.d.some(x => x[2])).sort((a, b) => b.i - a.i).slice(0, 14).sort((a, b) => a.n.localeCompare(b.n, 'pl'));
+/* najliczniejsze rodziny każdej wsi: liczy się suma zapisów z jej domów, od największej */
+const NAJ = {};
+const najWsi = w => NAJ[w] || (NAJ[w] = Object.values(RODY).map(r => [r, r.d.reduce((s, [d, x]) => d.w === w ? s + x.i : s, 0)]).filter(x => x[1]).sort((a, b) => b[1] - a[1] || a[0].n.localeCompare(b[0].n, 'pl')).slice(0, 12).map(x => x[0]));
+const chmura = L_ => `<p class="chmura">${L_.map((r, i) => `<span><button type="button" class="lacze" data-naz="${esc(r.k)}">${esc(r.n)}</button>${i < L_.length - 1 ? ',' : ''}</span>`).join(' ')}</p>`;
 function panelGlowny(gora) {
   const y = panel.scrollTop, W = KS.d.filter(jestW);
   const lista = w => {
-    const L_ = W.filter(d => d.w === w), uw = KS.uwagi && KS.uwagi[w]; if (!L_.length) return `<section class="wies"><h3>${KS.wsie[w]}</h3><p>Z tych lat nie ma w księgach żadnego domu z tej wsi.</p></section>`;
-    return `<section class="wies"><h3>${KS.wsie[w]} <span>${L_.length} ${domy(L_.length)}</span></h3>${S.dek == null ? `<p class="drobne">${uw ? esc(uw) + ' ' : ''}Pełne lata: ${esc(KS.pelne[w])}.</p>${naLiscie(L_)}` : ''}${S.dek == null ? `<div class="rzad gesty">${L_.map(d => tab(d)).join('')}</div>` : L_.map(d => { const R = rodziny(d), P = d.p.filter(wOdc); return `<div class="wiersz">${tab(d)}<span>${R.length ? R.map(r => esc(r.n)).join(', ') : `<span class="slabo">${P.slice(0, 3).map(r => esc(r.n)).join(', ')}</span>`}</span></div>`; }).join('')}</section>`;
+    const L_ = W.filter(d => d.w === w), uw = KS.uwagi && KS.uwagi[w]; if (!L_.length) return `<section class="wies"><h3 tabindex="-1">${KS.wsie[w]}</h3><p>Z tych lat nie ma w księgach żadnego domu z tej wsi.</p></section>`;
+    return `<section class="wies"><h3 tabindex="-1">${KS.wsie[w]} <span>${L_.length} ${domy(L_.length)}</span></h3>${S.dek == null ? `<p class="drobne">${uw ? esc(uw) + ' ' : ''}Pełne lata: ${esc(KS.pelne[w])}.</p><h4>Najliczniejsze rodziny</h4>${chmura(najWsi(w))}<h4>Numery domów</h4>${naLiscie(L_)}` : ''}${S.dek == null ? `<div class="rzad gesty">${L_.map(d => tab(d)).join('')}</div>` : L_.map(d => { const R = rodziny(d), P = d.p.filter(wOdc); return `<div class="wiersz">${tab(d)}<span>${R.length ? R.map(r => esc(r.n)).join(', ') : `<span class="slabo">${P.slice(0, 3).map(r => esc(r.n)).join(', ')}</span>`}</span></div>`; }).join('')}<p class="drobne"><button type="button" class="lacze" data-do="wsie">Wybierz inną wieś</button></p></section>`;
   };
   panel.innerHTML = (S.dek == null ? `<h1 tabindex="-1">Księga domów</h1>
 <p class="wstep">Kto mieszkał w domach Jurkowa, Dobrej i okolicznych wsi w latach ${lata(...ZAKRES)}, według ksiąg parafialnych.</p>
 <div class="szukaj"><label for="szuk">Nazwisko albo numer domu</label><input type="search" id="szuk" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${esc(S.szuk)}"><div id="wyniki" aria-live="polite">${wyniki()}</div></div>
-<div class="uwaga"><p><b>Dzisiejszy numer to nie zawsze ten sam dom.</b> Duża część domów powstała dopiero od lat 70. XX wieku i dostała wolne numery, które w księgach należą do innych, dawnych domów. Na przykład ${KD.J123 ? '<button type="button" class="lacze" data-dom="J123">numer 123 w Jurkowie</button>' : 'numer 123 w Jurkowie'} pojawia się w księgach tylko krótko, w latach 1872–1913. Mieszkali pod nim Gdowiczowie, więc być może dawny dom stał na osiedlu Gdowicze. Więcej w historii ${historia('numery-domow')}.</p></div>
-<h2>Najliczniejsze rodziny</h2><p class="chmura">${NAJ.map((r, i) => `<span><button type="button" class="lacze" data-naz="${esc(r.k)}">${esc(r.n)}</button>${i < NAJ.length - 1 ? ',' : ''}</span>`).join(' ')}</p>
-<h2>Wszystkie domy</h2>`
+<div class="uwaga"><p><b>Dzisiejszy numer to nie zawsze ten sam dom.</b> Duża część domów powstała dopiero od lat 70. XX wieku i dostała wolne numery, które w księgach należą do innych, dawnych domów. Na przykład ${KD.J123 ? '<button type="button" class="lacze" data-dom="J123">numer 123 w Jurkowie</button>' : 'numer 123 w Jurkowie'} pojawia się w księgach tylko krótko, w latach 1872–1913. Mieszkali pod nim Gdowiczowie, więc być może dawny dom stał na osiedlu Gdowicze. Więcej w historii ${historia('numery-domow')}.</p></div>`
 : `<h1 tabindex="-1">${S.dek}–${S.dek + 9}</h1><p class="wstep">${W.length ? `Kto wtedy tu mieszkał. Księgi mają z tych lat zapisy z ${W.length} ${W.length === 1 ? 'domu' : 'domów'} w ${ileWsi(W)}.` : 'Z tych lat nie ma w księgach żadnego numeru domu. Przesuń suwak albo wybierz „Wszystkie lata”.'}</p>`)
-+ KS.grupy.map(([n, L_]) => `<div class="grupa">${KS.grupy.length > 1 ? `<p>${esc(n)}</p>` : ''}<div class="wybor" role="group" aria-label="${esc(n)}">${L_.map(w => `<button type="button" class="przycisk" data-w="${w}" aria-pressed="${w === S.w}">${esc(KS.wsie[w])}</button>`).join('')}</div></div>`).join('') + lista(S.w) + (S.dek == null ? `<h2>Co znaczą tabliczki</h2>
++ `<div id="wsie">${S.dek == null ? '<h2>Wybierz wieś</h2>' : ''}` + KS.grupy.map(([n, L_]) => `<div class="grupa">${KS.grupy.length > 1 ? `<p>${esc(n)}</p>` : ''}<div class="wybor" role="group" aria-label="${esc(n)}">${L_.map(w => `<button type="button" class="przycisk" data-w="${w}" aria-pressed="${w === S.w}">${esc(KS.wsie[w])}</button>`).join('')}</div></div>`).join('') + '</div>' + lista(S.w) + (S.dek == null ? `<h2>Co znaczą tabliczki</h2>
 <dl class="klucz"><dt>${probka('zh', '42')}</dt><dd>o tym domu opowiada historia na tej stronie</dd><dt>${probka('', '20')}</dt><dd>pozostałe domy</dd><dt>${probka('poza', '20')}</dt><dd>domu nie ma na mapie, bo nie wiadomo, gdzie stał</dd><dt>${probka('', '97<sup>?</sup>')}</dt><dd>miejsce prawdopodobne, ale dowodów jest mało</dd><dt class="luz">${probka('przybl', '12')}</dt><dd>miejsce przybliżone</dd></dl>
 <h2>Skąd wiadomo, gdzie stał dom</h2><p>Sam zgodny numer to za mało. Na mapie są tylko domy, których miejsce potwierdza coś jeszcze: osiedle nazwane od mieszkającej tam rodziny, ta sama rodzina zapisana też w sąsiednim domu, stare zdjęcie albo pamięć mieszkańców. To ${KM.length} z ${KS.d.length} domów. Pozostałe są na liście. Po kliknięciu takiego numeru mapa pokazuje tylko wieś.</p>
 <p>Wiesz, który numer nadano później albo gdzie stał stary dom? <a href="o-stronie.html#kontakt">Napisz do mnie</a>, a poprawię mapę.</p>
@@ -333,26 +334,27 @@ const tytul = document.title, zapisz = o => {
   if (!(o && o.zHistorii)) try { history.pushState({dom: S.dom, naz: S.naz}, '', adres()); } catch (e) { /* podgląd z pliku */ } };
 const odswiez = gora => { S.dom ? panelDomu(KD[S.dom]) : S.naz ? panelRodu(RODY[S.naz]) : panelGlowny(gora); rysujZnaki(); };
 const naglowek = () => { const h = $('h1', panel); if (h) h.focus({preventScroll: true}); };
+const skad = () => { if (!S.dom && !S.naz) S.gdzie = [S.dek, panel.scrollTop]; };   // miejsce w spisie, do którego się wraca
 function pokazDom(id, o) {
-  o = o || {}; const d = KD[id]; if (!d) return; S.dom = id; S.naz = null; S.w = d.w; panelDomu(d); rysujZnaki();
+  o = o || {}; const d = KD[id]; if (!d) return; skad(); S.dom = id; S.naz = null; S.w = d.w; panelDomu(d); rysujZnaki();
   if (d.x != null) { const c = naMape(d.x, d.y); if (mapa.getZoom() < ZKS) CICHO || o.odRazu ? mapa.setView(c, 15.5, {animate: false}) : mapa.flyTo(c, 15.5, {duration: .9}); else { const zn = ZN[id] && ZN[id].getLatLng(); if (!zn || !mapa.getBounds().pad(-.12).contains(zn)) mapa.panTo(zn || c, {animate: !CICHO}); } }
   else if (PW[d.w] && !mapa.getBounds().contains(naMape(...PW[d.w]))) naWsie([d.w], o.odRazu);
   else { const W = KM.filter(q => q.w === d.w); if (W.length && (mapa.getZoom() < 12.25 || W.filter(q => mapa.getBounds().contains(naMape(q.x, q.y))).length < W.length / 2)) naDomy(W, o.odRazu, 13.5); }   // miejsce nieznane: mapa pokazuje całą wieś, chyba że większość jej domów już widać
   zapisz(o); if (o.fokus) naglowek();
 }
 function pokazRod(k, o) {
-  o = o || {}; const q = RODY[k]; if (!q) return; S.dom = null; S.naz = k; S.dek = null; pasek(); panelRodu(q); rysujZnaki();
+  o = o || {}; const q = RODY[k]; if (!q) return; skad(); S.dom = null; S.naz = k; S.dek = null; pasek(); panelRodu(q); rysujZnaki();
   const P = q.d.filter(x => x[2] && x[0].x != null).map(x => x[0]); const Q = P.length ? P : q.d.map(x => x[0]).filter(d => d.x != null); const poza = q.d.map(x => x[0].w).filter(w => PW[w]), ile = w => poza.filter(v => v === w).length;
   // gdy większość domów rodziny jest we wsiach znanych tylko z listy, mapa pokazuje też te wsie
   poza.length > Q.length ? naWsie([...new Set(poza)].sort((a, b) => ile(b) - ile(a)), o.odRazu, Q) : naDomy(Q, o.odRazu); zapisz(o); if (o.fokus) naglowek();
 }
-/* wybrana wieś: jej domy na liście i na mapie; przycisk zachowuje miejsce i fokus */
-function pokazWies(w, zPanelu) {
-  const bylo = zPanelu && $(`[data-w="${w}"]`), y = bylo && bylo.getBoundingClientRect().top; S.w = w;
-  if (!S.dom && !S.naz) { panelGlowny(); if (zPanelu) { const b = $(`[data-w="${w}"]`); panel.scrollTop += b.getBoundingClientRect().top - y; b.focus({preventScroll: true}); } }
+/* wybrana wieś: panel przechodzi do jej rodzin i domów, mapa do jej miejsca */
+function pokazWies(w) {
+  S.w = w;
+  if (!S.dom && !S.naz) { panelGlowny(); const q = $('.wies', panel); panel.scrollTo({top: panel.scrollTop + q.getBoundingClientRect().top - panel.getBoundingClientRect().top - 14, behavior: CICHO ? 'auto' : 'smooth'}); $('h3', q).focus({preventScroll: true}); }
   if (naMapie(w)) naDomy(KM.filter(d => d.w === w)); else naWsie([w]); wczytaj(w).catch(() => 0);
 }
-function wroc(o) { S.dom = S.naz = null; panelGlowny(true); rysujZnaki(); zapisz(o); }
+function wroc(o) { S.dom = S.naz = null; panelGlowny(true); if (S.gdzie && S.gdzie[0] === S.dek) panel.scrollTop = S.gdzie[1]; rysujZnaki(); zapisz(o); }
 function pasek() { const s = $('#lata'), w = S.dek == null; $('#wszystkie').setAttribute('aria-pressed', w); s.classList.toggle('uspiony', w); s.setAttribute('aria-valuetext', w ? 'wszystkie lata' : lata(S.dek, S.dek + 9)); $('#ktore').textContent = w ? lata(...ZAKRES) : lata(S.dek, S.dek + 9); }
 async function podaj() {
   const l = new URL(adres(), location.href).href, o = $('#skopiowane'), t = S.dom ? `${wies(KD[S.dom])} ${KD[S.dom].n}: kto tu mieszkał` : `${RODY[S.naz].n}: w których domach mieszkali`;
@@ -361,7 +363,7 @@ async function podaj() {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-dom],[data-naz],[data-wies],[data-w],[data-wroc],[data-do],[data-link]'); if (!b) return; const z = b.dataset, o = {fokus: e.detail === 0};
-  if ('wroc' in z) return wroc(); if ('link' in z) return podaj(); if (z.naz) return pokazRod(z.naz, o); if (z.wies || z.w) return pokazWies(z.wies || z.w, !!z.w);
+  if ('wroc' in z) return wroc(); if ('link' in z) return podaj(); if (z.naz) return pokazRod(z.naz, o); if (z.wies || z.w) return pokazWies(z.wies || z.w);
   if (z.do) { const q = $('#' + z.do); if (q) q.scrollIntoView({behavior: CICHO ? 'auto' : 'smooth', block: 'start'}); return; }
   if (z.dom && b.tagName === 'BUTTON') pokazDom(z.dom, o);
 });

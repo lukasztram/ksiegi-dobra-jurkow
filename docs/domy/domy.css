@@ -13,7 +13,7 @@ body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh
 .mapa-domow button{cursor:pointer}
 #panel h1,#panel h2,#panel h3{font-family:var(--f-display); font-weight:500; line-height:1.15; margin:0; text-wrap:balance}
 #panel h1{font-size:2.35rem; letter-spacing:-.01em}
-#panel h1:focus{outline:none}
+#panel h1:focus,#panel .wies h3:focus{outline:none}
 #panel h2{font-size:1.4rem; margin-top:34px}
 #panel h3{font-size:1.2rem}
 #panel h3 span{font:400 .95rem/1.2 var(--f-body); color:var(--ink-2)}
@@ -76,11 +76,15 @@ body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh
 #panel .uwaga p{margin:0}
 #panel .chmura{line-height:1.75}
 .chmura span{white-space:nowrap}
+#wsie{scroll-margin-top:16px}
+#panel .wies>p:last-child{margin-top:16px}
 .grupa{margin-top:16px}
 .grupa p{margin:0; font-size:1rem; color:var(--ink-2)}
 .wybor{display:flex; flex-wrap:wrap; gap:7px; margin-top:7px}
 .wies{margin-top:18px}
 .wies>.drobne{margin:4px 0 0}
+#panel .wies>h4{margin-top:18px}
+#panel .wies>.chmura{margin-top:2px}
 .rzad{display:flex; flex-wrap:wrap; gap:8px; margin-top:9px}
 .rzad.gesty{gap:6px}
 .rzad .tab,.wiersz .tab,.tamze .tab{height:29px; min-width:32px}
