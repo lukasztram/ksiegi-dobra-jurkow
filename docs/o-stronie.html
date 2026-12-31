@@ -101,12 +101,17 @@
   <p>W tak wielkiej liczbie odczytów zdarzają się pomyłki w nazwiskach i datach. Jeśli znasz historię swojej rodziny, masz stare zdjęcie albo pamiętasz słowa z gwary, napisz do mnie. Każdą poprawkę nanoszę do bazy.</p>
   <p class="kontakt">Mój adres: <span class="adres" data-u="lukasz.tram" data-d="gmail.com">lukasz.tram (małpa) gmail.com</span></p>
 </div>
+<div class="blok">
+  <h2>Licznik odwiedzin</h2>
+  <p>Na dole strony widać, ile razy ją odwiedzono. Liczy to serwis <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, bez ciasteczek i bez zapisywania adresów IP. Kilka wejść tej samej osoby na jedną stronę w ciągu ośmiu godzin liczy się raz. Widzę tylko sumy: ile było wejść, na które strony, skąd i z jakich przeglądarek. Nie widzę, kto wchodził.</p>
+</div>
 
 </article>
 </main>
 <footer class="wrap stopka">
   Co mówią księgi parafii Dobra i Jurków · historie z ksiąg metrykalnych z lat 1634–1926<br>
   Skany ksiąg: serwis Metryki Polskiego Towarzystwa Genealogicznego, wyłącznie przez linki. Księgi czytam z pomocą Claude, asystenta sztucznej inteligencji.
+  <span data-licznik hidden><br>Licznik odwiedzin: <b></b></span>
 </footer>
 <script>
 /* adres e-mail składany dopiero w przeglądarce, żeby automaty zbierające adresy go nie znalazły */
@@ -118,5 +123,6 @@ document.querySelectorAll('.adres[data-u]').forEach(function (s) {
   s.replaceChildren(l);
 });
 </script>
+<script defer src="licznik.js"></script>
 </body>
 </html>

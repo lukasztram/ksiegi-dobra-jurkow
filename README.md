@@ -26,6 +26,7 @@ Wynik:
 - `obrazki.py` — obrazki 1200 × 630 do podglądu linków (Facebook, komunikatory) w `obrazki/`;
   wymaga Pillow (systemowy `python3` go ma). Czcionki do obrazków: `narzedzia/czcionki/`.
 - `szablony/fonty/` — czcionki strony (SIL Open Font License), serwowane ze strony, bez Google.
+- `szablony/licznik.js` — licznik odwiedzin (GoatCounter, bez ciasteczek). Nazwa konta: `licznik` w `tresci/spis.json`; pusta = strona bez licznika. Własnego urządzenia można nie liczyć: raz otworzyć stronę z dopiskiem `#toggle-goatcounter`.
 
 Pełna przebudowa:
 

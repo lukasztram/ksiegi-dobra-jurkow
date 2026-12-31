@@ -53,6 +53,7 @@ def e(s):
 
 SPIS = json.loads((TRESCI / 'spis.json').read_text(encoding='utf-8'))
 ADRES = SPIS.get('adres', '').rstrip('/')
+LICZNIK = SPIS.get('licznik', '') if ADRES else ''       # nazwa konta w GoatCounter; pusta = strona bez licznika
 HIST = sorted(SPIS['historie'], key=lambda h: h['rok'])
 UI_PL = json.loads((TRESCI / 'ui.json').read_text(encoding='utf-8'))
 ZRODLA = {
@@ -236,13 +237,18 @@ def naglowek(J, L, aktywna, sciezka=None, skok=True):
 </header>'''
 
 
-def stopka(J):
+def stopka(J, licznik=True):
     ui = J.ui
     tl = f'<br>\n  {e(ui["stopka_tlumaczenie"])}' if ui.get('stopka_tlumaczenie') else ''
+    licz = f'\n  <span data-licznik hidden><br>{e(ui["licznik"])}: <b></b></span>' if LICZNIK and licznik else ''
     return f'''<footer class="wrap stopka">
   {e(J.nazwa)} · {e(ui["stopka_opis"])}<br>
-  {e(ui["stopka_zrodla"])}{tl}
+  {e(ui["stopka_zrodla"])}{tl}{licz}
 </footer>'''
+
+
+def skrypt_licznika(L):
+    return f'<script defer src="{L.plik("licznik.js")}"></script>\n' if LICZNIK else ''
 
 
 def lista_pewnosci(ui, klasa='legenda', wciecie='      '):
@@ -440,7 +446,7 @@ def strona(J, tytul, opis, L, sciezka, aktywna, tresc, skrypt='', typ='website',
 </main>
 {stopka(J)}
 {skrypt}
-</body>
+{'' if sciezka == '404.html' else skrypt_licznika(L)}</body>
 </html>
 '''
 
@@ -511,7 +517,7 @@ def buduj_domy(J):
 </div>
 <script src="{wz['leaflet.js']}"></script>
 <script src="{wz['domy.js']}"></script>
-</body>
+{skrypt_licznika(L)}</body>
 </html>
 ''')
 
@@ -527,6 +533,9 @@ def buduj_strone():
     DOCS.mkdir()
     shutil.copy(SZABLONY / 'styl.css', DOCS / 'styl.css')
     shutil.copy(SZABLONY / 'lista.js', DOCS / 'lista.js')
+    if LICZNIK:
+        zapisz(DOCS / 'licznik.js', (SZABLONY / 'licznik.js').read_text(encoding='utf-8')
+               .replace('%KONTO%', LICZNIK).replace('%HOST%', re.sub(r'^https?://|/.*$', '', ADRES)))
     shutil.copytree(SZABLONY / 'fonty', DOCS / 'fonty')
     if (KAT / 'obrazki').exists():
         shutil.copytree(KAT / 'obrazki', DOCS / 'obrazki')
@@ -640,7 +649,7 @@ def buduj_podglad():
 {artykul_ksiegi(J, L, kotwica=False)}
 </div>
 </main>
-{stopka(J)}
+{stopka(J, licznik=False)}
 {szablony}
 <script>
 {lista_js}

@@ -6,7 +6,6 @@
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const CICHO = matchMedia('(prefers-reduced-motion: reduce)').matches, PALEC = matchMedia('(pointer: coarse)').matches;
-const CIEMNO = matchMedia('(prefers-color-scheme: dark)');
 const plik = n => { const l = $(`link[data-dane="${n}"]`); return fetch(l.href).then(r => { if (!r.ok) throw new Error(n + ' ' + r.status); return r.json(); }); };
 (window.DOMY ? Promise.resolve(window.DOMY) : Promise.all([plik('tlo'), plik('dane')])).then(uruchom).catch(b => {
   console.error(b); const p = $('#stan'); if (p) p.textContent = 'Nie udało się wczytać mapy. Odśwież stronę albo zajrzyj później.'; });
@@ -39,9 +38,8 @@ const las = Object.entries(T.las).map(([k, v]) => {
 const dzis = punkty(T.domy[0]), dzisNr = T.domy[1].split(' ');
 const rzezba = new Image(); rzezba.src = T.relief;
 
-const JASNA = {pole: '#EFF2E8', las: '#CCD7CA', poz: 'rgba(122,84,48,', pozA: [.32, .18], woda: '#5A8CAA', droga: '#BBA184', drogaB: '#9A7B5B', granica: '#575D84', atrament: '#1D2320', dom: '#8E8674', brzeg: '#E1E6DF', obrys: 'rgba(240,243,236,.9)', numer: '#5C5245', cien: [.95, .85, .72], kolko: ['#4E5751', '#FBFCFA']};
-const NOCNA = {pole: '#47534C', las: '#34423A', poz: 'rgba(226,192,158,', pozA: [.34, .2], woda: '#7DB8D6', droga: '#A09482', drogaB: '#C9B595', granica: '#C3C7EC', atrament: '#F1F4EF', dom: '#B4BFB6', brzeg: '#1F2723', obrys: 'rgba(32,40,36,.88)', numer: '#D6DCD6', cien: [.5, .42, .34], kolko: ['#EDF1EB', '#26302B']};
-let K = CIEMNO.matches ? NOCNA : JASNA;
+/* mapa jest jasna także przy ciemnym motywie strony (decyzja z 31.12.2026: ciemna była nieczytelna) */
+const K = {pole: '#EFF2E8', las: '#CCD7CA', poz: 'rgba(122,84,48,', pozA: [.32, .18], woda: '#5A8CAA', droga: '#BBA184', drogaB: '#9A7B5B', granica: '#575D84', atrament: '#1D2320', dom: '#8E8674', brzeg: '#E1E6DF', obrys: 'rgba(240,243,236,.9)', numer: '#5C5245', cien: [.95, .85, .72], kolko: ['#4E5751', '#FBFCFA'], swierk: '#2C5A4B'};
 const LITERY = '"Bodoni Moda"', TEKST = '"Source Serif 4"';
 const mier = document.createElement('canvas').getContext('2d'); let NAP = {};
 
@@ -189,7 +187,6 @@ function kreska(e, g) {
 }
 function wyroznione() { if (!S.naz || !RODY[S.naz]) return null; const s = {}; RODY[S.naz].d.forEach(([d, , g]) => s[d.id] = g ? 2 : 1); return s; }
 const sr = (P, k) => { const q = P.map(d => d[k]).sort((a, b) => a - b); return q[q.length >> 1]; };
-const barwa = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function rysujZnaki() {
   komunikat();
   const zz = mapa.getZoom(), g = Math.pow(2, 17 - zz), wyr = wyroznione(), jasny = d => wyr ? !!wyr[d.id] : !!jestW(d);
@@ -205,7 +202,7 @@ function rysujZnaki() {
   const daj = e => { const d = e.d, w = d.id === S.dom, q = znacznik(naMape(e.X * g, e.Y * g), tabMapa(d), (w ? 'wybrana ' : '') + (jasny(d) || w ? '' : 'cien'), w ? 1000 : jasny(d) ? 10 : 0); warstwaZ.addLayer(q); ZN[d.id] = q; kreska(e, g); };
   if (zz >= ZKS) { ulozenie(zz).forEach(daj); return; }
   // z daleka numer dostaje tylko wybrany dom i domy szukanej rodziny, reszta to kropki
-  const T_ = KM.filter(d => d.id === S.dom || wyr && wyr[d.id] === 2), N = new Set(T_.map(d => d.id)), sw = barwa('--spruce'), [tx, tk] = K.kolko;
+  const T_ = KM.filter(d => d.id === S.dom || wyr && wyr[d.id] === 2), N = new Set(T_.map(d => d.id)), sw = K.swierk, [tx, tk] = K.kolko;
   KM.filter(d => !N.has(d.id)).sort((a, b) => (a.h ? 1 : 0) - (b.h ? 1 : 0)).forEach(d => {
     const j = jasny(d), q = L.circleMarker(naMape(d.x, d.y), {renderer: plotno, pane: 'kropki', radius: (zz < 13.5 ? 3.4 : 4.6) + (d.h ? 1 : 0), weight: 1.3, color: d.h ? sw : tx, fillColor: d.h ? sw : tk, fillOpacity: j ? 1 : .3, opacity: j ? 1 : .25});
     q.bindTooltip(`${wies(d)} ${d.n}${d.np ? ', miejsce niepewne' : ''}`, {direction: 'top', offset: [0, -4], className: 'dymek'}); q.on('click', () => pokazDom(d.id)); warstwaD.addLayer(q);
@@ -262,7 +259,9 @@ function panelGlowny(gora) {
 <h2>Skąd są te dane</h2><p>Księgę ułożył komputer z około ${tys(ILE)} zapisów o chrztach, ślubach i zgonach, odczytanych z ksiąg z pomocą Claude, asystenta sztucznej inteligencji. Kliknięcie w rok otwiera stronę księgi w serwisie Metryki Polskiego Towarzystwa Genealogicznego. Nie każdy zapis był sprawdzany na skanie, więc przed ważnym wnioskiem zajrzyj do księgi.</p>
 <p>Przy każdej wsi podane jest, z których lat księgi są pełne. Późniejsze zapisy są wyrywkowe. Jeśli rodzina wtedy znika, nie znaczy to, że się wyprowadziła. Z parafii Mszana Dolna w serwisie Metryki są tylko lata 1890–1916 i trzy wcześniejsze: 1825, 1839 i 1844.</p>
 <p>Jeśli przy dziecku stoi tylko matka, ojca nie wpisano do księgi. Pominięte są przyczyny śmierci, osoby urodzone po 1916 roku i wszystkie zapisy po 1926 roku.</p>
-<p class="drobne">Tło mapy: © autorzy OpenStreetMap (ODbL), rzeźba terenu z Terrain Tiles (Mapzen, SRTM, EU-DEM).</p>` : '');
+<p class="drobne">Tło mapy: © autorzy OpenStreetMap (ODbL), rzeźba terenu z Terrain Tiles (Mapzen, SRTM, EU-DEM).</p>
+<p class="drobne" data-licznik hidden>Licznik odwiedzin całej strony: <b></b></p>` : '');
+  if (window.pokazLicznik) window.pokazLicznik();
   panel.scrollTop = gora ? 0 : y;
 }
 const ILE = Object.values(KS.ile).reduce((a, b) => a + b, 0), tys = n => (Math.round(n / 100) / 10).toLocaleString('pl') + ' tys.';
@@ -384,7 +383,6 @@ naDomy(null, true); calosc = mapa.getZoom(); skala = mapa.getZoom() - Math.round
 { const q = new URLSearchParams(location.search), d = (q.get('dom') || '').toUpperCase(), nz = (q.get('nazwisko') || '').trim().toLowerCase(), n = poNorm[nz] ? nz : norm(nz), st = history.state && (history.state.dom || history.state.naz) ? history.state : KD[d] ? {dom: d} : poNorm[n] ? {naz: poNorm[n]} : null;
   if (st) { zeStanu(st, {zHistorii: true, odRazu: true}); try { history.replaceState(st, ''); } catch (e) { /* podgląd z pliku */ } } else { panelGlowny(true); rysujZnaki(); if (n) { S.szuk = q.get('nazwisko'); panelGlowny(true); } } }
 gotowe.then(() => { MIARY = {}; UKL = {}; NAP = {}; rysujZnaki(); });
-CIEMNO.addEventListener('change', () => { K = CIEMNO.matches ? NOCNA : JASNA; tlo.redraw(); rysujZnaki(); });
 let szer = innerWidth; addEventListener('resize', () => { MIARY = {}; UKL = {}; mapa.invalidateSize(); if (innerWidth !== szer) { szer = innerWidth; rysujZnaki(); } });
 window.__domy = {ADR, wczytaj, naMape, mapa, S, KS, KD, RODY, KM, ulozenie, pokazDom, pokazRod, wroc, panelDomu, panelRodu, wyniki};
 }

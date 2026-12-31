@@ -2,6 +2,7 @@
   "nazwa": "Co mówią księgi parafii Dobra i Jurków",
   "opis": "Prawdziwe historie ludzi z parafii Dobra i Jurków, odczytane z ksiąg chrztów, ślubów i pogrzebów z lat 1634–1926.",
   "adres": "https://lukasztram.github.io/ksiegi-dobra-jurkow",
+  "licznik": "lukasztram",
   "tematy": [
     {
       "id": "zaraza",

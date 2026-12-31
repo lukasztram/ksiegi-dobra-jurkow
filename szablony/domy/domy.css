@@ -1,7 +1,7 @@
 /* Księga domów (domy.html): mapa na całą wysokość okna i panel z księgą obok, na telefonie pod mapą.
    Kolory i kroje pisma ze styl.css; numer domu wygląda jak tabliczka na ścianie. */
 :root{--tab:#FBFCFA; --wpis:#FBFCFA; --pod-mapa:#DFE6DB; --kreska:#A9B3A9; --na-spruce:#FBFCFA}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tab:#4A564F; --wpis:#2B332E; --pod-mapa:#3A4740; --kreska:#84918A; --na-spruce:#101412}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tab:#4A564F; --wpis:#2B332E; --kreska:#84918A; --na-spruce:#101412}}
 html,body.mapa-domow{height:100%}
 body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; -webkit-text-size-adjust:100%}
 .mapa-domow .top{width:100%; max-width:none; padding-block:11px; padding-inline:max(20px, env(safe-area-inset-left, 0px)); flex:none}
@@ -34,6 +34,8 @@ body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh
 .tab.duza{min-width:58px; height:50px; padding:0 13px; font-size:30px; border-width:2px; border-radius:5px}
 
 /* mapa */
+/* mapa zostaje jasna także przy ciemnym motywie: tabliczki, kartki wsi i dymki na niej biorą kolory jasnego motywu, a przyciski i komunikat należą do ramki strony */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #mapa .leaflet-map-pane{--paper:#EDF0EB; --paper-2:#E1E6DF; --ink:#1D2320; --ink-2:#4E5751; --rule:#C3CBC2; --spruce:#2C5A4B; --tab:#FBFCFA; --kreska:#A9B3A9; --na-spruce:#FBFCFA; color:var(--ink)}}
 .leaflet-container{font:inherit}
 .leaflet-container a{color:inherit}
 .leaflet-control-attribution{font-size:12px; background:color-mix(in srgb, var(--paper) 88%, transparent)!important; color:var(--ink-2)!important; padding:1px 7px!important}
