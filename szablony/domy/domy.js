@@ -235,7 +235,7 @@ function panelGlowny(gora) {
   panel.innerHTML = (S.dek == null ? `<h1 tabindex="-1">Księga domów</h1>
 <p class="wstep">Kto mieszkał w domach Jurkowa, Dobrej i okolicznych wsi w latach ${lata(...ZAKRES)}, według ksiąg parafialnych.</p>
 <div class="szukaj"><label for="szuk">Nazwisko albo numer domu</label><input type="search" id="szuk" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${esc(S.szuk)}"><div id="wyniki" aria-live="polite">${wyniki()}</div></div>
-<div class="uwaga"><p><b>Dzisiejszy numer to nie zawsze ten sam dom.</b> Wolne numery dostawały później nowe domy. Nr 123 w Jurkowie ma dziś dom z około 1970 roku, a w księgach mieszkali pod nim Gdowiczowie. Więcej w historii ${historia('numery-domow')}.</p></div>
+<div class="uwaga"><p><b>Dzisiejszy numer to nie zawsze ten sam dom.</b> Wolne numery dostawały później nowe domy. Więcej w historii ${historia('numery-domow')}.</p></div>
 <h2>Najliczniejsze rodziny</h2><p class="chmura">${NAJ.map((r, i) => `<span><button type="button" class="lacze" data-naz="${esc(r.k)}">${esc(r.n)}</button>${i < NAJ.length - 1 ? ',' : ''}</span>`).join(' ')}</p>
 <h2>Wszystkie domy</h2>`
 : `<h1 tabindex="-1">${S.dek}–${S.dek + 9}</h1><p class="wstep">${W.length ? `Kto wtedy tu mieszkał. Księgi mają z tych lat zapisy z ${W.length} ${W.length === 1 ? 'domu' : 'domów'} w ${ileWsi(W)}.` : 'Z tych lat nie ma w księgach żadnego numeru domu. Przesuń suwak albo wybierz „Wszystkie lata”.'}</p>`)
@@ -245,20 +245,27 @@ function panelGlowny(gora) {
 <p>Wiesz, który numer nadano później albo gdzie stał stary dom? <a href="o-stronie.html#kontakt">Napisz do mnie</a>, a poprawię mapę.</p>
 <h2>Skąd są te dane</h2><p>Księgę ułożył komputer z około ${tys(ILE)} zapisów o chrztach, ślubach i zgonach, odczytanych z ksiąg z pomocą Claude, asystenta sztucznej inteligencji. Kliknięcie w rok otwiera stronę księgi w serwisie Metryki Polskiego Towarzystwa Genealogicznego. Nie każdy zapis był sprawdzany na skanie, więc przed ważnym wnioskiem zajrzyj do księgi.</p>
 <p>Przy każdej wsi podane jest, do którego roku księgi są pełne. Późniejsze zapisy są wyrywkowe. Jeśli rodzina wtedy znika, nie znaczy to, że się wyprowadziła.</p>
-<p>Pominięte są przyczyny śmierci, część chrztów (na przykład dzieci, przy których nie zapisano ojca), osoby urodzone po 1916 roku i wszystkie zapisy po 1926 roku.</p>
+<p>Jeśli przy dziecku stoi tylko matka, ojca nie wpisano do księgi. Pominięte są przyczyny śmierci, osoby urodzone po 1916 roku i wszystkie zapisy po 1926 roku.</p>
 <p class="drobne">Tło mapy: © autorzy OpenStreetMap (ODbL), rzeźba terenu z Terrain Tiles (Mapzen, SRTM, EU-DEM).</p>` : '');
   panel.scrollTop = gora ? 0 : y;
 }
 const ILE = Object.values(KS.ile).reduce((a, b) => a + b, 0), tys = n => (Math.round(n / 100) / 10).toLocaleString('pl') + ' tys.';
+// ojca może nie być w księdze: wtedy przy dziecku stoi sama matka
+const rodzice = p => [p.o, p.m].filter(Boolean).map(esc).join(' i ') + (p.z ? ' ' + esc(p.z) : '');
 function para(p) {
   const q = [];
   if (p.s) q.push(`Ślub ${rok(p.s[0], p.s[1])}.`);
   [[p.oz, p.o, 'miał'], [p.mz, p.m.split(' ')[0], 'miała']].forEach(([z, i, m]) => { if (z) q.push(`${esc(i)} zm. ${rok(z[0], z[1])}${z[2] ? `, ${m} ${esc(z[2])}` : ''}.`); });
   if (p.zi) q.push(`Matkę zapisano też jako ${p.zi.map(esc).join(', ')}.`);
-  return `<div class="para"><h4>${esc(p.o)}${p.m ? ' i ' + esc(p.m) : ''}${p.z ? ' ' + esc(p.z) : ''}</h4>${q.length ? `<p class="drobne">${q.join(' ')}</p>` : ''}<ul class="dzieci">${p.d.map(e => `<li>${esc(e[0])} ${rok(e[1], e[2])}${e[3] ? ` <span class="krzyz">† ${rok(e[3][0], e[3][1], e[3][2])}</span>` : ''}</li>`).join('')}</ul>${taSama(p)}</div>`;
+  return `<div class="para"><h4>${rodzice(p)}</h4>${q.length ? `<p class="drobne">${q.join(' ')}</p>` : ''}<ul class="dzieci">${p.d.map(e => `<li>${esc(e[0])} ${rok(e[1], e[2])}${e[3] ? ` <span class="krzyz">† ${rok(e[3][0], e[3][1], e[3][2])}</span>` : ''}</li>`).join('')}</ul>${taSama(p)}</div>`;
 }
+// numery domów w zwykłym tekście („spod nr 69”, „z Chyszówek nr 135”, „pod nr 41 i 88”) też prowadzą do domów
+let AKT = null;
+const RE_NR = /(?:(\p{Lu}\p{L}+(?:[ \u00a0]\p{Lu}\p{L}+)?)([ \u00a0]))?nr([ \u00a0])(\d+)(?:([ \u00a0]i[ \u00a0](?:nr[ \u00a0])?)(\d+))?/gu;
+const doDomu = (w, n, napis) => { const d = KD[w + n]; return d && d !== AKT ? `<button type="button" class="lacze" data-dom="${d.id}" aria-label="${wies(d)} ${d.n}">${napis}</button>` : napis; };
+const zNr = t => esc(t).replace(RE_NR, (c, m, o1, o2, a, i, b) => { const w = m ? KS.odm[m.replace('\u00a0', ' ')] : AKT.w; return !w ? c : (m ? m + o1 : '') + doDomu(w, a, 'nr' + o2 + a) + (b ? i + doDomu(w, b, b) : ''); }).replace(/(Sąsiedni[ \u00a0]numer,[ \u00a0])(\d+)/, (c, p, a) => p + doDomu(AKT.w, a, a));
 const taSama = p => p.g ? `<div class="tamze">Ta sama para także: ${p.g.map(g => { const d = KD[g[0] + g[1]]; return `<span>${tab(d)} ${wies(d)}, ${lata(g[2], g[3])}</span>`; }).join('')}</div>` : '';
-const slub = e => `<li>${rok(e[0], e[1])} ${esc(e[2])} i ${esc(e[3])}${e[4] ? ' ' + esc(e[4]) : ''}</li>`, zgon = e => `<li>${rok(e[0], e[1])} ${esc(e[2])}${e[3] ? ', ' + esc(e[3]) : ''}</li>`;
+const slub = e => `<li>${rok(e[0], e[1])} ${esc(e[2])} i ${esc(e[3])}${e[4] ? ' ' + zNr(e[4]) : ''}</li>`, zgon = e => `<li>${rok(e[0], e[1])} ${esc(e[2])}${e[3] ? ', ' + esc(e[3]) : ''}</li>`;
 const nazwisko = r => r.k || RODY[r.n] ? `<button type="button" class="lacze" data-naz="${esc(r.k || r.n)}">${esc(r.n)}</button>` : esc(r.n);
 function rodzina(r, i) {
   const P = (r.c || []).map(para).join(''), nz = [...(r.al || []), ...(r.v || [])];
@@ -268,14 +275,15 @@ ${r.l ? `<h4>${P ? 'Inne śluby' : 'Śluby'}</h4><ul class="spisik">${r.l.map(sl
 function pojedyncza(r) {
   const W = [], T_ = [];
   (r.c || []).forEach(p => {
-    const im = `${esc(p.o)}${p.m ? ' i ' + esc(p.m) : ''}${p.z ? ' ' + esc(p.z) : ''}`; if (p.s) W.push([p.s[0], p.s[1], 'ślub: ' + im]);
-    p.d.forEach(e => W.push([e[1], e[2], `chrzest: ${esc(e[0])}, rodzice ${im}${e[3] ? ` <span class="krzyz">† ${rok(e[3][0], e[3][1], e[3][2])}</span>` : ''}`]));
+    const im = rodzice(p); if (p.s) W.push([p.s[0], p.s[1], 'ślub: ' + im]);
+    p.d.forEach(e => W.push([e[1], e[2], `chrzest: ${esc(e[0])}, ${p.o ? 'rodzice' : 'matka'} ${im}${e[3] ? ` <span class="krzyz">† ${rok(e[3][0], e[3][1], e[3][2])}</span>` : ''}`]));
     [[p.oz, p.o], [p.mz, p.m]].forEach(([z, i]) => { if (z) W.push([z[0], z[1], `zm. ${esc(i)}${z[2] ? ', ' + esc(z[2]) : ''}`]); }); T_.push(taSama(p));
   });
-  (r.l || []).forEach(e => W.push([e[0], e[1], `ślub: ${esc(e[2])} i ${esc(e[3])}${e[4] ? ' ' + esc(e[4]) : ''}`])); (r.z || []).forEach(e => W.push([e[0], e[1], `zm. ${esc(e[2])}${e[3] ? ', ' + esc(e[3]) : ''}`]));
+  (r.l || []).forEach(e => W.push([e[0], e[1], `ślub: ${esc(e[2])} i ${esc(e[3])}${e[4] ? ' ' + zNr(e[4]) : ''}`])); (r.z || []).forEach(e => W.push([e[0], e[1], `zm. ${esc(e[2])}${e[3] ? ', ' + esc(e[3]) : ''}`]));
   return `<section class="poj1"><h3>${nazwisko(r)}${r.q ? ' <span>numer domu nieczytelny</span>' : ''}</h3><ul class="spisik">${W.sort((a, b) => a[0] - b[0]).map(w => `<li>${rok(w[0], w[1])} ${w[2]}</li>`).join('')}</ul>${T_.join('')}</section>`;
 }
 function panelDomu(d) {
+  AKT = d;
   if (d.pelny) STR_ = STRONY[d.w];
   else wczytaj(d.w).then(() => { if (S.dom !== d.id) return; const h = document.activeElement, f = h && h.matches('#panel h1'), y = panel.scrollTop; panelDomu(d); panel.scrollTop = y; if (f) naglowek(); },
     b => { console.error(b); const c = $('#czekam'); if (S.dom === d.id && c) c.innerHTML = 'Nie udało się wczytać zapisów z tego domu. Sprawdź połączenie z internetem.</p><p>' + `<button type="button" class="przycisk" data-dom="${d.id}">Spróbuj ponownie</button>`; });
@@ -286,7 +294,7 @@ ${d.h ? `<p class="oHistorii">${d.h.length > 1 ? 'Historie o tym domu' : 'Histor
 ${d.r.length ? `${osLat()}<ul class="wykres" ${WYKRES}>${d.r.map((r, i) => `<li><button type="button" class="lacze" data-do="rodz-${i}">${esc(r.n)}</button> <span class="razem">${odc(r.s)}</span>${belki(r)}</li>`).join('')}</ul>` : '<p>Pod tym numerem są tylko pojedyncze zapisy.</p>'}
 ${d.pelny ? d.r.map(rodzina).join('') : '<p id="czekam" role="status">Wczytuję zapisy…</p>'}
 ${d.pelny && d.p.length ? `<details class="poj"${d.r.length ? '' : ' open'}><summary>Pojedyncze zapisy (${d.p.length})</summary><p class="drobne">Krewni, komornicy, przyjezdni albo pomyłka w numerze.</p>${d.p.map(pojedyncza).join('')}</details>` : ''}
-${d.pelny ? `<section class="miejsce"><h2>Gdzie to było</h2><p>${esc(d.m)}</p></section>` : ''}
+${d.pelny ? `<section class="miejsce"><h2>Gdzie to było</h2><p>${zNr(d.m)}</p></section>` : ''}
 <div class="podaj"><button type="button" class="przycisk" data-link>Podaj dalej</button><span id="skopiowane" role="status"></span></div>
 <p class="drobne">Lata to pierwszy i ostatni zapis rodziny w tym domu. Mogła mieszkać tu dłużej. Widzisz błąd? <a href="o-stronie.html#kontakt">Napisz do mnie</a>.</p>`;
   panel.scrollTop = 0;
