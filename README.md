@@ -57,9 +57,9 @@ python3 eksport_dostepnosci.py && python3 obrazki.py && python3 buduj.py
 
 ## Księga domów (domy.html)
 
-Mapa i spis mieszkańców domów w parafiach Jurków (Jurków, Chyszówki, Półrzeczki, Wilczyce, domy 1–25 z Łostówki) i Dobra
-(Dobra, Gruszowiec, Porąbka, Zadziele), tylko po polsku. Dane i tło: `tresci/domy/` (`spis.json` wczytywany od razu,
+Mapa i spis mieszkańców domów w parafiach Jurków, Dobra, Słopnice, Tymbark i Mszana Dolna (22 miejscowości, lista w
+`spis.json`), tylko po polsku. Dane i tło: `tresci/domy/` (`spis.json` wczytywany od razu,
 `wsie/<kod>.json` z zapisami po otwarciu domu, `tlo.json`,
 napisy w `strona.json`), wygląd i skrypt: `szablony/domy/` (z biblioteką Leaflet 1.9.4, licencja BSD-2). `buduj.py` składa
 z nich `docs/domy.html` i `docs/domy/`. Tło mapy: © autorzy OpenStreetMap (ODbL), rzeźba terenu z Terrain Tiles (Mapzen, SRTM, EU-DEM).
-W danych nie ma osób urodzonych po 1916 roku, zapisów po 1926 roku, przyczyn śmierci ani dzieci, przy których nie zapisano ojca.
+W danych nie ma osób urodzonych po 1916 roku, zapisów po 1926 roku ani przyczyn śmierci.

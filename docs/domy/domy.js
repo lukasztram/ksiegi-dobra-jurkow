@@ -62,7 +62,7 @@ const WSIE = Object.keys(KS.wsie), naMapie = w => KM.some(d => d.w === w), PW = 
 const wies = d => KS.wsie[d.w], domy = n => n === 1 ? 'dom' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14)) ? 'domy' : 'domów';
 const zapisy = n => n === 1 ? 'zapis' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14)) ? 'zapisy' : 'zapisów';
 const lata = (a, b) => a === b ? `${a}` : `${a}–${b}`, odc = s => s.map(([a, b]) => lata(a, b)).join(', ');
-const ileWsi = W => { const n = new Set(W.map(d => d.w)).size; return n === 1 ? 'jednej wsi' : `${['', '', 'dwóch', 'trzech', 'czterech', 'pięciu', 'sześciu', 'siedmiu', 'ośmiu', 'dziewięciu', 'dziesięciu', 'jedenastu', 'dwunastu', 'trzynastu', 'czternastu', 'piętnastu', 'szesnastu', 'siedemnastu', 'osiemnastu', 'dziewiętnastu', 'dwudziestu'][n]} wsiach`; };
+const ileWsi = W => { const n = new Set(W.map(d => d.w)).size; return n === 1 ? 'jednej wsi' : `${['', '', 'dwóch', 'trzech', 'czterech', 'pięciu', 'sześciu', 'siedmiu', 'ośmiu', 'dziewięciu', 'dziesięciu', 'jedenastu', 'dwunastu', 'trzynastu', 'czternastu', 'piętnastu', 'szesnastu', 'siedemnastu', 'osiemnastu', 'dziewiętnastu', 'dwudziestu', 'dwudziestu jeden', 'dwudziestu dwóch', 'dwudziestu trzech'][n]} wsiach`; };
 const wOdc = r => S.dek == null || r.s.some(([a, b]) => a <= S.dek + 9 && b >= S.dek);
 const rodziny = d => d.r.filter(wOdc), jestW = d => S.dek == null || rodziny(d).length || d.p.some(wOdc);
 /* zapisy z domów (pary z dziećmi, śluby, zmarli) wczytują się osobno dla każdej wsi, dopiero gdy ktoś otworzy jej dom */

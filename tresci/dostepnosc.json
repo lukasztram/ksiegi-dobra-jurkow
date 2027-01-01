@@ -1,5 +1,5 @@
 {
- "stan_na": "2026-12-30",
+ "stan_na": "2027-01-01",
  "wspolne": [
   {
    "typy": [
@@ -2855,7 +2855,7 @@
    "zespoly": [
     4274
    ],
-   "wpisy": 0,
+   "wpisy": 12908,
    "ksiegi": [
     {
      "typy": [
@@ -2867,8 +2867,8 @@
      "opis": "U-1785-1820-Tymbark",
      "odpis": false,
      "skany": 109,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 896,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3525&kt=1&plik=001.jpg"
     },
     {
@@ -2881,8 +2881,8 @@
      "opis": "U-1785-1820-Zamieście",
      "odpis": false,
      "skany": 73,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 668,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3545&kt=1&plik=001.jpg"
     },
     {
@@ -2895,8 +2895,8 @@
      "opis": "M-1785-1854-Tymbark",
      "odpis": false,
      "skany": 53,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 364,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4510&kt=1&plik=001.jpg"
     },
     {
@@ -2909,8 +2909,8 @@
      "opis": "M-1785-1849-Zamieście",
      "odpis": false,
      "skany": 50,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 360,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4520&kt=1&plik=001.jpg"
     },
     {
@@ -2923,8 +2923,8 @@
      "opis": "Z-1785-1839-Tymbark",
      "odpis": false,
      "skany": 58,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 937,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5510&kt=1&plik=001.jpg"
     },
     {
@@ -2937,8 +2937,8 @@
      "opis": "Z-1785-1839-Zamieście",
      "odpis": false,
      "skany": 60,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 819,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5520&kt=1&plik=001.jpg"
     },
     {
@@ -2951,8 +2951,8 @@
      "opis": "U-1821-1839-Tymbark",
      "odpis": false,
      "skany": 57,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 468,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3530&kt=1&plik=001.jpg"
     },
     {
@@ -2965,8 +2965,8 @@
      "opis": "U-1821-1839-Zamieście",
      "odpis": false,
      "skany": 53,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 579,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3550&kt=1&plik=001.jpg"
     },
     {
@@ -2979,8 +2979,8 @@
      "opis": "U-1840-1876-Tymbark",
      "odpis": false,
      "skany": 83,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 858,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3535&kt=1&plik=001.jpg"
     },
     {
@@ -2993,8 +2993,8 @@
      "opis": "U-1840-1881-Zamieście",
      "odpis": false,
      "skany": 117,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1215,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3555&kt=1&plik=001.jpg"
     },
     {
@@ -3007,8 +3007,8 @@
      "opis": "Z-1840-1916-Tymbark",
      "odpis": false,
      "skany": 79,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1357,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5515&kt=1&plik=001.jpg"
     },
     {
@@ -3021,8 +3021,8 @@
      "opis": "Z-1840-1907-Zamieście",
      "odpis": false,
      "skany": 82,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1587,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=5525&kt=1&plik=001.jpg"
     },
     {
@@ -3035,8 +3035,8 @@
      "opis": "M-1850-1923-Zamieście",
      "odpis": false,
      "skany": 74,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 480,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4525&kt=1&plik=001.jpg"
     },
     {
@@ -3049,8 +3049,8 @@
      "opis": "M-1855-1944-Tymbark",
      "odpis": false,
      "skany": 89,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 490,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=4515&kt=1&plik=001.jpg"
     },
     {
@@ -3063,8 +3063,8 @@
      "opis": "U-1876-1897-Tymbark",
      "odpis": false,
      "skany": 62,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 625,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3540&kt=1&plik=001.jpg"
     },
     {
@@ -3077,8 +3077,8 @@
      "opis": "U-1882-1912-Zamieście",
      "odpis": false,
      "skany": 108,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 1081,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3560&kt=1&plik=001.jpg"
     },
     {
@@ -3091,8 +3091,8 @@
      "opis": "U-1893-1924-obce",
      "odpis": false,
      "skany": 15,
-     "wpisy": 0,
-     "status": "nieodczytana",
+     "wpisy": 124,
+     "status": "odczytana",
      "url": "https://metryki.genealodzy.pl/index.php?op=pg&id=4274&sy=3520&kt=1&plik=001.jpg"
     }
    ]
