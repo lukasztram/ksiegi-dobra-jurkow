@@ -1211,6 +1211,23 @@
       "cytat_obrazek": "Anna nata Führer (neophita)"
     },
     {
+      "id": "dwie-neofitki",
+      "rok": 1811,
+      "rok_tekst": "1811–1887",
+      "miejsce": "sąsiednia parafia Tymbark",
+      "tytul": "Dwie neofitki",
+      "zajawka": "Kunegunda i Maria urodziły się w żydowskich rodzinach, a w Tymbarku wyszły za katolików. Jednej księża przypominali o nawróceniu jeszcze czterdzieści lat po śmierci.",
+      "tematy": [
+        "ludzie",
+        "slowa"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1811–1887 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Neofita to ktoś świeżo ochrzczony. Kunegundę Maćko z Tymbarku nazywano tak w księgach przy ślubie i przy każdym dziecku. O jej nawróceniu pisano jeszcze w 1868 roku, a nie żyła wtedy od prawie czterdziestu dwóch lat.",
+      "cytat_obrazek": "Cunegundis Neophyta"
+    },
+    {
       "id": "estera-1897",
       "rok": 1897,
       "rok_tekst": "1897",
