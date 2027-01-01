@@ -1410,6 +1410,23 @@
       "znacznik": "Parafia Słopnice · 1856–1923 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "W Łącku opowiadano, że ksiądz Piaskowy zamiast pacierzy zadawał za pokutę sadzenie drzewek. Sam miał jeden z największych sadów w okolicy, więc ludzie zastanawiali się, co też ma na sumieniu. Urodził się w Słopnicach, w zagrodzie pod numerem 194.",
       "cytat_obrazek": "Joannes Piaskowy parochus"
+    },
+    {
+      "id": "znaleziony-na-mrowisku",
+      "rok": 1859,
+      "rok_tekst": "1834–1883",
+      "miejsce": "sąsiednia parafia Tymbark",
+      "tytul": "Znaleziony na mrowisku",
+      "zajawka": "Jan Mrówka nie znał swoich rodziców, a nazwisko dostał od miejsca, w którym go znaleziono. Do tej samej wsi pod Tymbarkiem trafiło też kilkoro innych dzieci.",
+      "tematy": [
+        "ludzie",
+        "slowa"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1834–1883 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Gdy 26 lipca 1859 roku chrzczono w Tymbarku córkę Jana Mrówki, ksiądz powinien był wpisać do księgi także rodziców ojca. Nikt ich nie znał. Wpisał więc, skąd Jan ma nazwisko.",
+      "cytat_obrazek": "na mrowiska znaleziony jest"
     }
   ]
 }
