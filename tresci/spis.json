@@ -1393,6 +1393,23 @@
       "znacznik": "Słomka, parafia Mszana Dolna · 1891–1912 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "25 września 1907 roku w Słomce wyszła za mąż położna, która odbierała tam co drugie dziecko. Pan młody pochodził z Moraw, a świadkiem był gospodarz, u którego przyjęła w sumie ośmioro dzieci.",
       "cytat_obrazek": "Anna Mucha vidua post mort. Josephi"
+    },
+    {
+      "id": "jablonie-za-pokute",
+      "rok": 1898,
+      "rok_tekst": "1856–1923",
+      "miejsce": "sąsiednia parafia Słopnice",
+      "tytul": "Jabłonie za pokutę",
+      "zajawka": "Proboszcz z Łącka, który podobno za pokutę kazał sadzić jabłonie, urodził się w Słopnicach pod numerem 194. W księgach został po nim chrzest, ślub siostry i dwa podpisy.",
+      "tematy": [
+        "ludzie",
+        "dwor"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Słopnice · 1856–1923 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "1 stycznia 1856 roku w Słopnicach, w zagrodzie pod numerem 194, urodził się Jan Piaskowy. Został proboszczem w Łącku i to o nim opowiadają, że za pokutę kazał sadzić jabłonie.",
+      "cytat_obrazek": "Joannes Piaskowy parochus"
     }
   ]
 }
