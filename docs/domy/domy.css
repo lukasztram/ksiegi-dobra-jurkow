@@ -167,3 +167,5 @@ body.mapa-domow{display:flex; flex-direction:column; height:100vh; height:100dvh
 #panel .brak{margin:12px 0 0; padding:9px 12px; background:var(--paper-2); border-radius:4px; font-size:1rem; line-height:1.4}
 .brakNaMapie{position:absolute; left:50%; bottom:30px; transform:translateX(-50%); z-index:700; width:max-content; max-width:min(300px, calc(100% - 24px)); padding:8px 13px; background:var(--paper); color:var(--ink); border:1px solid var(--rule); border-radius:4px; font-size:.95rem; line-height:1.35; text-align:center; text-wrap:balance; pointer-events:none}
 .brakNaMapie[hidden]{display:none}
+.nazwaObszaru span{position:absolute; transform:translate(-50%,-50%); font:500 30px/1 var(--f-display, var(--f-body)); color:#5B3A1E; white-space:nowrap; text-shadow:0 0 4px #EFF2E8, 0 0 4px #EFF2E8, 0 0 7px #EFF2E8}
+.nazwaObszaru.mniejsza span{font-size:19px}

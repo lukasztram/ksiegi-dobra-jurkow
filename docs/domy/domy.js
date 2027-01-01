@@ -44,7 +44,7 @@ const LITERY = '"Bodoni Moda"', TEKST = '"Source Serif 4"';
 const mier = document.createElement('canvas').getContext('2d'); let NAP = {};
 
 /* ── dane domów ── */
-const KD = {}, RODY = {}; KS.d.forEach(d => KD[d.id] = d);
+const KD = {}, RODY = {}; KS.d.forEach(d => { KD[d.id] = d; const st = (KS.stare || {})[d.w]; if (st) KD[st + d.n] = d; });   // stare: wieś wydzielona z innej (Góry z Zamieścia), dawne odnośniki działają dalej
 const norm = s => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').trim();
 KS.d.forEach(d => d.r.concat(d.p).forEach((r, i) => {
   if (r.n === 'bez nazwiska') return;
@@ -148,8 +148,8 @@ const mapa = L.map('mapa', {zoomControl: false, zoomSnap: .25, zoomDelta: 1, min
 L.control.zoom({position: 'topright', zoomInTitle: 'Przybliż', zoomOutTitle: 'Oddal'}).addTo(mapa);
 L.control.attribution({position: 'bottomleft', prefix: false}).addAttribution('© autorzy <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>').addTo(mapa);
 const tlo = new Tlo({minZoom: 9, maxZoom: 18, keepBuffer: 1, updateWhenZooming: false}); let skala = 0;
-mapa.createPane('kreski').style.zIndex = 450; mapa.getPane('kreski').style.pointerEvents = 'none'; mapa.createPane('kropki').style.zIndex = 460;
-const warstwaZ = L.layerGroup().addTo(mapa), warstwaK = L.layerGroup().addTo(mapa), warstwaD = L.layerGroup().addTo(mapa), plotno = L.canvas({pane: 'kropki', padding: .4, tolerance: PALEC ? 14 : 7}), ZN = {};
+mapa.createPane('kreski').style.zIndex = 450; mapa.getPane('kreski').style.pointerEvents = 'none'; mapa.createPane('kropki').style.zIndex = 460; mapa.createPane('obszary').style.zIndex = 445; mapa.getPane('obszary').style.pointerEvents = 'none';
+const warstwaO = L.layerGroup().addTo(mapa), warstwaZ = L.layerGroup().addTo(mapa), warstwaK = L.layerGroup().addTo(mapa), warstwaD = L.layerGroup().addTo(mapa), plotno = L.canvas({pane: 'kropki', padding: .4, tolerance: PALEC ? 14 : 7}), ZN = {};
 
 /* rozmiar tabliczki zależy od kroju pisma w danym urządzeniu, więc go mierzymy (2 px to obwódka) */
 let MIARY = {}; const proba = document.createElement('div'); proba.className = 'znacznik proba'; proba.setAttribute('aria-hidden', 'true'); proba.inert = true; document.body.appendChild(proba);
@@ -211,7 +211,19 @@ function rysujZnaki() {
 }
 /* numer bez znanego miejsca: mapa nie ma dokąd pojechać, więc mówi dlaczego (to samo stoi na karcie domu, stąd aria-hidden) */
 const brak = L.DomUtil.create('div', 'brakNaMapie', mapa.getContainer()); brak.setAttribute('aria-hidden', 'true'); brak.hidden = true;
-function komunikat() { const d = S.dom && KD[S.dom]; brak.hidden = !d || d.x != null; if (!brak.hidden) brak.textContent = `Nie wiadomo, gdzie stał dom nr\u00a0${d.n}, więc nie ma go na mapie.`; }
+/* ── dawna wieś zamiast domu: nie wiadomo, gdzie stał dom, ale wiadomo, w której części okolicy (Góry koło Tymbarku) ── */
+const OB = KS.obszary || {}, OBW = KS.obw || {}, obszar = d => d && d.x == null && d.ob && OB[d.ob] || null, ramka = o => L.latLngBounds((OB[o.w] || o).p.map(q => naMape(q[0], q[1])));
+let OBN = '';
+function rysujObszar() {
+  const d = S.dom && KD[S.dom], k = d ? (obszar(d) ? d.ob : '') : !S.naz && S.wyb && OBW[S.wyb] || '', o = OB[k]; if (k === OBN) return; OBN = k; warstwaO.clearLayers(); if (!o) return;
+  [OB[o.w], o].filter(Boolean).forEach((q, i, W) => {
+    const w = i === W.length - 1;   // ostatni jest najdokładniejszy
+    warstwaO.addLayer(L.polygon(q.p.map(a => naMape(a[0], a[1])), {pane: 'obszary', color: '#7A5230', weight: w ? 2.4 : 1.8, dashArray: '8 6', fillColor: '#7A5230', fillOpacity: w ? .17 : .09, interactive: false}));
+    warstwaO.addLayer(L.marker(naMape(q.s[0], q.s[1]), {pane: 'obszary', interactive: false, keyboard: false, icon: L.divIcon({className: 'nazwaObszaru' + (q.w ? ' mniejsza' : ''), html: `<span>${esc(q.n)}</span>`, iconSize: null})}));
+  });
+}
+function naObszar(q, odRazu) { const b = ramka(q).pad(.1), z = Math.min(15, mapa.getBoundsZoom(b)), c = b.getCenter(); if (!mapa.getBounds().contains(b) || mapa.getZoom() < z - .6) CICHO || odRazu ? mapa.setView(c, z, {animate: false}) : mapa.flyTo(c, z, {duration: .8}); }
+function komunikat() { const d = S.dom && KD[S.dom], o = obszar(d); rysujObszar(); brak.hidden = !d || d.x != null; if (!brak.hidden) brak.textContent = o ? `Dom nr\u00a0${d.n} stał ${o.g}. Dokładnego miejsca nie znam.` : `Nie wiadomo, gdzie stał dom nr\u00a0${d.n}, więc nie ma go na mapie.`; }
 const granicePkt = P => L.latLngBounds(P.map(d => naMape(d.x, d.y)));
 function naDomy(P, odRazu, najw) { P = P && P.length ? P : KM; const b = granicePkt(P).pad(.06), z = Math.min(najw || 15.5, Math.max(11.5, mapa.getBoundsZoom(b))); CICHO || odRazu ? mapa.setView(b.getCenter(), z, {animate: false}) : mapa.flyTo(b.getCenter(), z, {duration: .8}); }
 
@@ -305,7 +317,7 @@ function panelDomu(d) {
     b => { console.error(b); const c = $('#czekam'); if (S.dom === d.id && c) c.innerHTML = 'Nie udało się wczytać zapisów z tego domu. Sprawdź połączenie z internetem.</p><p>' + `<button type="button" class="przycisk" data-dom="${d.id}">Spróbuj ponownie</button>`; });
   panel.innerHTML = `<button type="button" class="wroc" data-wroc>Wszystkie domy</button>
 <h1 class="naglowek" tabindex="-1">${wies(d)} ${tab(d, 'duza', 'span')}</h1>
-${d.x == null ? `<p class="brak">Tego domu nie ma na mapie, bo nie wiadomo, gdzie stał.${d.pelny ? ' <button type="button" class="lacze" data-do="gdzie">Dlaczego?</button>' : ''} Jeśli wiesz, <a href="o-stronie.html#kontakt">napisz do mnie</a>.</p>
+${d.x == null ? `<p class="brak">${obszar(d) ? `Ten dom stał ${obszar(d).g}. Na mapie zaznaczam dawną wieś, bo dokładnego miejsca nie znam.` : 'Tego domu nie ma na mapie, bo nie wiadomo, gdzie stał.'}${d.pelny ? ' <button type="button" class="lacze" data-do="gdzie">Dlaczego?</button>' : ''} Jeśli wiesz, <a href="o-stronie.html#kontakt">napisz do mnie</a>.</p>
 ` : ''}<p class="wstep">W księgach ${d.i} ${zapisy(d.i)} z lat ${lata(d.od, d.do)}. Kliknięcie w rok otwiera skan.</p>
 ${d.h ? `<p class="oHistorii">${d.h.length > 1 ? 'Historie o tym domu' : 'Historia o tym domu'}: ${d.h.map(historia).join(', ')}</p>` : ''}
 ${d.r.length ? `${osLat()}<ul class="wykres" ${WYKRES}>${d.r.map((r, i) => `<li><button type="button" class="lacze" data-do="rodz-${i}">${esc(r.n)}</button> <span class="razem">${odc(r.s)}</span>${belki(r)}</li>`).join('')}</ul>` : '<p>Pod tym numerem są tylko pojedyncze zapisy.</p>'}
@@ -336,8 +348,9 @@ const odswiez = gora => { S.dom ? panelDomu(KD[S.dom]) : S.naz ? panelRodu(RODY[
 const naglowek = () => { const h = $('h1', panel); if (h) h.focus({preventScroll: true}); };
 const skad = () => { if (!S.dom && !S.naz) S.gdzie = [S.dek, panel.scrollTop]; };   // miejsce w spisie, do którego się wraca
 function pokazDom(id, o) {
-  o = o || {}; const d = KD[id]; if (!d) return; skad(); S.dom = id; S.naz = null; S.w = d.w; panelDomu(d); rysujZnaki();
+  o = o || {}; const d = KD[id]; if (!d) return; skad(); id = S.dom = d.id; S.naz = S.wyb = null; S.w = d.w; panelDomu(d); rysujZnaki();
   if (d.x != null) { const c = naMape(d.x, d.y); if (mapa.getZoom() < ZKS) CICHO || o.odRazu ? mapa.setView(c, 15.5, {animate: false}) : mapa.flyTo(c, 15.5, {duration: .9}); else { const zn = ZN[id] && ZN[id].getLatLng(); if (!zn || !mapa.getBounds().pad(-.12).contains(zn)) mapa.panTo(zn || c, {animate: !CICHO}); } }
+  else if (obszar(d)) naObszar(obszar(d), o.odRazu);
   else if (PW[d.w] && !mapa.getBounds().contains(naMape(...PW[d.w]))) naWsie([d.w], o.odRazu);
   else { const W = KM.filter(q => q.w === d.w); if (W.length && (mapa.getZoom() < 12.25 || W.filter(q => mapa.getBounds().contains(naMape(q.x, q.y))).length < W.length / 2)) naDomy(W, o.odRazu, 13.5); }   // miejsce nieznane: mapa pokazuje całą wieś, chyba że większość jej domów już widać
   zapisz(o); if (o.fokus) naglowek();
@@ -350,11 +363,11 @@ function pokazRod(k, o) {
 }
 /* wybrana wieś: panel przechodzi do jej rodzin i domów, mapa do jej miejsca */
 function pokazWies(w) {
-  S.w = w;
+  S.w = w; S.wyb = w;
   if (!S.dom && !S.naz) { panelGlowny(); const q = $('.wies', panel); panel.scrollTo({top: panel.scrollTop + q.getBoundingClientRect().top - panel.getBoundingClientRect().top - 14, behavior: CICHO ? 'auto' : 'smooth'}); $('h3', q).focus({preventScroll: true}); }
-  if (naMapie(w)) naDomy(KM.filter(d => d.w === w)); else naWsie([w]); wczytaj(w).catch(() => 0);
+  if (OBW[w]) { naObszar(OB[OBW[w]]); komunikat(); } else if (naMapie(w)) naDomy(KM.filter(d => d.w === w)); else naWsie([w]); wczytaj(w).catch(() => 0);
 }
-function wroc(o) { S.dom = S.naz = null; panelGlowny(true); if (S.gdzie && S.gdzie[0] === S.dek) panel.scrollTop = S.gdzie[1]; rysujZnaki(); zapisz(o); }
+function wroc(o) { S.dom = S.naz = S.wyb = null; panelGlowny(true); if (S.gdzie && S.gdzie[0] === S.dek) panel.scrollTop = S.gdzie[1]; rysujZnaki(); zapisz(o); }
 function pasek() { const s = $('#lata'), w = S.dek == null; $('#wszystkie').setAttribute('aria-pressed', w); s.classList.toggle('uspiony', w); s.setAttribute('aria-valuetext', w ? 'wszystkie lata' : lata(S.dek, S.dek + 9)); $('#ktore').textContent = w ? lata(...ZAKRES) : lata(S.dek, S.dek + 9); }
 async function podaj() {
   const l = new URL(adres(), location.href).href, o = $('#skopiowane'), t = S.dom ? `${wies(KD[S.dom])} ${KD[S.dom].n}: kto tu mieszkał` : `${RODY[S.naz].n}: w których domach mieszkali`;
