@@ -1444,6 +1444,158 @@
       "znacznik": "Parafia Tymbark · 1834–1883 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "Gdy 26 lipca 1859 roku chrzczono w Tymbarku córkę Jana Mrówki, ksiądz powinien był wpisać do księgi także rodziców ojca. Nikt ich nie znał. Wpisał więc, skąd Jan ma nazwisko.",
       "cytat_obrazek": "na mrowiska znaleziony jest"
+    },
+    {
+      "id": "u-kapitaniki",
+      "rok": 1876,
+      "rok_tekst": "1826–1892",
+      "miejsce": "Góry koło Tymbarku, sąsiednia parafia",
+      "tytul": "U Kapitaniki",
+      "zajawka": "Sebastian Kapitan nosił na plecach kamienie na kaplicę w Górach i służył jej pięćdziesiąt lat. W księgach przez długi czas pisano o nim: żebrak.",
+      "tematy": [
+        "ludzie",
+        "slowa"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1826–1892 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "W Górach nad Tymbarkiem stoi kamienna kaplica z 1826 roku. Kto nosił na nią kamienie, wiadomo z księgi zmarłych. Ten sam człowiek opiekował się nią potem przez pięćdziesiąt lat.",
+      "cytat_obrazek": "50 annis servivit capellae"
+    },
+    {
+      "id": "stolarzem-byl-dobrym",
+      "rok": 1882,
+      "rok_tekst": "1856–1889",
+      "miejsce": "sąsiednia parafia Tymbark",
+      "tytul": "Stolarzem był dobrym",
+      "zajawka": "Ks. Jan Szczurek wpisywał zmarłych do księgi przez ponad trzydzieści lat. Przy niektórych dodał, jakimi byli ludźmi.",
+      "tematy": [
+        "ludzie",
+        "slowa"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1856–1889 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Ks. Jan Szczurek prowadził księgi Tymbarku od 1856 do 1889 roku. Przy każdym zmarłym musiał zapisać imię, wiek i przyczynę śmierci. Przy kilkudziesięciu dodał coś od siebie.",
+      "cytat_obrazek": "homo honestissimus"
+    },
+    {
+      "id": "grob-nad-lososina",
+      "rok": 1831,
+      "rok_tekst": "1831–1855",
+      "miejsce": "sąsiednia parafia Tymbark",
+      "tytul": "Grób nad Łososiną",
+      "zajawka": "W sierpniu 1831 roku ks. Michał Maćko przyjechał do Tymbarku do krewnych. Dwa dni wystarczyły, żeby cholera zabrała jego, brata i matkę.",
+      "tematy": [
+        "zaraza",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1831–1855 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Ks. Michał Maćko umarł na cholerę w rodzinnym domu w Tymbarku. Tego samego dnia zmarł jego brat, a nazajutrz matka. Księdza nie pochowano na cmentarzu, tylko na jego własnym polu nad rzeką.",
+      "cytat_obrazek": "Sepultus in suo agro ad fluvium"
+    },
+    {
+      "id": "na-pogrzeb-matki",
+      "rok": 1862,
+      "rok_tekst": "1807–1894",
+      "miejsce": "sąsiednia parafia Tymbark",
+      "tytul": "Na pogrzeb matki",
+      "zajawka": "Ks. Andrzej Konieczny przyjechał do Tymbarku pochować matkę i jedenaście dni później zmarł w domu ojca. Takich synów w sutannach parafia miała co najmniej trzynastu.",
+      "tematy": [
+        "ludzie",
+        "zaraza"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1807–1894 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Z parafii Tymbark pochodziło w XIX wieku co najmniej trzynastu księży. Wracali, żeby ochrzcić dzieci sąsiadów i pochować rodziców. Trzech zmarło podczas takiego powrotu.",
+      "cytat_obrazek": "in domo sua paterna"
+    },
+    {
+      "id": "nikt-nie-znal-nazwiska",
+      "rok": 1869,
+      "rok_tekst": "1810–1914",
+      "miejsce": "sąsiednia parafia Tymbark",
+      "tytul": "Nikt nie znał nazwiska",
+      "zajawka": "Żebraczka, która poprosiła o nocleg, chłopiec znaleziony na polu, woźnica z karczmy. Ksiądz wpisywał do księgi także tych, o których nikt nic nie wiedział.",
+      "tematy": [
+        "ludzie",
+        "slowa"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1810–1914 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "W rubryce na imię i nazwisko ksiądz musiał coś napisać także wtedy, gdy nikt nie wiedział, kogo chowa. W księgach zmarłych parafii Tymbark znalazłem jedenaście takich osób.",
+      "cytat_obrazek": "unde oriunda resciri non potuit"
+    },
+    {
+      "id": "zawadka-13",
+      "rok": 1915,
+      "rok_tekst": "1909–1919",
+      "miejsce": "Zawadka koło Tymbarku, dom nr 13, sąsiednia parafia",
+      "tytul": "Dom nr 13 w Zawadce",
+      "zajawka": "Maria Surdziel zmarła tydzień po porodzie. Osiemnaście dni później jej mąż zginął na włoskim froncie. W domu zostało dwoje małych dzieci.",
+      "tematy": [
+        "daleko",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1909–1919 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "W styczniu 1914 roku w domu nr 13 w Zawadce mieszkali rodzice i dwaj synowie. Dwa i pół roku później z tej rodziny żył już tylko trzyletni Józef.",
+      "cytat_obrazek": "in bello contra Italianos"
+    },
+    {
+      "id": "pod-jednym-numerem",
+      "rok": 1831,
+      "rok_tekst": "1796–1914",
+      "miejsce": "Tymbark, dwór, sąsiednia parafia",
+      "tytul": "Pod jednym numerem",
+      "zajawka": "Dwór w Tymbarku miał numer 1. Mieszkali pod nim dziedzice, lekarz, adwokat i służba, a na końcu Jan, którego nazwiska nikt nie znał.",
+      "tematy": [
+        "dwor",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1796–1914 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Dwór w Tymbarku miał w księgach numer 1. Zapisywano pod nim dziedziców, dzierżawców i ekonomów, ale także gospodynie, służących i Jana, który nie słyszał i nie mówił.",
+      "cytat_obrazek": "servus in aula Tymbark"
+    },
+    {
+      "id": "czternascie-lat",
+      "rok": 1818,
+      "rok_tekst": "1818–1896",
+      "miejsce": "sąsiednia parafia Tymbark",
+      "tytul": "Czternaście lat",
+      "zajawka": "Marianna Kuc wyszła za mąż trzy tygodnie po trzynastych urodzinach. Trzydzieści dwa lata później jej mąż zgodził się na ślub ich czternastoletniej córki.",
+      "tematy": [
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1818–1896 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Przy Mariannie Kulig ksiądz napisał w 1818 roku, że ma czternaście lat. Brakowało jej do nich ponad ośmiu miesięcy. W parafii Tymbark takich panien młodych było więcej.",
+      "cytat_obrazek": "Parens minorennis filiae"
+    },
+    {
+      "id": "co-przyniosl-gosciniec",
+      "rok": 1861,
+      "rok_tekst": "1818–1896",
+      "miejsce": "sąsiednia parafia Tymbark",
+      "tytul": "Co przyniósł gościniec",
+      "zajawka": "Drogomistrz z Czech, przybysz „z Polski”, kapelusznicy z Orawy i handlarz obrazów z Zawoi. Droga przez Tymbark przywoziła ludzi z daleka.",
+      "tematy": [
+        "daleko",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 1818–1896 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "Przez Tymbark prowadził gościniec. Urzędnicy, rzemieślnicy i kupcy, którzy nim przyjechali, żenili się tu, chrzcili dzieci i umierali. Księgi zapisały, skąd byli.",
+      "cytat_obrazek": "Immigrans ex Polonia"
     }
   ]
 }
