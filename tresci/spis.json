@@ -1596,6 +1596,23 @@
       "znacznik": "Parafia Tymbark · 1818–1896 · nowa historia z ksiąg sąsiedniej parafii",
       "lead": "Przez Tymbark prowadził gościniec. Urzędnicy, rzemieślnicy i kupcy, którzy nim przyjechali, żenili się tu, chrzcili dzieci i umierali. Księgi zapisały, skąd byli.",
       "cytat_obrazek": "Immigrans ex Polonia"
+    },
+    {
+      "id": "pozar-tymbarku",
+      "rok": 1852,
+      "rok_tekst": "22 września 1852",
+      "miejsce": "sąsiednia parafia Tymbark",
+      "tytul": "Dwadzieścia domów w jedną noc",
+      "zajawka": "We wrześniu 1852 roku spłonęła prawie jedna trzecia Tymbarku. Księgi o tym milczą, ale po numerach domów widać, kto musiał się przenieść.",
+      "tematy": [
+        "zywioly",
+        "ludzie"
+      ],
+      "zrodlo": "nowa",
+      "gotowa": true,
+      "znacznik": "Parafia Tymbark · 22 września 1852 · nowa historia z ksiąg sąsiedniej parafii",
+      "lead": "W nocy 22 września 1852 roku spłonęła prawie jedna trzecia Tymbarku. W księgach parafialnych nie ma o tym ani słowa. Ślad został tylko w numerach domów.",
+      "cytat_obrazek": "pro combusta Ecclesia"
     }
   ]
 }
